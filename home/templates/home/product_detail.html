@@ -1,80 +1,43 @@
+
 {% extends 'base.html' %}
 {% load static %}
 
 {% block title %}{{ product.name }} | CCTV Products | Camura.in{% endblock %}
 
-
 {% block meta %}
-
+{{ block.super }}
 <meta name="description"
       content="{{ product.description|striptags|truncatechars:155 }}">
-
 <meta name="robots" content="index, follow">
-
-<link rel="canonical"
-      href="https://camura.in{{ request.path }}">
-
+<link rel="canonical" href="https://camura.in{{ request.path }}">
 {% endblock %}
 
-
 {% block social_meta %}
-
 <meta property="og:site_name" content="Camura">
-
 <meta property="og:type" content="product">
-
-<meta property="og:title"
-      content="{{ product.name }} | CCTV Products | Camura.in">
-
-<meta property="og:description"
-      content="{{ product.description|striptags|truncatechars:200 }}">
-
-<meta property="og:url"
-      content="https://camura.in{{ request.path }}">
+<meta property="og:title" content="{{ product.name }} | CCTV Products | Camura.in">
+<meta property="og:description" content="{{ product.description|striptags|truncatechars:200 }}">
+<meta property="og:url" content="https://camura.in{{ request.path }}">
 
 {% if product.main_image %}
-
-<meta property="og:image"
-      content="https://camura.in{{ product.main_image.url }}">
-
-<meta property="og:image:secure_url"
-      content="https://camura.in{{ product.main_image.url }}">
-
-<meta property="og:image:alt"
-      content="{{ product.name }} - CCTV product by Camura">
-
+<meta property="og:image" content="https://camura.in{{ product.main_image.url }}">
+<meta property="og:image:secure_url" content="https://camura.in{{ product.main_image.url }}">
+<meta property="og:image:alt" content="{{ product.name }} - CCTV product by Camura">
 {% else %}
-
-<meta property="og:image"
-      content="https://camura.in{% static 'img/camura_logo.png' %}">
-
-<meta property="og:image:alt"
-      content="Camura CCTV and security products">
-
+<meta property="og:image" content="https://camura.in{% static 'img/camura_logo.png' %}">
+<meta property="og:image:alt" content="Camura CCTV and security products">
 {% endif %}
 
 <meta name="twitter:card" content="summary_large_image">
-
-<meta name="twitter:title"
-      content="{{ product.name }} | CCTV Products | Camura.in">
-
-<meta name="twitter:description"
-      content="{{ product.description|striptags|truncatechars:200 }}">
+<meta name="twitter:title" content="{{ product.name }} | CCTV Products | Camura.in">
+<meta name="twitter:description" content="{{ product.description|striptags|truncatechars:200 }}">
 
 {% if product.main_image %}
-
-<meta name="twitter:image"
-      content="https://camura.in{{ product.main_image.url }}">
-
+<meta name="twitter:image" content="https://camura.in{{ product.main_image.url }}">
 {% else %}
-
-<meta name="twitter:image"
-      content="https://camura.in{% static 'img/camura_logo.png' %}">
-
+<meta name="twitter:image" content="https://camura.in{% static 'img/camura_logo.png' %}">
 {% endif %}
-
 {% endblock %}
-
 
 
 {% block content %}
@@ -89,8 +52,7 @@
             </li>
 
             <li class="breadcrumb-item">
-                <a href="{% url 'product_list' %}"
-                   class="text-decoration-none">
+                <a href="{% url 'product_list' %}" class="text-decoration-none">
                     Products
                 </a>
             </li>
@@ -189,9 +151,28 @@
             </div>
             {% endif %}
 
-            <h1 class="product-title fw-bold mb-3">
-                {{ product.name }}
-            </h1>
+            <!-- PRODUCT TITLE AND SHARE BUTTON -->
+            <div class="product-title-row mb-3">
+
+                <h1 class="product-title fw-bold mb-0">
+                    {{ product.name }}
+                </h1>
+
+                <button
+                    type="button"
+                    class="btn btn-outline-primary share-btn flex-shrink-0"
+                    data-product-name="{{ product.name }}"
+                    data-product-url="{% url 'product_detail' product.pk %}"
+                    data-referral-code="{{ affiliate_referral_code|default:'' }}"
+                    onclick="shareProductFromButton(this)"
+                    title="Share product"
+                    aria-label="Share {{ product.name }}"
+                >
+                    <i class="bi bi-share me-1" aria-hidden="true"></i>
+                    <span class="d-none d-sm-inline">Share</span>
+                </button>
+
+            </div>
 
             {% if product.sku %}
             <p class="small text-muted mb-3">
@@ -202,29 +183,32 @@
 
             <!-- PRICE & MRP PANEL -->
             <div class="price-panel mb-4">
+
                 <div class="d-flex align-items-center flex-wrap gap-3">
-                    <!-- DISCOUNTED PRICE -->
+
                     <div class="current-price">
                         ₹{{ product.price|floatformat:2 }}
                     </div>
 
-                    <!-- MRP & DISCOUNT BADGE -->
                     {% if product.mrp and product.mrp > product.price %}
                     <div class="d-flex align-items-center gap-2">
                         <span class="text-muted text-decoration-line-through fs-5">
                             ₹{{ product.mrp|floatformat:2 }}
                         </span>
-                        <span class="badge bg-danger text-white px-2.5 py-1.5 fs-6 fw-semibold">
+
+                        <span class="badge bg-danger text-white px-2 py-1 fs-6 fw-semibold">
                             {{ product.discount_percentage }}% off
                         </span>
                     </div>
                     {% endif %}
+
                 </div>
 
                 <p class="small text-muted mb-0 mt-2">
                     <i class="bi bi-info-circle me-1"></i>
                     Price shown in Indian Rupees (INR). Inclusive of all taxes.
                 </p>
+
             </div>
 
 
@@ -236,9 +220,9 @@
                 In Stock
 
                 {% if user.is_authenticated and user.is_staff %}
-                  <span class="text-muted small">
-                      ({{ product.available_stock }} available)
-                  </span>
+                <span class="text-muted small">
+                    ({{ product.available_stock }} available)
+                </span>
                 {% endif %}
             </div>
 
@@ -387,26 +371,33 @@
             </div>
 
 
-            <!-- PRODUCT DESCRIPTION BELOW SUPPORT & ASSISTANCE (WITH SHOW MORE / SHOW LESS) -->
+            <!-- PRODUCT DESCRIPTION -->
             {% if product.description %}
             <div class="mt-4 pt-3 border-top">
-                <h2 class="h6 fw-bold mb-2">Product Description</h2>
 
-                <div class="description-container collapsed" id="descriptionContainer">
+                <h2 class="h6 fw-bold mb-2">
+                    Product Description
+                </h2>
+
+                <div class="description-container collapsed"
+                     id="descriptionContainer">
+
                     <div class="text-muted product-description">
                         {{ product.description|linebreaksbr }}
                     </div>
+
                 </div>
 
-                <button 
-                    type="button" 
-                    class="btn btn-link p-0 text-decoration-none fw-semibold small mt-2 d-none" 
+                <button
+                    type="button"
+                    class="btn btn-link p-0 text-decoration-none fw-semibold small mt-2 d-none"
                     id="toggleDescBtn"
                     onclick="toggleDescription()"
                 >
                     <span id="btnText">Show More</span>
                     <i class="bi bi-chevron-down ms-1" id="btnIcon"></i>
                 </button>
+
             </div>
             {% endif %}
 
@@ -415,199 +406,208 @@
     </div>
 
 
-    <!-- COMBO CONTENTS + PRODUCT SPECIFICATIONS: SIDE BY SIDE -->
+    <!-- COMBO CONTENTS + PRODUCT SPECIFICATIONS -->
     <div class="row g-4 mt-4 product-info-columns align-items-stretch">
 
         {% if product.product_type == "combo" %}
         <div class="col-12 col-lg-6">
+
             <section class="content-section">
 
-                    <div class="section-heading">
-                        <h2 class="h4 fw-bold mb-1">
-                            <i class="bi bi-box-seam text-primary me-2"></i>
-                            What's Included in This Combo?
-                        </h2>
+                <div class="section-heading">
+                    <h2 class="h4 fw-bold mb-1">
+                        <i class="bi bi-box-seam text-primary me-2"></i>
+                        What's Included in This Combo?
+                    </h2>
 
-                        <p class="text-muted mb-0">
-                            Individual products and quantities included in this package.
-                        </p>
-                    </div>
+                    <p class="text-muted mb-0">
+                        Individual products and quantities included in this package.
+                    </p>
+                </div>
 
-                    <div class="card border-0 shadow-sm rounded-4 mt-3">
-                        <div class="card-body p-3 p-md-4">
+                <div class="card border-0 shadow-sm rounded-4 mt-3">
+                    <div class="card-body p-3 p-md-4">
 
-                            {% for component_item in product.components.all %}
+                        {% for component_item in product.components.all %}
 
-                            <div class="component-row">
+                        <div class="component-row">
 
-                                <div class="component-image">
-                                    {% if component_item.component.main_image %}
-                                    <img
-                                        src="{{ component_item.component.main_image.url }}"
-                                        alt="{{ component_item.component.name }}"
-                                        loading="lazy"
-                                        width="100"
-                                        height="100"
-                                    >
-                                    {% else %}
-                                    <img
-                                        src="{% static 'img/no-image.png' %}"
-                                        alt="{{ component_item.component.name }}"
-                                        loading="lazy"
-                                        width="100"
-                                        height="100"
-                                    >
-                                    {% endif %}
-                                </div>
-
-                                <div class="component-details">
-
-                                    <h3 class="h6 fw-bold mb-1">
-                                        {{ component_item.component.name }}
-                                    </h3>
-
-                                    <div class="small text-muted mb-1">
-                                        SKU: {{ component_item.component.sku }}
-                                    </div>
-
-                                    <div class="small text-muted">
-                                        Quantity included:
-                                        <strong>{{ component_item.quantity }}</strong>
-                                    </div>
-
-                                    <div class="small text-muted mt-1">
-                                        Unit price:
-                                        ₹{{ component_item.component.price|floatformat:2 }}
-                                    </div>
-
-                                </div>
-
+                            <div class="component-image">
+                                {% if component_item.component.main_image %}
+                                <img
+                                    src="{{ component_item.component.main_image.url }}"
+                                    alt="{{ component_item.component.name }}"
+                                    loading="lazy"
+                                    width="100"
+                                    height="100"
+                                >
+                                {% else %}
+                                <img
+                                    src="{% static 'img/no-image.png' %}"
+                                    alt="{{ component_item.component.name }}"
+                                    loading="lazy"
+                                    width="100"
+                                    height="100"
+                                >
+                                {% endif %}
                             </div>
 
-                            {% empty %}
+                            <div class="component-details">
 
-                            <div class="empty-state">
-                                <i class="bi bi-box-seam"></i>
-
-                                <h3 class="h6 fw-bold mt-3">
-                                    No Components Configured
+                                <h3 class="h6 fw-bold mb-1">
+                                    {{ component_item.component.name }}
                                 </h3>
 
-                                <p class="text-muted small mb-0">
-                                    No individual products have been configured
-                                    for this combo yet.
-                                </p>
-                            </div>
+                                <div class="small text-muted mb-1">
+                                    SKU: {{ component_item.component.sku }}
+                                </div>
 
-                            {% endfor %}
+                                <div class="small text-muted">
+                                    Quantity included:
+                                    <strong>{{ component_item.quantity }}</strong>
+                                </div>
 
-                            <div class="combo-total-row mt-3">
-                                <span class="fw-bold">Combo Price</span>
+                                <div class="small text-muted mt-1">
+                                    Unit price:
+                                    ₹{{ component_item.component.price|floatformat:2 }}
+                                </div>
 
-                                <span class="fs-4 fw-bold text-success">
-                                    ₹{{ product.price|floatformat:2 }}
-                                </span>
                             </div>
 
                         </div>
-                    </div>
 
-                </section>
+                        {% empty %}
+
+                        <div class="empty-state">
+                            <i class="bi bi-box-seam"></i>
+
+                            <h3 class="h6 fw-bold mt-3">
+                                No Components Configured
+                            </h3>
+
+                            <p class="text-muted small mb-0">
+                                No individual products have been configured
+                                for this combo yet.
+                            </p>
+                        </div>
+
+                        {% endfor %}
+
+                        <div class="combo-total-row mt-3">
+                            <span class="fw-bold">Combo Price</span>
+
+                            <span class="fs-4 fw-bold text-success">
+                                ₹{{ product.price|floatformat:2 }}
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
         </div>
         {% endif %}
 
+
+        <!-- PRODUCT SPECIFICATIONS -->
         <div class="{% if product.product_type == 'combo' %}col-12 col-lg-6{% else %}col-12{% endif %}">
+
             <section class="content-section">
 
-                    <div class="section-heading">
-                        <h2 class="h4 fw-bold mb-1">
-                            Product Specifications
-                        </h2>
+                <div class="section-heading">
+                    <h2 class="h4 fw-bold mb-1">
+                        Product Specifications
+                    </h2>
 
-                        <p class="text-muted mb-0">
-                            Detailed information about this product.
-                        </p>
-                    </div>
+                    <p class="text-muted mb-0">
+                        Detailed information about this product.
+                    </p>
+                </div>
 
-                    <div class="card border-0 shadow-sm rounded-4 mt-3">
-                        <div class="card-body p-3 p-md-4">
+                <div class="card border-0 shadow-sm rounded-4 mt-3">
+                    <div class="card-body p-3 p-md-4">
 
-                            <div class="row g-0">
+                        <div class="row g-0">
 
-                                <div class="col-12 col-md-6">
+                            <div class="col-12 col-md-6">
 
-                                    <div class="detail-row">
-                                        <span>Product Name</span>
-                                        <strong>{{ product.name }}</strong>
-                                    </div>
-
-                                    <div class="detail-row">
-                                        <span>SKU</span>
-                                        <strong>{{ product.sku }}</strong>
-                                    </div>
-
-                                    <div class="detail-row">
-                                        <span>Product Type</span>
-                                        <strong>{{ product.get_product_type_display }}</strong>
-                                    </div>
-
-                                    {% if product.category %}
-                                    <div class="detail-row">
-                                        <span>Category</span>
-                                        <strong>{{ product.category.name }}</strong>
-                                    </div>
-                                    {% endif %}
-
+                                <div class="detail-row">
+                                    <span>Product Name</span>
+                                    <strong>{{ product.name }}</strong>
                                 </div>
 
-                                <div class="col-12 col-md-6">
-
-                                    <div class="detail-row">
-                                        <span>Price</span>
-                                        <strong class="text-success">
-                                            ₹{{ product.price|floatformat:2 }}
-                                        </strong>
-                                    </div>
-
-                                    <div class="detail-row">
-                                        <span>Availability</span>
-                                        <strong>
-                                            {% if product.available_stock > 0 %}
-                                                In Stock
-                                            {% else %}
-                                                Out of Stock
-                                            {% endif %}
-                                        </strong>
-                                    </div>
-
-                                    {% if product.product_type == "combo" %}
-                                    <div class="detail-row">
-                                        <span>Component Types</span>
-                                        <strong>{{ product.components.count }}</strong>
-                                    </div>
-                                    {% endif %}
-
+                                <div class="detail-row">
+                                    <span>SKU</span>
+                                    <strong>{{ product.sku }}</strong>
                                 </div>
+
+                                <div class="detail-row">
+                                    <span>Product Type</span>
+                                    <strong>{{ product.get_product_type_display }}</strong>
+                                </div>
+
+                                {% if product.category %}
+                                <div class="detail-row">
+                                    <span>Category</span>
+                                    <strong>{{ product.category.name }}</strong>
+                                </div>
+                                {% endif %}
+
+                            </div>
+
+                            <div class="col-12 col-md-6">
+
+                                <div class="detail-row">
+                                    <span>Price</span>
+                                    <strong class="text-success">
+                                        ₹{{ product.price|floatformat:2 }}
+                                    </strong>
+                                </div>
+
+                                <div class="detail-row">
+                                    <span>Availability</span>
+                                    <strong>
+                                        {% if product.available_stock > 0 %}
+                                            In Stock
+                                        {% else %}
+                                            Out of Stock
+                                        {% endif %}
+                                    </strong>
+                                </div>
+
+                                {% if product.product_type == "combo" %}
+                                <div class="detail-row">
+                                    <span>Component Types</span>
+                                    <strong>{{ product.components.count }}</strong>
+                                </div>
+                                {% endif %}
 
                             </div>
 
                         </div>
-                    </div>
 
-                </section>
+                    </div>
+                </div>
+
+            </section>
+
         </div>
 
     </div>
 
 
-    <!-- RECOMMENDED SINGLE-PRODUCT ADD-ONS: COMBO PACKAGES ONLY -->
+    <!-- RECOMMENDED SINGLE-PRODUCT ADD-ONS -->
     {% if product.product_type == "combo" and suggested_products %}
-    <section class="content-section mt-5" aria-labelledby="recommended-addons-heading">
+    <section class="content-section mt-5"
+             aria-labelledby="recommended-addons-heading">
+
         <div class="section-heading">
             <h2 id="recommended-addons-heading" class="h4 fw-bold mb-1">
                 <i class="bi bi-plus-circle text-primary me-2"></i>
                 Complete Your CCTV Setup
             </h2>
+
             <p class="text-muted mb-0">
                 Useful add-ons for your package, such as racks, UPS units and accessories.
                 These suggestions are individual products, not additional combo packages.
@@ -615,32 +615,47 @@
         </div>
 
         <div class="row g-3 mt-1">
+
             {% for suggested in suggested_products %}
+
             <div class="col-6 col-md-4 col-lg-3">
+
                 <article class="card recommended-product-card h-100 border-0 shadow-sm">
+
                     <a href="{% url 'product_detail' suggested.pk %}"
                        class="recommended-product-image"
                        aria-label="View {{ suggested.name }}">
+
                         {% if suggested.main_image %}
-                        <img src="{{ suggested.main_image.url }}"
-                             alt="{{ suggested.name }}"
-                             loading="lazy"
-                             width="320"
-                             height="220">
+                        <img
+                            src="{{ suggested.main_image.url }}"
+                            alt="{{ suggested.name }}"
+                            loading="lazy"
+                            width="320"
+                            height="220"
+                        >
                         {% else %}
-                        <img src="{% static 'img/no-image.png' %}"
-                             alt="{{ suggested.name }} image unavailable"
-                             loading="lazy"
-                             width="320"
-                             height="220">
+                        <img
+                            src="{% static 'img/no-image.png' %}"
+                            alt="{{ suggested.name }} image unavailable"
+                            loading="lazy"
+                            width="320"
+                            height="220"
+                        >
                         {% endif %}
+
                     </a>
 
                     <div class="card-body d-flex flex-column">
+
                         {% if suggested.category %}
-                        <div class="small text-muted mb-1">{{ suggested.category.name }}</div>
+                        <div class="small text-muted mb-1">
+                            {{ suggested.category.name }}
+                        </div>
                         {% else %}
-                        <div class="small text-muted mb-1">Accessory</div>
+                        <div class="small text-muted mb-1">
+                            Accessory
+                        </div>
                         {% endif %}
 
                         <h3 class="h6 fw-bold recommended-product-title">
@@ -655,25 +670,39 @@
                         </div>
 
                         <div class="mt-auto d-grid gap-2">
+
                             <a href="{% url 'product_detail' suggested.pk %}"
                                class="btn btn-outline-secondary btn-sm">
                                 View Details
                             </a>
-                            <form action="{% url 'add_to_cart' product_type=suggested.product_type product_id=suggested.pk %}"
-                                  method="post">
+
+                            <form
+                                action="{% url 'add_to_cart' product_type=suggested.product_type product_id=suggested.pk %}"
+                                method="post"
+                            >
                                 {% csrf_token %}
+
                                 <input type="hidden" name="qty" value="1">
-                                <button type="submit" class="btn btn-primary btn-sm w-100">
+
+                                <button type="submit"
+                                        class="btn btn-primary btn-sm w-100">
                                     <i class="bi bi-cart-plus me-1"></i>
                                     Add to Cart
                                 </button>
                             </form>
+
                         </div>
+
                     </div>
+
                 </article>
+
             </div>
+
             {% endfor %}
+
         </div>
+
     </section>
     {% endif %}
 
@@ -682,6 +711,7 @@
     <section class="content-section mt-5" id="reviews">
 
         <div class="section-heading">
+
             <h2 class="h4 fw-bold mb-1">
                 <i class="bi bi-star-fill text-warning me-2"></i>
                 Customer Reviews
@@ -691,6 +721,7 @@
                 {{ product.reviews.count }}
                 review{{ product.reviews.count|pluralize }}
             </p>
+
         </div>
 
         <div class="mt-3">
@@ -773,6 +804,7 @@
 
 <!-- PAGE CSS -->
 <style>
+
     .product-image-box {
         display: flex;
         align-items: center;
@@ -792,13 +824,37 @@
         border-radius: 12px;
     }
 
+    .product-title-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+    }
+
     .product-title {
+        flex: 1 1 auto;
+        min-width: 0;
         font-size: clamp(1.6rem, 3vw, 2.35rem);
         line-height: 1.25;
         overflow-wrap: anywhere;
     }
 
-    /* COLLAPSED DESCRIPTION STYLES */
+    /* SHARE BUTTON */
+    .share-btn {
+        min-height: 40px;
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-size: .9rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .share-btn:hover {
+        transform: translateY(-1px);
+    }
+
+    /* COLLAPSED DESCRIPTION */
     .description-container {
         position: relative;
         overflow: hidden;
@@ -816,7 +872,11 @@
         left: 0;
         right: 0;
         height: 40px;
-        background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,1));
+        background: linear-gradient(
+            to bottom,
+            rgba(255,255,255,0),
+            rgba(255,255,255,1)
+        );
         pointer-events: none;
     }
 
@@ -1120,43 +1180,271 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 12px;
         padding: 16px 20px;
         background: #fff;
         border: 1px solid #e9ecef;
         border-radius: 12px;
     }
-</style>
 
-<!-- SHOW MORE / SHOW LESS SCRIPT -->
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const container = document.getElementById("descriptionContainer");
-    const toggleBtn = document.getElementById("toggleDescBtn");
+    @media (max-width: 575.98px) {
+        .product-title-row {
+            gap: 8px;
+        }
 
-    if (container && toggleBtn) {
-        if (container.scrollHeight > 105) {
-            toggleBtn.classList.remove("d-none");
-        } else {
-            container.classList.remove("collapsed");
+        .share-btn {
+            min-height: 38px;
+            padding: 6px 9px;
+        }
+
+        .main-product-image {
+            height: 300px;
+        }
+
+        .bottom-shopping-action {
+            align-items: flex-start;
         }
     }
+
+</style>
+
+
+<!-- QUANTITY, DESCRIPTION AND SHARE SCRIPTS -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* QUANTITY SELECTOR */
+    const quantityInput = document.getElementById("productQty");
+    const buyNowQty = document.getElementById("buyNowQty");
+
+    if (quantityInput) {
+
+        const minusButton = document.querySelector('[data-action="minus"]');
+        const plusButton = document.querySelector('[data-action="plus"]');
+
+        function updateQuantity(value) {
+
+            const min = parseInt(quantityInput.min, 10) || 1;
+            const max = parseInt(quantityInput.max, 10) || 1;
+
+            let quantity = parseInt(value, 10);
+
+            if (isNaN(quantity)) {
+                quantity = min;
+            }
+
+            quantity = Math.max(min, Math.min(quantity, max));
+
+            quantityInput.value = quantity;
+
+            if (buyNowQty) {
+                buyNowQty.value = quantity;
+            }
+
+            if (minusButton) {
+                minusButton.disabled = quantity <= min;
+            }
+
+            if (plusButton) {
+                plusButton.disabled = quantity >= max;
+            }
+        }
+
+        if (minusButton) {
+            minusButton.addEventListener("click", function () {
+                updateQuantity(
+                    parseInt(quantityInput.value, 10) - 1
+                );
+            });
+        }
+
+        if (plusButton) {
+            plusButton.addEventListener("click", function () {
+                updateQuantity(
+                    parseInt(quantityInput.value, 10) + 1
+                );
+            });
+        }
+
+        quantityInput.addEventListener("input", function () {
+            if (buyNowQty) {
+                buyNowQty.value = quantityInput.value;
+            }
+        });
+
+        quantityInput.addEventListener("change", function () {
+            updateQuantity(quantityInput.value);
+        });
+
+        updateQuantity(quantityInput.value);
+    }
+
+
+    /* SHOW MORE / SHOW LESS */
+    const descriptionContainer =
+        document.getElementById("descriptionContainer");
+
+    const toggleButton =
+        document.getElementById("toggleDescBtn");
+
+    if (descriptionContainer && toggleButton) {
+
+        if (descriptionContainer.scrollHeight > 105) {
+            toggleButton.classList.remove("d-none");
+        } else {
+            descriptionContainer.classList.remove("collapsed");
+        }
+    }
+
 });
 
+
+/* DESCRIPTION TOGGLE */
 function toggleDescription() {
-    const container = document.getElementById("descriptionContainer");
-    const btnText = document.getElementById("btnText");
-    const btnIcon = document.getElementById("btnIcon");
+
+    const container =
+        document.getElementById("descriptionContainer");
+
+    const btnText =
+        document.getElementById("btnText");
+
+    const btnIcon =
+        document.getElementById("btnIcon");
+
+    if (!container || !btnText || !btnIcon) {
+        return;
+    }
 
     if (container.classList.contains("collapsed")) {
+
         container.classList.remove("collapsed");
+
         btnText.textContent = "Show Less";
+
         btnIcon.className = "bi bi-chevron-up ms-1";
+
     } else {
+
         container.classList.add("collapsed");
+
         btnText.textContent = "Show More";
+
         btnIcon.className = "bi bi-chevron-down ms-1";
+
     }
 }
+
+
+/* SHARE PRODUCT */
+async function shareProductFromButton(button) {
+
+    const name =
+        button.dataset.productName || "CCTV product";
+
+    const relativeUrl =
+        button.dataset.productUrl;
+
+    const referralCode =
+        (button.dataset.referralCode || "").trim();
+
+    if (!relativeUrl) {
+        console.error("Product URL is missing.");
+        return;
+    }
+
+    const productUrl = new URL(
+        relativeUrl,
+        window.location.origin
+    );
+
+    /* ADD AFFILIATE REFERRAL CODE */
+    if (referralCode) {
+        productUrl.searchParams.set("ref", referralCode);
+    }
+
+    const shareUrl = productUrl.href;
+
+    const shareData = {
+        title: name,
+        text: "Check out this CCTV product from Camura: " + name,
+        url: shareUrl
+    };
+
+    /* NATIVE MOBILE / BROWSER SHARING */
+    if (navigator.share) {
+
+        try {
+
+            await navigator.share(shareData);
+
+            return;
+
+        } catch (error) {
+
+            /* USER CANCELLED SHARING */
+            if (error.name === "AbortError") {
+                return;
+            }
+
+            console.error("Native sharing failed:", error);
+
+        }
+    }
+
+    /* FALLBACK: COPY PRODUCT LINK */
+    await copyProductLink(shareUrl);
+
+}
+
+
+/* COPY PRODUCT LINK */
+async function copyProductLink(url) {
+
+    try {
+
+        if (navigator.clipboard && window.isSecureContext) {
+
+            await navigator.clipboard.writeText(url);
+
+        } else {
+
+            const temporaryInput =
+                document.createElement("textarea");
+
+            temporaryInput.value = url;
+
+            temporaryInput.style.position = "fixed";
+            temporaryInput.style.opacity = "0";
+
+            document.body.appendChild(temporaryInput);
+
+            temporaryInput.focus();
+            temporaryInput.select();
+
+            const copied =
+                document.execCommand("copy");
+
+            document.body.removeChild(temporaryInput);
+
+            if (!copied) {
+                throw new Error("Copy command failed.");
+            }
+
+        }
+
+        alert("Product link copied successfully!");
+
+    } catch (error) {
+
+        console.error("Unable to copy product link:", error);
+
+        prompt("Copy this product link:", url);
+
+    }
+
+}
+
 </script>
 
 {% endblock %}
