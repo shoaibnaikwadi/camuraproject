@@ -411,166 +411,6 @@ def register(request):
     )
 
 
-# ============================================================
-# PRODUCT LIST
-# ============================================================
-
-# def product_list(request):
-#     if request.user.is_authenticated:
-#         profile = get_or_create_user_profile(request.user)
-
-#         if not profile.full_name or not profile.email:
-#             return redirect("profile")
-
-#     combos = Product.objects.filter(
-#         product_type="combo",
-#         is_active=True,
-#     ).order_by("-created_at")
-
-#     products = Product.objects.filter(
-#         product_type="single",
-#         is_active=True,
-#     ).order_by("-created_at")
-
-#     return render(
-#         request,
-#         "home/product_list.html",
-#         {
-#             "combos": combos,
-#             "products": products,
-#         },
-#     )
-
-
-
-
-
-
-
-
-# Keep your existing import for get_or_create_user_profile.
-
-
-# def product_list(request):
-#     # Require users to complete their profile.
-#     if request.user.is_authenticated:
-#         profile = get_or_create_user_profile(request.user)
-
-#         if not profile.full_name or not profile.email:
-#             return redirect("profile")
-
-#     # --------------------------------------------------
-#     # 1. Get active combo kits
-#     # --------------------------------------------------
-#     combos = Product.objects.filter(
-#         product_type=Product.ProductType.COMBO,
-#         is_active=True,
-#     ).select_related("category")
-
-#     # --------------------------------------------------
-#     # 2. Filter combos by brand
-#     # --------------------------------------------------
-#     brand = request.GET.get("brand", "").strip()
-
-#     if brand:
-#         combos = combos.filter(brand__iexact=brand)
-
-#     # --------------------------------------------------
-#     # 3. Filter combos by camera technology: HD or IP
-#     # --------------------------------------------------
-#     camera_type = request.GET.get("camera_type", "").strip()
-
-#     valid_camera_types = dict(Product.CameraType.choices)
-
-#     if camera_type in valid_camera_types:
-#         combos = combos.filter(camera_type=camera_type)
-#     else:
-#         camera_type = ""
-
-#     # --------------------------------------------------
-#     # 4. Filter by camera quantity
-#     # --------------------------------------------------
-#     camera_quantity = request.GET.get(
-#         "camera_quantity", ""
-#     ).strip()
-
-#     if camera_quantity.isdigit() and int(camera_quantity) > 0:
-#         combos = combos.filter(
-#             camera_quantity=int(camera_quantity)
-#         )
-#     else:
-#         camera_quantity = ""
-
-#     # --------------------------------------------------
-#     # 5. Sort combo kits
-#     # --------------------------------------------------
-#     sort = request.GET.get("sort", "newest")
-
-#     sort_options = {
-#         "newest": ("-created_at",),
-#         "oldest": ("created_at",),
-#         "quantity_low": ("camera_quantity", "name"),
-#         "quantity_high": ("-camera_quantity", "name"),
-#         "brand_asc": ("brand", "name"),
-#         "brand_desc": ("-brand", "name"),
-#         "type_asc": ("camera_type", "name"),
-#         "price_low": ("price", "name"),
-#         "price_high": ("-price", "name"),
-#         "name_asc": ("name",),
-#         "name_desc": ("-name",),
-#     }
-
-#     if sort not in sort_options:
-#         sort = "newest"
-
-#     combos = combos.order_by(*sort_options[sort])
-
-#     # --------------------------------------------------
-#     # 6. Get available brands for the filter dropdown
-#     # --------------------------------------------------
-#     brands = (
-#         Product.objects.filter(
-#             product_type=Product.ProductType.COMBO,
-#             is_active=True,
-#         )
-#         .exclude(brand="")
-#         .values_list("brand", flat=True)
-#         .distinct()
-#         .order_by("brand")
-#     )
-
-#     # --------------------------------------------------
-#     # 7. Get individual products
-#     # --------------------------------------------------
-#     products = Product.objects.filter(
-#         product_type=Product.ProductType.SINGLE,
-#         is_active=True,
-#     ).order_by("-created_at")
-
-#     # --------------------------------------------------
-#     # 8. Render the product listing page
-#     # --------------------------------------------------
-#     return render(
-#         request,
-#         "home/product_list.html",
-#         {
-#             "combos": combos,
-#             "products": products,
-#             "brands": brands,
-#             "camera_type_choices": Product.CameraType.choices,
-#             "selected_brand": brand,
-#             "selected_camera_type": camera_type,
-#             "selected_camera_quantity": camera_quantity,
-#             "selected_sort": sort,
-#         },
-#     )
-
-
-
-
-
-
-
 
 
 
@@ -727,6 +567,9 @@ def product_list(request):
         },
     )    
     
+
+
+
 # ============================================================
 # PRODUCT DETAIL
 # ============================================================
@@ -735,7 +578,7 @@ from django.shortcuts import get_object_or_404, render
 from django.db.models import Q
 
 from .models import Product
-
+from affiliates.models import AffiliateProfile
 
 def product_detail(request, pk):
     product = get_object_or_404(
@@ -771,6 +614,29 @@ def product_detail(request, pk):
             .order_by("name")[:8]
         )
 
+    # --------------------------------------------------------
+    # AFFILIATE REFERRAL CODE
+    # --------------------------------------------------------
+
+    # Only authenticated users with enabled affiliate profiles
+    # receive their referral code.
+    affiliate_referral_code = ""
+
+    if request.user.is_authenticated:
+        affiliate_referral_code = (
+            AffiliateProfile.objects.filter(
+                user=request.user,
+                is_enabled=True,
+            )
+            .values_list("referral_code", flat=True)
+            .first()
+            or ""
+        )
+
+    # --------------------------------------------------------
+    # TEMPLATE CONTEXT
+    # --------------------------------------------------------
+
     return render(
         request,
         "home/product_detail.html",
@@ -780,10 +646,9 @@ def product_detail(request, pk):
             "price": product.price,
             "available_stock": product.available_stock,
             "suggested_products": suggested_products,
+            "affiliate_referral_code": affiliate_referral_code,
         },
     )
-
-
 
 
 
