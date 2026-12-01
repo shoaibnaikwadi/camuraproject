@@ -125,15 +125,15 @@ from .models import Product
 from django.shortcuts import render
 from .models import Product
 
+from django.db.models import Q
+from django.utils import timezone
+from .models import Banner
+
 
 def home(request):
-    active_products = Product.objects.filter(
-        is_active=True
-    )
+    active_products = Product.objects.filter(is_active=True)
 
-    latest_products = active_products.order_by(
-        "-created_at"
-    )[:10]
+    latest_products = active_products.order_by("-created_at")[:10]
 
     four_camera_kits = active_products.filter(
         product_type="combo",
@@ -145,6 +145,15 @@ def home(request):
         camera_quantity=3,
     ).order_by("-created_at")[:10]
 
+    now = timezone.now()
+
+    banners = Banner.objects.filter(
+        is_active=True,
+    ).filter(
+        Q(start_date__isnull=True) | Q(start_date__lte=now),
+        Q(end_date__isnull=True) | Q(end_date__gte=now),
+    ).order_by("display_order", "-created_at")
+
     return render(
         request,
         "home/index.html",
@@ -152,6 +161,7 @@ def home(request):
             "latest_products": latest_products,
             "four_camera_kits": four_camera_kits,
             "three_camera_kits": three_camera_kits,
+            "banners": banners,
         },
     )
 

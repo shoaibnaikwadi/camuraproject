@@ -658,3 +658,63 @@ class JobOpening(models.Model):
 
     def __str__(self):
         return self.title
+    
+    
+    
+    
+    
+
+class Banner(models.Model):
+    class BannerCategory(models.TextChoices):
+        SALE = "sale", "Sale / Offer"
+        SERVICE = "service", "CCTV / Services"
+        PRODUCT = "product", "Product Promotion"
+        GENERAL = "general", "General"
+
+    title = models.CharField(max_length=150)
+    category = models.CharField(
+        max_length=20,
+        choices=BannerCategory.choices,
+        default=BannerCategory.GENERAL,
+    )
+
+    desktop_image = models.ImageField(
+        upload_to="banners/desktop/",
+        help_text="Recommended aspect ratio: 16:5 or similar wide format.",
+    )
+
+    mobile_image = models.ImageField(
+        upload_to="banners/mobile/",
+        blank=True,
+        null=True,
+        help_text="Optional. Desktop image will be used if this is empty.",
+    )
+
+    link_url = models.URLField(
+        blank=True,
+        help_text="Optional destination when a visitor clicks the banner.",
+    )
+
+    display_order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+
+    start_date = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text="Optional: when this banner should start appearing.",
+    )
+    end_date = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text="Optional: when this banner should stop appearing.",
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["display_order", "-created_at"]
+        verbose_name = "Homepage Banner"
+        verbose_name_plural = "Homepage Banners"
+
+    def __str__(self):
+        return self.title

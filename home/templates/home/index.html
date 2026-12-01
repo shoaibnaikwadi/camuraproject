@@ -145,111 +145,238 @@
 
  
 <style>
-/* Advanced Camura Hero Styles */
-.camura-hero {
-  position: relative;
-  background: linear-gradient(135deg, #0b1329 0%, #101d35 50%, #164b80 100%);
-  color: white;
-  padding: 6rem 0 5rem;
-  overflow: hidden;
+/* Camura responsive homepage banner carousel */
+.camura-banner-section {
+    padding: 12px 0 8px;
+    background: #fff;
 }
-.camura-hero::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: radial-gradient(circle at 80% 20%, rgba(13, 110, 253, 0.15) 0%, transparent 50%);
-  pointer-events: none;
+
+.camura-banner-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
-.camura-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 193, 7, 0.12);
-  border: 1px solid rgba(255, 193, 7, 0.3);
-  color: #ffc107;
-  padding: 6px 14px;
-  border-radius: 50rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+
+.camura-banner-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
 }
-.camura-hero-card {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 1.25rem;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+
+.camura-banner-track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
-.camura-hero-stat {
-  border-left: 3px solid #ffc107;
-  padding-left: 1rem;
+
+.camura-banner-track::-webkit-scrollbar {
+    display: none;
 }
-.camura-section{padding:4.5rem 0}.camura-card{height:100%;border:1px solid #e9eef5;border-radius:1rem;transition:transform .2s,box-shadow .2s}.camura-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.08)}.camura-icon{font-size:2rem;color:#0d6efd}.camura-muted{color:#526277}.camura-section h2{letter-spacing:-.025em}.camura-faq .accordion-button{font-weight:600}
+
+.camura-banner-item {
+    flex: 0 0 calc(40% - 16px);
+    min-width: 0;
+    scroll-snap-align: start;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f1f4f8;
+}
+
+.camura-banner-item a {
+    display: block;
+    text-decoration: none;
+}
+
+.camura-banner-item img {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #f1f4f8;
+}
+
+.camura-banner-fallback {
+    padding: 28px 16px;
+    border-radius: 12px;
+    background: #102c50;
+    color: #fff;
+}
+
+.camura-banner-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.camura-banner-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #dce3ec;
+    border-radius: 50%;
+    background: #fff;
+    color: #173b68;
+    font-size: 20px;
+    line-height: 1;
+}
+
+.camura-banner-btn:hover {
+    background: #0d6efd;
+    color: #fff;
+}
+
+@media (max-width: 767.98px) {
+    .camura-banner-section {
+        padding: 8px 0 4px;
+    }
+
+    .camura-banner-wrapper {
+        border-radius: 8px;
+    }
+
+    .camura-banner-item {
+        flex: 0 0 100%;
+        border-radius: 8px;
+    }
+
+    .camura-banner-item img {
+        height: 125px;
+    }
+
+    .camura-banner-controls {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .camura-banner-item {
+        flex-basis: calc(50% - 12px);
+    }
+
+    .camura-banner-item img {
+        height: 160px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .camura-banner-track {
+        scroll-behavior: auto;
+    }
+}
 </style>
 
-<section class="camura-hero">
-  <div class="container position-relative">
-    <div class="row align-items-center g-5">
-      <div class="col-lg-7">
-        <div class="mb-3">
-          <span class="camura-hero-badge">
-            <i class="bi bi-shield-check-fill"></i> Trusted Security Partner • Dharashiv City
-          </span>
-        </div>
-        <h1 class="display-4 fw-bold mb-3 lh-tight">Advanced CCTV Installation, Setup & Repair Services</h1>
-        <p class="lead text-light opacity-88 mb-4">Protect your home, shop, or office with professional surveillance solutions. From 4K HD and IP camera setups to DVR/NVR configuration and mobile app viewing support.</p>
-        
-        <div class="d-flex flex-wrap gap-3 mb-5">
-          <a href="/book-service/" class="btn btn-warning btn-lg fw-semibold px-4 shadow-sm">
-            <i class="bi bi-calendar-check me-2"></i>Book CCTV Service
-          </a>
-          <a href="/productlist/" class="btn btn-outline-light btn-lg px-4">
-            Explore Products <i class="bi bi-arrow-right ms-1"></i>
-          </a>
+<section class="camura-banner-section">
+    <div class="container">
+
+        <h1 class="camura-banner-heading">
+            Advanced CCTV Installation, Setup & Repair Services
+        </h1>
+
+        {% if banners %}
+        <div class="camura-banner-wrapper">
+
+            <div class="camura-banner-track"
+                 id="camura-banner-track"
+                 aria-label="Camura promotional banners">
+
+                {% for banner in banners %}
+                <div class="camura-banner-item">
+
+                    {% if banner.link_url %}
+                    <a href="{{ banner.link_url }}"
+                       aria-label="{{ banner.title }}">
+                    {% endif %}
+
+                        <picture>
+                            {% if banner.mobile_image %}
+                            <source
+                                media="(max-width: 767.98px)"
+                                srcset="{{ banner.mobile_image.url }}">
+                            {% endif %}
+
+                            <img
+                                src="{{ banner.desktop_image.url }}"
+                                alt="{{ banner.title }}"
+                                {% if forloop.first %}
+                                fetchpriority="high"
+                                {% else %}
+                                loading="lazy"
+                                {% endif %}
+                                decoding="async">
+                        </picture>
+
+                    {% if banner.link_url %}
+                    </a>
+                    {% endif %}
+
+                </div>
+                {% endfor %}
+
+            </div>
+
         </div>
 
-        <div class="row g-4 pt-3 border-top border-light border-opacity-10">
-          <div class="col-4">
-            <div class="camura-hero-stat">
-              <div class="h3 fw-bold mb-0 text-warning">100%</div>
-              <div class="small text-light opacity-75">On-Site Support</div>
-            </div>
-          </div>
-          <div class="col-4">
-            <div class="camura-hero-stat">
-              <div class="h3 fw-bold mb-0 text-warning">Expert</div>
-              <div class="small text-light opacity-75">Inspection & Repair</div>
-            </div>
-          </div>
-          <div class="col-4">
-            <div class="camura-hero-stat">
-              <div class="h3 fw-bold mb-0 text-warning">Top</div>
-              <div class="small text-light opacity-75">Brands Supported</div>
-            </div>
-          </div>
-        </div>
-      </div>
+        {% else %}
 
-      <div class="col-lg-5">
-        <div class="camura-hero-card p-4 p-lg-4 text-white">
-          <div class="d-flex align-items-center gap-3 mb-3">
-            <div class="bg-warning text-dark rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; min-width: 48px;">
-              <i class="bi bi-tools fs-5"></i>
+        <div class="camura-banner-fallback">
+            <div class="row align-items-center g-3">
+                <div class="col-md-8">
+                    <div class="small text-warning fw-semibold mb-1">
+                        CAMURA CCTV & SECURITY
+                    </div>
+                    <h2 class="h4 fw-bold mb-2">
+                        CCTV Installation, Setup & Repair Services
+                    </h2>
+                    <p class="small mb-0">
+                        CCTV solutions for your home, shop and office.
+                    </p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <a href="/book-service/"
+                       class="btn btn-warning fw-semibold">
+                        Book CCTV Service
+                    </a>
+                    <a href="/productlist/"
+                       class="btn btn-outline-light ms-1">
+                        Products
+                    </a>
+                </div>
             </div>
-            <div>
-              <h2 class="h5 fw-bold mb-0 text-white">Existing CCTV Issues?</h2>
-              <span class="small text-warning">Offline, no recording, or blurry view</span>
-            </div>
-          </div>
-          <p class="small text-light opacity-85 mb-4">Camera offline, recording failure, or mobile app error? Book a professional inspection to diagnose the root cause before any repair work begins.</p>
-          <a href="/book-service/" class="btn btn-warning w-100 fw-semibold py-2">
-            Request Quick Inspection
-          </a>
         </div>
-      </div>
+
+        {% endif %}
+
+        {% if banners|length > 1 %}
+        <div class="camura-banner-controls">
+            <button type="button"
+                    class="camura-banner-btn"
+                    id="camura-banner-prev"
+                    aria-label="Previous banner">
+                &#8249;
+            </button>
+
+            <button type="button"
+                    class="camura-banner-btn"
+                    id="camura-banner-next"
+                    aria-label="Next banner">
+                &#8250;
+            </button>
+        </div>
+        {% endif %}
+
     </div>
-  </div>
 </section>
+
 
 <!-- Camura Homepage Product Showcase -->
 <style>
@@ -655,6 +782,112 @@
         {% endif %}
     </div>
 </section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const track = document.getElementById("camura-banner-track");
+    const previousButton = document.getElementById("camura-banner-prev");
+    const nextButton = document.getElementById("camura-banner-next");
+
+    if (!track) return;
+
+    const slides = track.querySelectorAll(".camura-banner-item");
+
+    if (slides.length <= 1) return;
+
+    let autoplay;
+
+    function moveBanner(direction) {
+        const firstSlide = slides[0];
+        const slideStyle = window.getComputedStyle(track);
+        const gap = parseFloat(slideStyle.columnGap) || 0;
+        const slideWidth = firstSlide.getBoundingClientRect().width;
+        const maxScroll = track.scrollWidth - track.clientWidth;
+
+        if (direction > 0) {
+            if (track.scrollLeft >= maxScroll - 5) {
+                track.scrollTo({
+                    left: 0,
+                    behavior: "smooth"
+                });
+            } else {
+                track.scrollBy({
+                    left: slideWidth + gap,
+                    behavior: "smooth"
+                });
+            }
+        } else {
+            if (track.scrollLeft <= 5) {
+                track.scrollTo({
+                    left: maxScroll,
+                    behavior: "smooth"
+                });
+            } else {
+                track.scrollBy({
+                    left: -(slideWidth + gap),
+                    behavior: "smooth"
+                });
+            }
+        }
+    }
+
+    function startAutoplay() {
+        stopAutoplay();
+
+        if (window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches) {
+            return;
+        }
+
+        autoplay = setInterval(function () {
+            if (
+                document.hidden ||
+                track.matches(":hover") ||
+                track.contains(document.activeElement)
+            ) {
+                return;
+            }
+
+            moveBanner(1);
+        }, 4500);
+    }
+
+    function stopAutoplay() {
+        if (autoplay) {
+            clearInterval(autoplay);
+            autoplay = null;
+        }
+    }
+
+    if (nextButton) {
+        nextButton.addEventListener("click", function () {
+            moveBanner(1);
+        });
+    }
+
+    if (previousButton) {
+        previousButton.addEventListener("click", function () {
+            moveBanner(-1);
+        });
+    }
+
+    track.addEventListener("mouseenter", stopAutoplay);
+    track.addEventListener("mouseleave", startAutoplay);
+    track.addEventListener("focusin", stopAutoplay);
+    track.addEventListener("focusout", startAutoplay);
+
+    document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+            stopAutoplay();
+        } else {
+            startAutoplay();
+        }
+    });
+
+    startAutoplay();
+});
+</script>
 
 <script>
 function scrollCamuraProducts(trackId, direction) {

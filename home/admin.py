@@ -14,6 +14,8 @@ from .models import (
     CCTVEngineer,
     JobOpening,
     ProductReview,
+    Banner,
+
 )
 
 
@@ -694,3 +696,66 @@ class JobOpeningAdmin(admin.ModelAdmin):
     search_fields = ("title", "location", "qualification")
     list_editable = ("is_active",)
     ordering = ("-created_at",)
+    
+    
+    
+    
+    
+    
+
+@admin.register(Banner)
+class BannerAdmin(admin.ModelAdmin):
+    list_display = (
+        "title",
+        "category",
+        "display_order",
+        "is_active",
+        "start_date",
+        "end_date",
+    )
+
+    list_filter = ("category", "is_active")
+    search_fields = ("title",)
+    list_editable = ("display_order", "is_active")
+    ordering = ("display_order", "-created_at")
+
+    readonly_fields = ("created_at",)
+
+    fieldsets = (
+        (
+            "Banner Information",
+            {
+                "fields": (
+                    "title",
+                    "category",
+                    "link_url",
+                )
+            },
+        ),
+        (
+            "Banner Images",
+            {
+                "fields": (
+                    "desktop_image",
+                    "mobile_image",
+                )
+            },
+        ),
+        (
+            "Display Settings",
+            {
+                "fields": (
+                    "display_order",
+                    "is_active",
+                    "start_date",
+                    "end_date",
+                )
+            },
+        ),
+        (
+            "System Information",
+            {
+                "fields": ("created_at",)
+            },
+        ),
+    )
