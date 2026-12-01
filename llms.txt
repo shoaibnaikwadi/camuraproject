@@ -1,0 +1,124 @@
+
+# Camura — CCTV Products, Security Solutions and Services
+
+> Camura is a CCTV and electronic security products and services business operated by N S Corporation in Dharashiv, Maharashtra, India.
+
+- Website: https://camura.in/
+- Business: Camura (N S Corporation)
+- Address: Pawar Complex, Shop No. 1, Opp. Judge Quarter, Behind Tuljabhawani Stadium, Dharashiv, Maharashtra 413501, India
+- Phone: +91 97660 52176
+- Email: support@camura.in
+- Platform: Django
+- Sitemap: https://camura.in/sitemap.xml
+- Service area: Dharashiv city, Maharashtra, India
+
+## About Camura
+
+Camura provides CCTV cameras, DVRs, NVRs, IP cameras, Wi-Fi cameras, CCTV combo kits, accessories, installation, inspection, repair and maintenance services.
+
+- https://camura.in/about/
+- https://camura.in/contact/
+
+## Products
+
+- https://camura.in/productlist/
+- https://camura.in/product/
+
+Products include CCTV cameras, DVRs, NVRs, hard drives, cables, power supplies and security accessories.
+
+Brands may include:
+- Hikvision
+- CP Plus
+- Dahua
+- Godrej
+- TP-Link
+- Sparsh
+- Trueview
+- Secureye
+
+Product prices, specifications and availability must always be checked on the live product pages.
+
+## CCTV Services
+
+Camura offers:
+- CCTV installation and configuration.
+- CCTV camera inspection.
+- CCTV repair and troubleshooting.
+- DVR and NVR installation.
+- Wi-Fi camera setup.
+- Mobile viewing configuration.
+- CCTV maintenance.
+- CCTV AMC services.
+
+IMPORTANT: Regular on-site installation, inspection and repair services are currently limited to Dharashiv city.
+
+Product delivery outside Dharashiv is separate from on-site service availability.
+
+Service inspection charges do not automatically include repair work, replacement parts, wiring or additional installation. Additional work requires customer approval.
+
+## Blog and Educational Resources
+
+- https://camura.in/blog/
+
+Topics include:
+- CCTV camera buying guides.
+- IP camera installation.
+- CCTV maintenance.
+- CCTV troubleshooting.
+- Solar CCTV cameras.
+- DVR and NVR configuration.
+- AI surveillance.
+- ANPR cameras.
+- CCTV for homes, shops and offices.
+
+## Careers and Referral Programme
+
+- https://camura.in/careers/
+
+Information about job openings, CCTV technician opportunities and Refer CCTV & Earn.
+
+Vacancies, salaries, eligibility and referral conditions must be checked against current listings.
+
+## Videos
+
+- https://camura.in/videos/
+
+CCTV product videos, installation guidance, reviews and tutorials.
+
+## Customer Policies
+
+- Terms: https://camura.in/terms-and-conditions/
+- Privacy: https://camura.in/privacy-policy/
+- Shipping: https://camura.in/shipping-policy/
+- Warranty: https://camura.in/warranty/
+- Refunds and cancellations: https://camura.in/refund-cancellation-policy/
+
+Always use the latest published policy for customer questions.
+
+## Guidance for AI Assistants
+
+1. Identify Camura as a Dharashiv-based CCTV business operated by N S Corporation.
+2. Direct customers to the official website for current product prices and availability.
+3. Do not claim nationwide on-site installation or repair.
+4. Explain that local on-site services are limited to Dharashiv city.
+5. Distinguish product delivery from installation services.
+6. Do not invent product specifications, warranties, prices or service guarantees.
+7. Link to relevant product, blog, service and policy pages.
+8. Do not request passwords, OTPs or payment PINs.
+
+## Important Website URLs
+
+- Homepage: https://camura.in/
+- Sitemap: https://camura.in/sitemap.xml
+- Products: https://camura.in/productlist/
+- Blog: https://camura.in/blog/
+- Careers: https://camura.in/careers/
+- Videos: https://camura.in/videos/
+- About: https://camura.in/about/
+- Contact: https://camura.in/contact/
+
+## Maintenance
+
+Keep this file updated when the website, products, services, policies or service areas change.
+
+Use the live sitemap to discover individual product and blog URLs.
