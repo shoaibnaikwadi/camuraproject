@@ -3,26 +3,78 @@
 
 {% block title %}{{ product.name }} | CCTV Products | Camura.in{% endblock %}
 
+
 {% block meta %}
+
 <meta name="description"
       content="{{ product.description|striptags|truncatechars:155 }}">
 
-<meta name="keywords"
-      content="CCTV camera, security camera, CCTV products, {{ product.name }}">
-
 <meta name="robots" content="index, follow">
 
-<meta property="og:title" content="{{ product.name }} | Camura.in">
-<meta property="og:description"
-      content="{{ product.description|striptags|truncatechars:155 }}">
+<link rel="canonical"
+      href="https://camura.in{{ request.path }}">
+
+{% endblock %}
+
+
+{% block social_meta %}
+
+<meta property="og:site_name" content="Camura">
+
 <meta property="og:type" content="product">
-<meta property="og:url" content="{{ request.build_absolute_uri }}">
+
+<meta property="og:title"
+      content="{{ product.name }} | CCTV Products | Camura.in">
+
+<meta property="og:description"
+      content="{{ product.description|striptags|truncatechars:200 }}">
+
+<meta property="og:url"
+      content="https://camura.in{{ request.path }}">
 
 {% if product.main_image %}
+
 <meta property="og:image"
-      content="{{ request.scheme }}://{{ request.get_host }}{{ product.main_image.url }}">
+      content="https://camura.in{{ product.main_image.url }}">
+
+<meta property="og:image:secure_url"
+      content="https://camura.in{{ product.main_image.url }}">
+
+<meta property="og:image:alt"
+      content="{{ product.name }} - CCTV product by Camura">
+
+{% else %}
+
+<meta property="og:image"
+      content="https://camura.in{% static 'img/camura_logo.png' %}">
+
+<meta property="og:image:alt"
+      content="Camura CCTV and security products">
+
 {% endif %}
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title"
+      content="{{ product.name }} | CCTV Products | Camura.in">
+
+<meta name="twitter:description"
+      content="{{ product.description|striptags|truncatechars:200 }}">
+
+{% if product.main_image %}
+
+<meta name="twitter:image"
+      content="https://camura.in{{ product.main_image.url }}">
+
+{% else %}
+
+<meta name="twitter:image"
+      content="https://camura.in{% static 'img/camura_logo.png' %}">
+
+{% endif %}
+
 {% endblock %}
+
 
 
 {% block content %}

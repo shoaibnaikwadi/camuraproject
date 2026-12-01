@@ -21,47 +21,49 @@
     <!-- =====================================================
          META
     ====================================================== -->
-
+    
     {% block meta %}
 
     <meta name="description"
-          content="Buy CCTV cameras, CCTV combo packages, installation and security solutions in Dharashiv. Best prices at Camura.in">
+          content="Shop CCTV cameras and accessories at Camura. CCTV installation, inspection and repair services are available in Dharashiv city.">
 
-    <meta property="og:site_name" content="Camura.in">
-
-    <meta property="og:type" content="website">
-
-    <meta property="og:title"
-          content="{% block og_title %}CCTV Cameras & Packages | Camura.in{% endblock %}">
-
-    <meta property="og:description"
-          content="{% block og_description %}Best CCTV cameras, combo packages & installation services in Dharashiv.{% endblock %}">
-
-    <meta property="og:url"
-          content="{{ request.build_absolute_uri|cut:'?' }}">
-
-    <meta property="og:image"
-          content="https://www.camura.in{% static 'img/camura_logo.png' %}">
+    <link rel="canonical"
+          href="https://camura.in{{ request.path }}">
 
     <meta name="robots" content="index, follow">
 
+<!-- Open Graph -->
+    <meta property="og:site_name" content="Camura.in">
+    <meta property="og:type" content="website">
+
+    <meta property="og:title"
+          content="Camura | CCTV Cameras & Security Solutions">
+
+    <meta property="og:description"
+          content="Shop CCTV cameras and accessories at Camura. On-site CCTV installation and repair in Dharashiv city.">
+
+    <meta property="og:url"
+          content="https://camura.in{{ request.path }}">
+
+    <meta property="og:image"
+          content="https://camura.in{% static 'img/camura_logo.png' %}">
 
     <!-- Twitter -->
-
-    <meta name="twitter:card"
-          content="summary_large_image">
+    <meta name="twitter:card" content="summary">
 
     <meta name="twitter:title"
-          content="CCTV Cameras & Packages | Camura.in">
+          content="Camura | CCTV Cameras & Security Solutions">
 
     <meta name="twitter:description"
-          content="Best CCTV cameras, combo packages & installation services in Dharashiv.">
+          content="Shop CCTV cameras and accessories. Book CCTV inspection and repair in Dharashiv city.">
 
     <meta name="twitter:image"
-          content="https://www.camura.in{% static 'img/camura_logo.png' %}">
+          content="https://camura.in{% static 'img/camura_logo.png' %}">
 
     {% endblock %}
 
+    
+    
     <!--===========================================================
     for mobile app
     ================================================================-->
@@ -82,7 +84,7 @@
          GOOGLE ANALYTICS
     ====================================================== -->
 
-    <script async
+    <!-- <script async
             src="https://www.googletagmanager.com/gtag/js?id=G-68ZCLQF1JX">
     </script>
 
@@ -98,152 +100,63 @@
 
         gtag('config', 'G-68ZCLQF1JX');
 
-    </script>
+    </script> -->
 
 
 
-    <!-- =====================================================
-         ORGANIZATION SCHEMA
-    ====================================================== -->
 
-    <script type="application/ld+json">
+    
+    <script>
+    (function () {
+        const CONSENT_KEY = "camura_cookie_consent";
 
-    {
-        "@context": "https://schema.org",
+        let consent = null;
 
-        "@type": "Organization",
-
-        "name": "Camura",
-
-        "url": "https://www.camura.in/",
-
-        "logo": "https://www.camura.in/static/img/camura_logo.png",
-
-        "sameAs": [
-            "https://www.facebook.com/camura",
-            "https://www.instagram.com/camura",
-            "https://twitter.com/camura"
-        ],
-
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+91-9850504728",
-            "contactType": "customer support",
-            "areaServed": "IN"
+        try {
+            consent = localStorage.getItem(CONSENT_KEY);
+        } catch (error) {
+            // Keep analytics disabled if storage is unavailable.
         }
-    }
 
+        // Do not load Google Analytics without saved consent.
+        if (consent !== "accepted") {
+            return;
+        }
+
+        window.dataLayer = window.dataLayer || [];
+
+        window.gtag = function () {
+            window.dataLayer.push(arguments);
+        };
+
+        gtag("consent", "default", {
+            analytics_storage: "denied",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            ad_personalization: "denied"
+        });
+
+        gtag("consent", "update", {
+            analytics_storage: "granted"
+        });
+
+        gtag("js", new Date());
+        gtag("config", "G-68ZCLQF1JX");
+
+        const script = document.createElement("script");
+        script.async = true;
+        script.src =
+            "https://www.googletagmanager.com/gtag/js?id=G-68ZCLQF1JX";
+
+        document.head.appendChild(script);
+    })();
     </script>
 
 
 
-    <!-- =====================================================
-         BREADCRUMB SCHEMA
-    ====================================================== -->
-
-    <script type="application/ld+json">
-
-    {
-        "@context": "https://schema.org",
-
-        "@type": "BreadcrumbList",
-
-        "itemListElement": [
-
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": "https://www.camura.in/"
-            },
-
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Shop",
-                "item": "https://www.camura.in/productlist/"
-            }
-
-        ]
-    }
-
-    </script>
 
 
 
-    <!-- =====================================================
-         BLOG SCHEMA
-    ====================================================== -->
-
-    <script type="application/ld+json">
-
-    {
-        "@context": "https://schema.org",
-
-        "@type": "Blog",
-
-        "name": "Camura Blog",
-
-        "url": "https://www.camura.in/blog/",
-
-        "blogPost": [
-
-            {
-                "@type": "BlogPosting",
-
-                "headline": "Top 5 CCTV Cameras for Home Security",
-
-                "image": "https://www.camura.in/static/img/blog1.jpg",
-
-                "author": {
-                    "@type": "Person",
-                    "name": "Camura Team"
-                },
-
-                "datePublished": "2025-01-15",
-
-                "dateModified": "2025-01-15",
-
-                "description": "Discover the best CCTV cameras for home security in Dharashiv."
-            }
-
-        ]
-    }
-
-    </script>
-
-
-
-    <!-- =====================================================
-         SERVICE SCHEMA
-    ====================================================== -->
-
-    <script type="application/ld+json">
-
-    {
-        "@context": "https://schema.org",
-
-        "@type": "Service",
-
-        "name": "CCTV Installation Service",
-
-        "provider": {
-
-            "@type": "Organization",
-
-            "name": "Camura",
-
-            "url": "https://www.camura.in/"
-        },
-
-        "areaServed": "IN",
-
-        "serviceType": "CCTV Installation",
-
-        "url": "https://www.camura.in/book-service/"
-    }
-
-    </script>
 
 
 
@@ -262,6 +175,10 @@
 
 
     <!-- Google Font -->
+
+    <!-- Preconnect to font servers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
           rel="stylesheet">
@@ -655,7 +572,7 @@
 
                 bottom: 0;
 
-                height: 68px;
+                height: calc(68px + env(safe-area-inset-bottom));
 
                 background: #ffffff;
 
@@ -669,6 +586,8 @@
 
                 padding-bottom:
                     env(safe-area-inset-bottom);
+                
+                box-sizing: border-box;
 
             }
 
@@ -782,9 +701,7 @@
             /* Page bottom space */
 
             body {
-
-                padding-bottom: 75px;
-
+                    padding-bottom: calc(75px + env(safe-area-inset-bottom));
             }
 
 
@@ -900,6 +817,136 @@
 
         }
 
+        /* Bajaj Finance Blinking Banner */
+
+.bajaj-finance-banner {
+    background: linear-gradient(90deg, #0033a0, #007bff);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    border-bottom: 2px solid #ffc107;
+}
+
+.finance-blink {
+    display: inline-block;
+    animation: financeFlash 1.5s ease-in-out infinite;
+}
+
+@keyframes financeFlash {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+    .bajaj-finance-banner {
+        font-size: 12px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .finance-blink {
+        animation: none;
+    }
+}
+
+
+
+
+/* CAMURA COOKIE CONSENT */
+.camura-cookie-banner {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    z-index: 12000;
+    width: min(560px, calc(100% - 40px));
+    padding: 22px;
+    color: #212529;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 16px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, .18);
+}
+
+.camura-cookie-banner[hidden] {
+    display: none !important;
+}
+
+.camura-cookie-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.camura-cookie-icon {
+    font-size: 30px;
+}
+
+.camura-cookie-text h5 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.camura-cookie-text p {
+    margin: 0;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.camura-cookie-text a {
+    color: #0d6efd;
+    text-decoration: underline;
+}
+
+.camura-cookie-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.camura-cookie-btn {
+    flex: 1;
+    min-height: 44px;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.camura-cookie-reject {
+    background: #fff;
+    color: #212529;
+    border: 1px solid #ced4da;
+}
+
+.camura-cookie-accept {
+    background: #0d6efd;
+    color: #fff;
+    border: 1px solid #0d6efd;
+}
+
+@media (max-width: 480px) {
+    .camura-cookie-banner {
+        left: 10px;
+        bottom: 85px;
+        width: calc(100% - 20px);
+        padding: 16px;
+    }
+
+    .camura-cookie-actions {
+        flex-direction: column-reverse;
+    }
+}
+
     </style>
 
 
@@ -949,7 +996,7 @@
 
                 <!-- Cart -->
 
-                <a href="{% url 'cart' %}"
+                <a href="#"
                    class="mobile-top-icon">
 
                     <i class="bi bi-cart3"></i>
@@ -1059,22 +1106,24 @@
 
                     <ul class="dropdown-menu">
 
+                        <!-- <li>
+
+                            <a href="#" class="dropdown-item"> CCTV Combo Kits </a>
+                        </li> -->
                         <li>
 
-                            <a class="dropdown-item"
-                               href="/productlist/">
+                            <a href="{% url 'accessories' %}" class="dropdown-item"> CCTV Accessories </a>
 
-                                <i class="bi bi-camera-video me-2"></i>
-
-                                CCTV Combo Kits
-
-                            </a>
-
+                            
                         </li>
 
                     </ul>
 
+
                 </li>
+
+
+                
 
 
                 <!-- SERVICE BOOKING -->
@@ -1097,6 +1146,17 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'booking_list' %}">
                             Bookings
+                        </a>
+                    </li>
+
+                {% endif %}
+
+
+                {% if request.user.is_authenticated and request.user.is_superuser %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'admin_orders' %}">
+                            Received Order's
                         </a>
                     </li>
 
@@ -1348,6 +1408,19 @@
 
     </a>
 
+<!-- accesories  -->
+
+    <a href="{% url 'accessories' %}"
+        class="mobile-bottom-item
+        {% if request.resolver_match.url_name == 'accessories' %}
+            active
+        {% endif %}">
+
+        <i class="bi bi-bag"></i>
+
+        <span>Accesories</span>
+
+    </a>    
 
     <!-- CART -->
 
@@ -1426,6 +1499,15 @@
 </nav>
 
 
+<!-- Bajaj Finance Offer Banner -->
+<div class="bajaj-finance-banner text-center py-2 px-2">
+    <span class="finance-blink">
+        💳 Bajaj Finance Available!
+        Easy EMI on All CCTV Products Above ₹10,000
+        🎉
+    </span>
+</div>
+
 
 <!-- =========================================================
      PAGE CONTENT
@@ -1484,7 +1566,7 @@
 
                 <p>
 
-                    <a href="/productlist"
+                    <a href="{% url 'product_list' %}"
                        class="text-white text-decoration-none">
 
                         CCTV Combo Kits
@@ -1504,6 +1586,65 @@
                     </a>
 
                 </p>
+                <p>
+                    {% if request.user.is_authenticated and request.user.is_superuser %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'registered_engineers' %}">
+                            <i class="bi bi-person-badge"></i>
+                            Registered Engineers
+                        </a>
+                    </li>
+
+                </p>
+                
+
+                {% endif %}
+
+
+
+
+                
+
+                <p>
+
+                    <a href="{% url 'careers' %}"
+                       class="text-white text-decoration-none">
+
+                        Career
+
+                    </a>
+
+                </p>
+
+
+                <p>
+
+                    <a href="{% url 'affiliate:apply' %}"
+                        class="text-white text-decoration-none">
+                        Affiliate
+                    </a>
+
+                </p>
+
+
+                <p>
+
+                    <a href="{% url 'affiliate:dashboard' %}"
+                        class="text-white text-decoration-none">
+                        Affiliate dashboard
+                    </a>
+
+                </p>
+                <p>
+                    <a href="{% url 'videos' %}"
+                        class="text-white text-decoration-none">
+                        Videos
+                    </a>
+
+                </p>
+
+
 
             </div>
 
@@ -1613,7 +1754,7 @@
 
                     <i class="bi bi-telephone-fill me-2"></i>
 
-                    +91 98 5050 4728
+                    +91 9766 052176
 
                 </p>
 
@@ -1652,8 +1793,16 @@
 <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}">
 </script>
 
+<!-- =========================================================
+     google tag manager
+========================================================= -->
 
-
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP6DWH9B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <!-- =========================================================
      DJANGO MESSAGES / TOAST
 ========================================================= -->
@@ -1729,15 +1878,17 @@ document.addEventListener("DOMContentLoaded", function () {
      WHATSAPP
 ========================================================= -->
 
-<a href="https://wa.me/919850504728?text=Hi%20I%20have%20visited%20Camura.in%20and%20I%20need%20some%20help."
+<a href="https://wa.me/919766052176?text=Hi%20I%20have%20visited%20Camura.in%20and%20I%20need%20some%20help."
    class="whatsapp-float"
    target="_blank"
    title="Chat with us on WhatsApp"
    aria-label="Chat with Camura on WhatsApp">
 
-    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+    <img src="{% static 'img/whatsapp.webp' %}"
          alt="WhatsApp"
-         class="whatsapp-icon">
+         class="whatsapp-icon"
+         width="45"
+         height="45">
 
 </a>
 
@@ -1832,6 +1983,52 @@ if ("serviceWorker" in navigator) {
         </div>
     </div>
 </div>
+
+
+
+
+<!-- CAMURA COOKIE CONSENT BANNER -->
+<div id="camuraCookieBanner"
+     class="camura-cookie-banner"
+     role="dialog"
+     aria-label="Cookie consent"
+     aria-describedby="camuraCookieMessage"
+     hidden>
+
+    <div class="camura-cookie-content">
+        <div class="camura-cookie-icon" aria-hidden="true">🍪</div>
+
+        <div class="camura-cookie-text">
+            <h5>We use cookies</h5>
+            <p id="camuraCookieMessage">
+                Camura uses cookies to improve your browsing experience
+                and measure website traffic through Google Analytics.
+                You can accept all cookies or reject non-essential cookies.
+                Read our
+                <a href="{% url 'privacy_policy' %}">Privacy Policy</a>.
+            </p>
+        </div>
+    </div>
+
+    <div class="camura-cookie-actions">
+        <button type="button"
+                id="camuraRejectCookies"
+                class="camura-cookie-btn camura-cookie-reject">
+            Reject Non-Essential
+        </button>
+
+        <button type="button"
+                id="camuraAcceptCookies"
+                class="camura-cookie-btn camura-cookie-accept">
+            Accept All
+        </button>
+    </div>
+</div>
+
+
+
+
+
 <script>
 
 let deferredPrompt = null;
@@ -1982,6 +2179,64 @@ window.addEventListener("appinstalled", function () {
     deferredPrompt = null;
 
 });
+
+
+
+
+
+
+/* CAMURA COOKIE CONSENT */
+(function () {
+    const KEY = "camura_cookie_consent";
+
+    const banner = document.getElementById("camuraCookieBanner");
+    const acceptButton = document.getElementById("camuraAcceptCookies");
+    const rejectButton = document.getElementById("camuraRejectCookies");
+
+    if (!banner || !acceptButton || !rejectButton) {
+        return;
+    }
+
+    function getConsent() {
+        try {
+            return localStorage.getItem(KEY);
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function saveConsent(value) {
+        try {
+            localStorage.setItem(KEY, value);
+            return true;
+        } catch (error) {
+            return false;
+        }
+    }
+
+    const choice = getConsent();
+
+    // Show the banner unless the visitor has already made a choice.
+    banner.hidden = choice === "accepted" || choice === "rejected";
+
+    acceptButton.addEventListener("click", function () {
+        if (!saveConsent("accepted")) {
+            return;
+        }
+
+        // The consent-aware GA loader in <head> will now run.
+        window.location.reload();
+    });
+
+    rejectButton.addEventListener("click", function () {
+        if (!saveConsent("rejected")) {
+            return;
+        }
+
+        banner.hidden = true;
+    });
+})();
+
 
 </script>
 

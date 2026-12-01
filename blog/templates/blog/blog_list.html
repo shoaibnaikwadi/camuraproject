@@ -11,69 +11,19 @@ Camura Blog | CCTV & Security Guides
 <meta name="description"
       content="Read the latest articles on CCTV, security systems, installation tips, and technology guides from Camura.">
 
-<meta name="robots"
-      content="index, follow">
+<meta name="robots" content="index, follow">
 
-<link rel="canonical"
-      href="https://camura.in{{ request.path }}">
+<link rel="canonical" href="https://camura.in{{ request.path }}">
 
-
-<!-- ========================= -->
-<!-- Open Graph -->
-<!-- ========================= -->
-
-<meta property="og:site_name"
-      content="Camura">
-
-<meta property="og:type"
-      content="website">
-
-<meta property="og:title"
-      content="Camura Blog - Latest CCTV & Technology Articles">
-
-<meta property="og:description"
-      content="Read the latest articles on CCTV, security systems, installation tips, and technology guides from Camura.">
-
-<meta property="og:url"
-      content="https://camura.in{{ request.path }}">
-
-<meta property="og:image"
-      content="https://camura.in{% static 'img/camura_logo.png' %}">
-
-
-<!-- ========================= -->
-<!-- Twitter -->
-<!-- ========================= -->
-
-<meta name="twitter:card"
-      content="summary">
-
-<meta name="twitter:title"
-      content="Camura Blog - Latest CCTV & Technology Articles">
-
-<meta name="twitter:description"
-      content="Read the latest articles on CCTV, security systems, installation tips, and technology guides from Camura.">
-
-<meta name="twitter:image"
-      content="https://camura.in{% static 'img/camura_logo.png' %}">
-
-
-<!-- ========================= -->
 <!-- Blog Structured Data -->
-<!-- ========================= -->
-
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
     "@type": "Blog",
     "@id": "https://camura.in{% url 'blog_list' %}#blog",
-
     "name": "Camura Blog",
-
     "description": "CCTV camera guides, installation tips and security technology articles.",
-
     "url": "https://camura.in{% url 'blog_list' %}",
-
     "publisher": {
         "@type": "Organization",
         "@id": "https://camura.in/#organization",
@@ -84,44 +34,66 @@ Camura Blog | CCTV & Security Guides
 }
 </script>
 
-
-<!-- ========================= -->
 <!-- Blog ItemList Structured Data -->
-<!-- ========================= -->
-
 <script type="application/ld+json">
 {{ blog_list_schema|safe }}
 </script>
 
-
-<!-- ========================= -->
 <!-- Breadcrumb Structured Data -->
-<!-- ========================= -->
-
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-
     "itemListElement": [
-
         {
             "@type": "ListItem",
             "position": 1,
             "name": "Home",
             "item": "https://camura.in/"
         },
-
         {
             "@type": "ListItem",
             "position": 2,
             "name": "Blog",
             "item": "https://camura.in{% url 'blog_list' %}"
         }
-
     ]
 }
 </script>
+
+{% endblock %}
+
+
+{% block social_meta %}
+
+<meta property="og:site_name" content="Camura">
+<meta property="og:type" content="website">
+
+<meta property="og:title"
+      content="Camura Blog | CCTV & Security Guides">
+
+<meta property="og:description"
+      content="Read the latest articles on CCTV, security systems, installation tips, and technology guides from Camura.">
+
+<meta property="og:url"
+      content="https://camura.in{{ request.path }}">
+
+<meta property="og:image"
+      content="https://camura.in{% static 'img/camura_logo.png' %}">
+
+<meta property="og:image:alt"
+      content="Camura CCTV and security guides">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title"
+      content="Camura Blog | CCTV & Security Guides">
+
+<meta name="twitter:description"
+      content="Read the latest articles on CCTV, security systems, installation tips, and technology guides from Camura.">
+
+<meta name="twitter:image"
+      content="https://camura.in{% static 'img/camura_logo.png' %}">
 
 {% endblock %}
 

@@ -18,29 +18,30 @@
     </title>
 
 
-    <!-- =====================================================
-         META
-    ====================================================== -->
-    
+      <!-- SEO META -->
     {% block meta %}
 
     <meta name="description"
           content="Shop CCTV cameras and accessories at Camura. CCTV installation, inspection and repair services are available in Dharashiv city.">
 
-    <link rel="canonical"
-          href="https://camura.in{{ request.path }}">
-
     <meta name="robots" content="index, follow">
 
-<!-- Open Graph -->
-    <meta property="og:site_name" content="Camura.in">
+    <link rel="canonical" href="https://camura.in{{ request.path }}">
+
+    {% endblock %}
+
+
+    <!-- OPEN GRAPH AND SOCIAL META -->
+    {% block social_meta %}
+
+    <meta property="og:site_name" content="Camura">
     <meta property="og:type" content="website">
 
     <meta property="og:title"
           content="Camura | CCTV Cameras & Security Solutions">
 
     <meta property="og:description"
-          content="Shop CCTV cameras and accessories at Camura. On-site CCTV installation and repair in Dharashiv city.">
+          content="Shop CCTV cameras and accessories at Camura. Professional CCTV installation and repair in Dharashiv city.">
 
     <meta property="og:url"
           content="https://camura.in{{ request.path }}">
@@ -48,20 +49,21 @@
     <meta property="og:image"
           content="https://camura.in{% static 'img/camura_logo.png' %}">
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image:alt"
+          content="Camura CCTV and security solutions">
+
+    <meta name="twitter:card" content="summary_large_image">
 
     <meta name="twitter:title"
           content="Camura | CCTV Cameras & Security Solutions">
 
     <meta name="twitter:description"
-          content="Shop CCTV cameras and accessories. Book CCTV inspection and repair in Dharashiv city.">
+          content="CCTV cameras, installation and repair services in Dharashiv, Maharashtra.">
 
     <meta name="twitter:image"
           content="https://camura.in{% static 'img/camura_logo.png' %}">
 
     {% endblock %}
-
     
     
     <!--===========================================================
