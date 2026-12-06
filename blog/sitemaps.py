@@ -5,11 +5,12 @@ from .models import BlogPost
 
 
 class BlogSitemap(Sitemap):
-    changefreq = "daily"
-    priority = 0.9
+    changefreq = "weekly"
+    priority = 0.8
+    protocol = "https"
 
     def items(self):
-        return BlogPost.objects.all()
+        return BlogPost.objects.all().order_by("-updated_at")
 
     def location(self, obj):
         return reverse(
