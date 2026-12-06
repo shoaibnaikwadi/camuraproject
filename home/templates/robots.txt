@@ -1,28 +1,38 @@
 User-agent: *
+
+# Django administration and private pages
 Disallow: /admin/
-Disallow: /cart/
-Disallow: /checkout/
 Disallow: /accounts/
-Disallow: /media/private/
-Disallow: /cart-checkout/
-Disallow: /buy-now/
-Disallow: /process-buy-now/
-Disallow: /cod-payment/
-Disallow: /payment-success/
-Disallow: /my-orders/
 Disallow: /profile/
 Disallow: /addresses/
 Disallow: /select-address/
 Disallow: /address/delete/
-Disallow: /booking-payment/
-Disallow: /booking-payment-success/
-Disallow: /my-bookings/
-Disallow: /admin-orders/
 Disallow: /registered-engineers/
 
+# Cart and checkout
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /cart-checkout/
+Disallow: /buy-now/
+Disallow: /process-buy-now/
+Disallow: /cod-payment/
+
+# Payments and orders
+Disallow: /payment-success/
+Disallow: /booking-payment/
+Disallow: /booking-payment-success/
+Disallow: /my-orders/
+Disallow: /my-bookings/
+Disallow: /admin-orders/
+
+# Private media
+Disallow: /media/private/
+
+# Allow public resources
 Allow: /static/
 Allow: /staticfiles/
 Allow: /google-feed/
 Allow: /engineer/register/
 
-Sitemap: https://camura.in/sitemap.xml
+# Sitemap
+Sitemap: https://www.camura.in/sitemap.xml
