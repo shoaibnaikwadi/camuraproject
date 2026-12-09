@@ -4,13 +4,16 @@
 
 {% block title %}{{ product.name }} | CCTV Products | Camura.in{% endblock %}
 
+
 {% block meta %}
-{{ block.super }}
 <meta name="description"
-      content="{{ product.description|striptags|truncatechars:155 }}">
+      content="{{ product.name|striptags|truncatechars:100 }}{% if product.category %} - {{ product.category.name|striptags }}{% endif %}. Buy from Camura, Dharashiv.">
+
 <meta name="robots" content="index, follow">
+
 <link rel="canonical" href="https://camura.in{{ request.path }}">
 {% endblock %}
+
 
 {% block social_meta %}
 <meta property="og:site_name" content="Camura">
