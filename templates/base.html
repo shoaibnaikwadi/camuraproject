@@ -1,14 +1,10 @@
-
-
 {% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
@@ -17,101 +13,42 @@
         {% endblock %}
     </title>
 
-
-      <!-- SEO META -->
+    <!-- SEO META -->
     {% block meta %}
-
     <meta name="description"
         content="{% block meta_description %}CCTV cameras and security solutions by Camura in Dharashiv, Maharashtra.{% endblock %}">
-
     <meta name="robots" content="index, follow">
-
     <link rel="canonical" href="https://camura.in{{ request.path }}">
-
     {% endblock %}
-
 
     <!-- OPEN GRAPH AND SOCIAL META -->
     {% block social_meta %}
-
     <meta property="og:site_name" content="Camura">
     <meta property="og:type" content="website">
-
-    <meta property="og:title"
-          content="Camura | CCTV Cameras & Security Solutions">
-
-    <meta property="og:description"
-          content="Shop CCTV cameras and accessories at Camura. Professional CCTV installation and repair in Dharashiv city.">
-
-    <meta property="og:url"
-          content="https://camura.in{{ request.path }}">
-
-    <meta property="og:image"
-          content="https://camura.in{% static 'img/camura_logo2.png' %}">
-
-    <meta property="og:image:alt"
-          content="Camura CCTV and security solutions">
-
+    <meta property="og:title" content="Camura | CCTV Cameras & Security Solutions">
+    <meta property="og:description" content="Shop CCTV cameras and accessories at Camura. Professional CCTV installation and repair in Dharashiv city.">
+    <meta property="og:url" content="https://camura.in{{ request.path }}">
+    <meta property="og:image" content="https://camura.in{% static 'img/camura_logo2.png' %}">
+    <meta property="og:image:alt" content="Camura CCTV and security solutions">
     <meta name="twitter:card" content="summary_large_image">
-
-    <meta name="twitter:title"
-          content="Camura | CCTV Cameras & Security Solutions">
-
-    <meta name="twitter:description"
-          content="CCTV cameras, installation and repair services in Dharashiv, Maharashtra.">
-
-    <meta name="twitter:image"
-          content="https://camura.in{% static 'img/camura_logo.png' %}">
-
+    <meta name="twitter:title" content="Camura | CCTV Cameras & Security Solutions">
+    <meta name="twitter:description" content="CCTV cameras, installation and repair services in Dharashiv, Maharashtra.">
+    <meta name="twitter:image" content="https://camura.in{% static 'img/camura_logo.png' %}">
     {% endblock %}
-    
-    
-    <!--===========================================================
-    for mobile app
-    ================================================================-->
 
+    <!-- PWA / MOBILE APP META -->
     <link rel="manifest" href="{% static 'manifest.json' %}">
-    <meta name="theme-color" content="#0d6efd">
+    <meta name="theme-color" content="#0a1628">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Camura">
-
     <link rel="apple-touch-icon" href="{% static 'img/camura-icon-192.png' %}">
 
-    
-
-
-    <!-- =====================================================
-         GOOGLE ANALYTICS
-    ====================================================== -->
-
-    <!-- <script async
-            src="https://www.googletagmanager.com/gtag/js?id=G-68ZCLQF1JX">
-    </script>
-
-    <script>
-
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-
-        gtag('js', new Date());
-
-        gtag('config', 'G-68ZCLQF1JX');
-
-    </script> -->
-
-
-
-
-    
+    <!-- CONSENT-GATED GOOGLE ANALYTICS -->
     <script>
     (function () {
         const CONSENT_KEY = "camura_cookie_consent";
-
         let consent = null;
 
         try {
@@ -120,13 +57,11 @@
             // Keep analytics disabled if storage is unavailable.
         }
 
-        // Do not load Google Analytics without saved consent.
         if (consent !== "accepted") {
             return;
         }
 
         window.dataLayer = window.dataLayer || [];
-
         window.gtag = function () {
             window.dataLayer.push(arguments);
         };
@@ -147,888 +82,555 @@
 
         const script = document.createElement("script");
         script.async = true;
-        script.src =
-            "https://www.googletagmanager.com/gtag/js?id=G-68ZCLQF1JX";
-
+        script.src = "https://www.googletagmanager.com/gtag/js?id=G-68ZCLQF1JX";
         document.head.appendChild(script);
     })();
     </script>
 
+    <!-- BOOTSTRAP & ICONS -->
+    <link href="{% static 'bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
-
-
-
-
-
-
-
-    <!-- =====================================================
-         BOOTSTRAP
-    ====================================================== -->
-
-    <link href="{% static 'bootstrap/css/bootstrap.min.css' %}"
-          rel="stylesheet">
-
-
-    <!-- Bootstrap Icons -->
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
-          rel="stylesheet">
-
-
-    <!-- Google Font -->
-
-    <!-- Preconnect to font servers -->
+    <!-- GOOGLE FONT: INTER -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
-
-
-    <!-- Custom CSS -->
-
-    <link href="{% static 'css/style.css' %}"
-          rel="stylesheet">
-
-
-    <!-- Favicon -->
-
-    <link rel="icon"
-          type="image/x-icon"
-          href="{% static 'img/favicon.ico' %}">
-
-
-
-    <!-- =====================================================
-         CUSTOM CSS
-    ====================================================== -->
+    <!-- CUSTOM CSS -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
 
     <style>
+        /* =========================================================
+           CAMURA GLOBAL SHELL & ENTERPRISE TOKENS
+           ========================================================= */
+        :root {
+            --cm-shell-ink: #0a1628;
+            --cm-shell-navy: #0f2544;
+            --cm-shell-blue: #1463ff;
+            --cm-shell-blue-hover: #0d4ed1;
+            --cm-shell-border: rgba(255, 255, 255, 0.1);
+            --cm-nav-height: 68px;
+        }
 
         body {
-
-            font-family: 'Inter', sans-serif;
-
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             scroll-behavior: smooth;
-
-            background-color: #f8f9fa;
-
+            background-color: #f8fafc;
+            color: var(--cm-shell-ink);
+            -webkit-font-smoothing: antialiased;
         }
 
-
-        /* =================================================
-           NAVBAR
-        ================================================= */
-
-        .navbar {
-
-            transition: background-color 0.3s ease;
-
+        /* =========================================================
+           ENTERPRISE NAVBAR
+           ========================================================= */
+        .camura-navbar {
+            min-height: var(--cm-nav-height);
+            background: rgba(10, 22, 40, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--cm-shell-border);
+            padding: 8px 0;
+            transition: background-color 0.25s ease, box-shadow 0.25s ease;
         }
 
+        .camura-navbar .navbar-brand {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
 
-        .navbar-brand img {
-
+        .camura-navbar .navbar-brand img {
+            border-radius: 7px;
             transition: transform 0.2s ease;
-
         }
 
-
-        .navbar-brand:hover img {
-
-            transform: scale(1.1);
-
+        .camura-navbar .navbar-brand:hover img {
+            transform: scale(1.06);
         }
 
-
-        .nav-link.active {
-
-            color: #ffc107 !important;
-
-            font-weight: 600;
-
+        .camura-navbar .nav-link {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 13px !important;
+            border-radius: 8px;
+            transition: color 0.18s ease, background-color 0.18s ease;
         }
 
-
-        /* =================================================
-           CART BADGE
-        ================================================= */
-
-        .badge {
-
-            font-size: 0.65rem;
-
+        .camura-navbar .nav-link:hover,
+        .camura-navbar .nav-link:focus {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.06);
         }
 
-
-        /* =================================================
-           FOOTER
-        ================================================= */
-
-        footer {
-
-            background:
-                linear-gradient(
-                    180deg,
-                    #212529 0%,
-                    #1a1d20 100%
-                );
-
-        }
-
-
-        footer a:hover {
-
-            text-decoration: underline;
-
-            color: #ffc107 !important;
-
-        }
-
-
-        /* =================================================
-           WHATSAPP
-        ================================================= */
-
-        .whatsapp-float {
-
-            position: fixed;
-
-            width: 60px;
-
-            height: 60px;
-
-            bottom: 20px;
-
-            right: 20px;
-
-            background-color: white;
-
-            border-radius: 50%;
-
-            text-align: center;
-
-            box-shadow:
-                2px 2px 8px rgba(0, 0, 0, 0.3);
-
-            z-index: 1000;
-
-            display: flex;
-
-            justify-content: center;
-
-            align-items: center;
-
-            animation: pulse 2s infinite;
-
-            transition: transform 0.3s ease;
-
-        }
-
-
-        .whatsapp-float:hover {
-
-            transform: scale(1.1);
-
-        }
-
-
-        .whatsapp-icon {
-
-            width: 45px;
-
-            height: 45px;
-
-        }
-
-
-        @keyframes pulse {
-
-            0% {
-
-                transform: scale(1);
-
-                box-shadow:
-                    0 0 0 0 rgba(37, 211, 102, 0.5);
-
-            }
-
-
-            70% {
-
-                transform: scale(1.05);
-
-                box-shadow:
-                    0 0 0 12px rgba(37, 211, 102, 0);
-
-            }
-
-
-            100% {
-
-                transform: scale(1);
-
-                box-shadow:
-                    0 0 0 0 rgba(37, 211, 102, 0);
-
-            }
-
-        }
-
-
-
-        /* =================================================
-           MOBILE TOP ICONS
-        ================================================= */
-
-        .mobile-top-icons {
-
-            display: none;
-
-        }
-
-
-        .mobile-top-icon {
-
-            color: white;
-
-            font-size: 22px;
-
-            margin-right: 15px;
-
-            text-decoration: none;
-
-            position: relative;
-
-            line-height: 1;
-
-        }
-
-
-        .mobile-top-icon:hover {
-
-            color: #ffc107;
-
-        }
-
-
-        .mobile-top-cart-badge {
-
-            position: absolute;
-
-            top: -8px;
-
-            right: -7px;
-
-            min-width: 17px;
-
-            height: 17px;
-
-            background: #dc3545;
-
-            color: white;
-
-            border-radius: 50%;
-
-            font-size: 9px;
-
+        .camura-navbar .nav-link.active {
+            color: #ffffff !important;
             font-weight: 700;
-
-            display: flex;
-
-            justify-content: center;
-
-            align-items: center;
-
+            background: rgba(20, 99, 255, 0.18);
         }
 
-
-
-        /* =================================================
-           MOBILE BOTTOM NAVIGATION
-        ================================================= */
-
-        .mobile-bottom-nav {
-
-            display: none;
-
+        .camura-navbar .btn-nav-service {
+            background: #16a34a;
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 8px 15px !important;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+            transition: all 0.2s ease;
         }
 
-
-
-        /* =================================================
-           MOBILE
-        ================================================= */
-
-        @media (max-width: 991.98px) {
-
-
-            /* Top mobile icons */
-
-            .mobile-top-icons {
-
-                display: flex;
-
-                align-items: center;
-
-            }
-
-
-            /* Navbar */
-
-            .navbar {
-
-                min-height: 60px;
-
-            }
-
-
-            /* Collapse menu */
-
-            #navbarNav {
-
-                background: #212529;
-
-                margin-left: -12px;
-
-                margin-right: -12px;
-
-                padding: 10px 15px 15px;
-
-                border-top:
-                    1px solid rgba(255,255,255,.1);
-
-                max-height:
-                    calc(100vh - 60px);
-
-                overflow-y: auto;
-
-            }
-
-
-            #navbarNav .nav-link {
-
-                padding: 12px 10px;
-
-                font-size: 16px;
-
-                border-radius: 6px;
-
-            }
-
-
-            #navbarNav .nav-link:hover {
-
-                background:
-                    rgba(255,255,255,.08);
-
-            }
-
-
-            #navbarNav .dropdown-menu {
-
-                background: #343a40;
-
-                border: none;
-
-                margin-left: 10px;
-
-            }
-
-
-            #navbarNav .dropdown-item {
-
-                color: white;
-
-                padding: 11px 15px;
-
-                font-size: 15px;
-
-            }
-
-
-            #navbarNav .dropdown-item:hover {
-
-                background:
-                    rgba(255,255,255,.1);
-
-                color: white;
-
-            }
-
-
-            /* =================================================
-               BOTTOM NAV
-            ================================================= */
-
-            .mobile-bottom-nav {
-
-                position: fixed;
-
-                display: flex;
-
-                left: 0;
-
-                right: 0;
-
-                bottom: 0;
-
-                height: calc(68px + env(safe-area-inset-bottom));
-
-                background: #ffffff;
-
-                border-top:
-                    1px solid #ddd;
-
-                box-shadow:
-                    0 -3px 15px rgba(0,0,0,.15);
-
-                z-index: 1050;
-
-                padding-bottom:
-                    env(safe-area-inset-bottom);
-                
-                box-sizing: border-box;
-
-            }
-
-
-            .mobile-bottom-item {
-
-                flex: 1;
-
-                height: 68px;
-
-                display: flex;
-
-                flex-direction: column;
-
-                justify-content: center;
-
-                align-items: center;
-
-                color: #555;
-
-                text-decoration: none;
-
-                font-size: 11px;
-
-                font-weight: 500;
-
-            }
-
-
-            .mobile-bottom-item i {
-
-                font-size: 22px;
-
-                line-height: 1;
-
-                margin-bottom: 5px;
-
-            }
-
-
-            .mobile-bottom-item:hover {
-
-                color: #0d6efd;
-
-            }
-
-
-            .mobile-bottom-item.active {
-
-                color: #0d6efd;
-
-                font-weight: 600;
-
-            }
-
-
-            .mobile-bottom-item.service-item {
-
-                color: #198754;
-
-            }
-
-
-            .mobile-bottom-item.service-item:hover {
-
-                color: #146c43;
-
-            }
-
-
-            /* Cart badge */
-
-            .mobile-icon-wrapper {
-
-                position: relative;
-
-            }
-
-
-            .mobile-cart-badge {
-
-                position: absolute;
-
-                top: -8px;
-
-                right: -10px;
-
-                min-width: 18px;
-
-                height: 18px;
-
-                background: #dc3545;
-
-                color: white;
-
-                border-radius: 50px;
-
-                font-size: 9px;
-
-                font-weight: 700;
-
-                display: flex;
-
-                justify-content: center;
-
-                align-items: center;
-
-            }
-
-
-            /* Page bottom space */
-
-            body {
-                    padding-bottom: calc(75px + env(safe-area-inset-bottom));
-            }
-
-
-            /* Footer spacing */
-
-            footer {
-
-                padding-bottom: 90px !important;
-
-            }
-
-
-            /* WhatsApp position */
-
-            .whatsapp-float {
-
-                bottom: 85px;
-
-                right: 15px;
-
-                width: 55px;
-
-                height: 55px;
-
-            }
-
-
-            .whatsapp-icon {
-
-                width: 40px;
-
-                height: 40px;
-
-            }
-
+        .camura-navbar .btn-nav-service:hover {
+            background: #15803d;
+            transform: translateY(-1px);
         }
 
-
-
-        /* =================================================
-           SMALL MOBILE
-        ================================================= */
-
-        @media (max-width: 576px) {
-
-
-            .navbar-brand {
-
-                font-size: 17px;
-
-            }
-
-
-            .navbar-brand img {
-
-                width: 28px;
-
-                height: 28px;
-
-            }
-
-
-            .mobile-bottom-item {
-
-                font-size: 10px;
-
-            }
-
-
-            .mobile-bottom-item i {
-
-                font-size: 21px;
-
-            }
-
-
-            footer h5 {
-
-                font-size: 1rem;
-
-            }
-
-
-            footer p,
-            footer a {
-
-                font-size: 0.875rem;
-
-            }
-
+        .camura-navbar .btn-nav-auth {
+            background: #ffffff;
+            color: var(--cm-shell-ink);
+            font-weight: 700;
+            font-size: 0.84rem;
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: none;
+            transition: all 0.2s ease;
         }
 
+        .camura-navbar .btn-nav-auth:hover {
+            background: #e2e8f0;
+            color: var(--cm-shell-ink);
+        }
 
-        /* =================================================
-           DESKTOP
-        ================================================= */
+        .camura-navbar .dropdown-menu {
+            background: #0f2544;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+        }
 
-        /* =================================================
-        NAVBAR SPACING
-        ================================================= */
+        .camura-navbar .dropdown-item {
+            color: #e2e8f0;
+            font-size: 0.88rem;
+            font-weight: 500;
+            border-radius: 8px;
+            padding: 9px 12px;
+            transition: all 0.15s ease;
+        }
+
+        .camura-navbar .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .camura-navbar .dropdown-divider {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .camura-cart-badge {
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 6px;
+        }
 
         .navbar-spacer {
-            height: 70px;
+            height: 68px;
         }
 
+        /* =========================================================
+           MOBILE TOP ICONS & BOTTOM APP BAR
+           ========================================================= */
+        .mobile-top-icons {
+            display: none;
+        }
 
-        /* Mobile navbar spacing */
+        .mobile-top-icon {
+            color: #e2e8f0;
+            font-size: 21px;
+            margin-right: 14px;
+            text-decoration: none;
+            position: relative;
+            line-height: 1;
+            transition: color 0.2s ease;
+        }
+
+        .mobile-top-icon:hover {
+            color: #ffffff;
+        }
+
+        .mobile-top-cart-badge {
+            position: absolute;
+            top: -7px;
+            right: -7px;
+            min-width: 17px;
+            height: 17px;
+            background: #ef4444;
+            color: #ffffff;
+            border-radius: 999px;
+            font-size: 9px;
+            font-weight: 800;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mobile-bottom-nav {
+            display: none;
+        }
+
+        /* =========================================================
+           FLOATING WHATSAPP BUTTON
+           ========================================================= */
+        .whatsapp-float {
+            position: fixed;
+            width: 56px;
+            height: 56px;
+            bottom: 24px;
+            right: 24px;
+            background: #16a34a;
+            color: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(22, 163, 74, 0.35);
+            z-index: 1040;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.6rem;
+            text-decoration: none;
+            transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: translateY(-3px) scale(1.04);
+            background: #15803d;
+            color: #ffffff;
+            box-shadow: 0 14px 30px rgba(22, 163, 74, 0.45);
+        }
+
+        /* =========================================================
+           ENTERPRISE FOOTER
+           ========================================================= */
+        .camura-footer {
+            background: linear-gradient(180deg, #0a1628 0%, #060d18 100%);
+            color: #94a3b8;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 56px 0 32px;
+        }
+
+        .camura-footer .footer-brand {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 12px;
+        }
+
+        .camura-footer .footer-heading {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #e2e8f0;
+            margin-bottom: 14px;
+        }
+
+        .camura-footer .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .camura-footer .footer-links li {
+            margin-bottom: 9px;
+        }
+
+        .camura-footer .footer-links a {
+            color: #94a3b8;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: color 0.18s ease;
+        }
+
+        .camura-footer .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        .camura-footer .footer-bottom {
+            margin-top: 40px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: #64748b;
+        }
+
+        /* =========================================================
+           COOKIE CONSENT CARD
+           ========================================================= */
+        .camura-cookie-banner {
+            position: fixed;
+            left: 22px;
+            bottom: 22px;
+            z-index: 12000;
+            width: min(520px, calc(100% - 44px));
+            padding: 22px;
+            color: var(--cm-shell-ink);
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 20px 45px rgba(10, 22, 40, 0.22);
+        }
+
+        .camura-cookie-banner[hidden] {
+            display: none !important;
+        }
+
+        .camura-cookie-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .camura-cookie-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: #eef4ff;
+            color: var(--cm-shell-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .camura-cookie-text h5 {
+            margin: 0 0 6px;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--cm-shell-ink);
+        }
+
+        .camura-cookie-text p {
+            margin: 0;
+            color: #475569;
+            font-size: 0.85rem;
+            line-height: 1.55;
+        }
+
+        .camura-cookie-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .camura-cookie-btn {
+            flex: 1;
+            min-height: 40px;
+            padding: 8px 14px;
+            border-radius: 9px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .camura-cookie-reject {
+            background: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .camura-cookie-reject:hover {
+            background: #f8fafc;
+        }
+
+        .camura-cookie-accept {
+            background: var(--cm-shell-blue);
+            color: #ffffff;
+            border: 1px solid var(--cm-shell-blue);
+        }
+
+        .camura-cookie-accept:hover {
+            background: var(--cm-shell-blue-hover);
+        }
+
+        /* =========================================================
+           MOBILE RESPONSIVE OVERRIDES (< 992px)
+           ========================================================= */
         @media (max-width: 991.98px) {
-
-            .navbar-spacer {
-                height: 60px;
+            .mobile-top-icons {
+                display: flex;
+                align-items: center;
             }
 
+            .navbar-spacer {
+                height: 62px;
+            }
+
+            #navbarNav {
+                background: #0f2544;
+                margin: 10px -12px -8px;
+                padding: 12px 16px 18px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                max-height: calc(100vh - 68px);
+                overflow-y: auto;
+                border-radius: 0 0 14px 14px;
+            }
+
+            #navbarNav .nav-link {
+                padding: 11px 12px !important;
+                font-size: 0.96rem;
+            }
+
+            .mobile-bottom-nav {
+                position: fixed;
+                display: flex;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                height: calc(64px + env(safe-area-inset-bottom));
+                background: rgba(255, 255, 255, 0.97);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border-top: 1px solid #e2e8f0;
+                box-shadow: 0 -6px 20px rgba(10, 22, 40, 0.08);
+                z-index: 1050;
+                padding-bottom: env(safe-area-inset-bottom);
+                box-sizing: border-box;
+            }
+
+            .mobile-bottom-item {
+                flex: 1;
+                height: 64px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                color: #64748b;
+                text-decoration: none;
+                font-size: 10.5px;
+                font-weight: 600;
+                transition: color 0.15s ease;
+            }
+
+            .mobile-bottom-item i {
+                font-size: 20px;
+                line-height: 1;
+                margin-bottom: 4px;
+            }
+
+            .mobile-bottom-item:hover,
+            .mobile-bottom-item.active {
+                color: var(--cm-shell-blue);
+                font-weight: 700;
+            }
+
+            .mobile-bottom-item.service-item {
+                color: #16a34a;
+            }
+
+            .mobile-icon-wrapper {
+                position: relative;
+            }
+
+            .mobile-cart-badge {
+                position: absolute;
+                top: -6px;
+                right: -9px;
+                min-width: 17px;
+                height: 17px;
+                background: #ef4444;
+                color: #ffffff;
+                border-radius: 999px;
+                font-size: 9px;
+                font-weight: 800;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            body {
+                padding-bottom: calc(72px + env(safe-area-inset-bottom));
+            }
+
+            .camura-footer {
+                padding-bottom: 92px;
+            }
+
+            .whatsapp-float {
+                bottom: 82px;
+                right: 16px;
+                width: 52px;
+                height: 52px;
+                font-size: 1.45rem;
+            }
+
+            .camura-cookie-banner {
+                left: 12px;
+                bottom: 80px;
+                width: calc(100% - 24px);
+                padding: 16px;
+            }
+
+            .camura-cookie-actions {
+                flex-direction: column-reverse;
+            }
         }
 
-        /* Bajaj Finance Blinking Banner */
-
-.bajaj-finance-banner {
-    background: linear-gradient(90deg, #0033a0, #007bff);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 700;
-    border-bottom: 2px solid #ffc107;
-}
-
-.finance-blink {
-    display: inline-block;
-    animation: financeFlash 1.5s ease-in-out infinite;
-}
-
-@keyframes financeFlash {
-    0%, 100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0.3;
-    }
-}
-
-/* Mobile Responsive */
-@media (max-width: 576px) {
-    .bajaj-finance-banner {
-        font-size: 12px;
-    }
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-    .finance-blink {
-        animation: none;
-    }
-}
-
-
-
-
-/* CAMURA COOKIE CONSENT */
-.camura-cookie-banner {
-    position: fixed;
-    left: 20px;
-    bottom: 20px;
-    z-index: 12000;
-    width: min(560px, calc(100% - 40px));
-    padding: 22px;
-    color: #212529;
-    background: #fff;
-    border: 1px solid #dee2e6;
-    border-radius: 16px;
-    box-shadow: 0 8px 35px rgba(0, 0, 0, .18);
-}
-
-.camura-cookie-banner[hidden] {
-    display: none !important;
-}
-
-.camura-cookie-content {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-}
-
-.camura-cookie-icon {
-    font-size: 30px;
-}
-
-.camura-cookie-text h5 {
-    margin: 0 0 8px;
-    font-size: 18px;
-    font-weight: 700;
-}
-
-.camura-cookie-text p {
-    margin: 0;
-    color: #555;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.camura-cookie-text a {
-    color: #0d6efd;
-    text-decoration: underline;
-}
-
-.camura-cookie-actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 18px;
-}
-
-.camura-cookie-btn {
-    flex: 1;
-    min-height: 44px;
-    padding: 10px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.camura-cookie-reject {
-    background: #fff;
-    color: #212529;
-    border: 1px solid #ced4da;
-}
-
-.camura-cookie-accept {
-    background: #0d6efd;
-    color: #fff;
-    border: 1px solid #0d6efd;
-}
-
-@media (max-width: 480px) {
-    .camura-cookie-banner {
-        left: 10px;
-        bottom: 85px;
-        width: calc(100% - 20px);
-        padding: 16px;
-    }
-
-    .camura-cookie-actions {
-        flex-direction: column-reverse;
-    }
-}
-
+        @media (prefers-reduced-motion: reduce) {
+            body {
+                scroll-behavior: auto;
+            }
+            * {
+                transition: none !important;
+            }
+        }
     </style>
 
-
     {% block extra_head %}{% endblock %}
-
 </head>
 
-
-
-<body class="d-flex flex-column min-vh-100 bg-light">
-
-
+<body class="d-flex flex-column min-vh-100">
 
 <!-- =========================================================
      NAVBAR
 ========================================================= -->
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
-
+<nav class="navbar navbar-expand-lg navbar-dark camura-navbar fixed-top" aria-label="Main navigation">
     <div class="container">
 
-
         <!-- LOGO -->
-
-        <a class="navbar-brand fw-bold d-flex align-items-center"
-           href="{% url 'home' %}">
-
-            <img src="{% static 'img/camura_logo.png' %}"
-                 alt="Camura Logo"
-                 width="30"
-                 height="30"
-                 class="me-2">
-
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <img src="{% static 'img/camura_logo.png' %}" alt="Camura Logo" width="30" height="30">
             <span>Camura.in</span>
-
         </a>
 
-
-
-        <!-- =================================================
-             MOBILE TOP ICONS
-        ================================================== -->
-
+        <!-- MOBILE TOP ICONS -->
         <div class="mobile-top-icons d-lg-none">
-
             {% if user.is_authenticated %}
-
-                <!-- Cart -->
-
-                <a href="#"
-                   class="mobile-top-icon">
-
+                <a href="{% url 'cart' %}" class="mobile-top-icon" aria-label="Shopping cart">
                     <i class="bi bi-cart3"></i>
-
                     {% if cart_items_count and cart_items_count > 0 %}
-
-                    <span class="mobile-top-cart-badge">
-
-                        {{ cart_items_count }}
-
-                    </span>
-
+                        <span class="mobile-top-cart-badge">{{ cart_items_count }}</span>
                     {% endif %}
-
                 </a>
 
-
-                <!-- Account -->
-
-                <a href="{% url 'profile' %}"
-                   class="mobile-top-icon">
-
+                <a href="{% url 'profile' %}" class="mobile-top-icon" aria-label="My account">
                     <i class="bi bi-person-circle"></i>
-
                 </a>
-
             {% endif %}
-
-
-            <!-- Hamburger -->
 
             <button class="navbar-toggler border-0 shadow-none"
                     type="button"
@@ -1037,1212 +639,361 @@
                     aria-controls="navbarNav"
                     aria-expanded="false"
                     aria-label="Toggle navigation">
-
                 <span class="navbar-toggler-icon"></span>
-
             </button>
-
         </div>
 
-
-
-        <!-- =================================================
-             NAVIGATION MENU
-        ================================================== -->
-
-        <div class="collapse navbar-collapse"
-             id="navbarNav">
-
+        <!-- COLLAPSIBLE MENU -->
+        <div class="collapse navbar-collapse" id="navbarNav">
 
             <!-- LEFT MENU -->
-
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-
-
-                <!-- HOME -->
-
+            <ul class="navbar-nav me-auto align-items-lg-center gap-lg-1 mb-2 mb-lg-0">
                 <li class="nav-item">
-
-                    <a class="nav-link
-                        {% if request.resolver_match.url_name == 'home' %}
-                            active
-                        {% endif %}"
+                    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
                        href="{% url 'home' %}">
-
                         Home
-
                     </a>
-
                 </li>
-
-
-                <!-- SHOP -->
 
                 <li class="nav-item">
-
-                    <a class="nav-link"
+                    <a class="nav-link {% if request.resolver_match.url_name == 'product_list' %}active{% endif %}"
                        href="{% url 'product_list' %}">
-
                         Shop
-
                     </a>
-
                 </li>
-
-
-                <!-- CATEGORIES -->
 
                 <li class="nav-item dropdown">
-
                     <a class="nav-link dropdown-toggle"
                        href="#"
                        id="categoriesDropdown"
                        role="button"
                        data-bs-toggle="dropdown"
                        aria-expanded="false">
-
                         Categories
-
                     </a>
-
-
                     <ul class="dropdown-menu">
-
-                        <!-- <li>
-
-                            <a href="#" class="dropdown-item"> CCTV Combo Kits </a>
-                        </li> -->
                         <li>
-
-                            <a href="{% url 'accessories' %}" class="dropdown-item"> CCTV Accessories </a>
-
-                            
+                            <a href="{% url 'product_list' %}" class="dropdown-item">
+                                <i class="bi bi-camera-video me-2 text-info"></i>CCTV Combo Kits
+                            </a>
                         </li>
-
+                        <li>
+                            <a href="{% url 'accessories' %}" class="dropdown-item">
+                                <i class="bi bi-hdd-network me-2 text-info"></i>CCTV Accessories
+                            </a>
+                        </li>
                     </ul>
-
-
                 </li>
 
-
-                
-
-
-                <!-- SERVICE BOOKING -->
-
-                <li class="nav-item">
-
-                    <a class="nav-link text-white bg-success rounded px-3"
+                <li class="nav-item ms-lg-1">
+                    <a class="nav-link btn-nav-service"
                        href="{% url 'book_service' %}">
-
-                        <i class="bi bi-tools me-1"></i>
-
-                        Service Booking
-
+                        <i class="bi bi-tools me-1"></i>Service Booking
                     </a>
-
                 </li>
 
                 {% if request.user.is_authenticated and request.user.is_superuser %}
-
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'booking_list' %}">
-                            Bookings
-                        </a>
+                        <a class="nav-link" href="{% url 'booking_list' %}">Bookings</a>
                     </li>
-
-                {% endif %}
-
-
-                {% if request.user.is_authenticated and request.user.is_superuser %}
-
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'admin_orders' %}">
-                            Received Order's
-                        </a>
+                        <a class="nav-link" href="{% url 'admin_orders' %}">Received Orders</a>
                     </li>
-
                 {% endif %}
-
-
-
-                <!-- BLOG -->
 
                 <li class="nav-item">
-
-                    <a class="nav-link"
+                    <a class="nav-link {% if request.resolver_match.url_name == 'blog_list' %}active{% endif %}"
                        href="{% url 'blog_list' %}">
-
                         Blog
-
                     </a>
-
                 </li>
-
             </ul>
 
-
-
-            <!-- =================================================
-                 RIGHT SIDE
-            ================================================== -->
-
-            <ul class="navbar-nav ms-auto">
-
-
+            <!-- RIGHT MENU -->
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                 {% if user.is_authenticated %}
-
-
-                <!-- CART -->
-
-                <li class="nav-item me-3 position-relative">
-
-                    <a class="nav-link"
-                       href="{% url 'cart' %}">
-
-                        <i class="bi bi-cart3 fs-5 me-1"></i>
-
-                        Cart
-
-
-                        {% if cart_items_count and cart_items_count > 0 %}
-
-                        <span class="position-absolute
-                                     top-0
-                                     start-100
-                                     translate-middle
-                                     badge
-                                     rounded-pill
-                                     bg-danger">
-
-                            {{ cart_items_count }}
-
-                        </span>
-
-                        {% endif %}
-
-                    </a>
-
-                </li>
-
-
-
-                <!-- ACCOUNT -->
-
-                <li class="nav-item dropdown">
-
-                    <a class="nav-link dropdown-toggle d-flex align-items-center"
-                       href="#"
-                       id="profileDropdown"
-                       role="button"
-                       data-bs-toggle="dropdown"
-                       aria-expanded="false">
-
-                        <i class="bi bi-person-circle fs-5 me-1"></i>
-
-                        {{ user.profile.full_name|default:user.username }}
-
-                    </a>
-
-
-                    <ul class="dropdown-menu dropdown-menu-end shadow">
-
-
-                        <li>
-
-                            <a class="dropdown-item"
-                               href="{% url 'profile' %}">
-
-                                <i class="bi bi-person me-2"></i>
-
-                                My Account
-
-                            </a>
-
-                        </li>
-
-
-                        <li>
-
-                            <a class="dropdown-item"
-                               href="{% url 'address_list' %}">
-
-                                <i class="bi bi-geo-alt me-2"></i>
-
-                                Addresses
-
-                            </a>
-
-                        </li>
-
-
-                        <li>
-
-                            <a class="dropdown-item"
-                               href="{% url 'my_orders' %}">
-
-                                <i class="bi bi-box-seam me-2"></i>
-
-                                My Orders
-
-                            </a>
-
-                        </li>
-
-
-                        <li>
-
-                            <a class="dropdown-item"
-                               href="{% url 'my_bookings' %}">
-
-                                <i class="bi bi-calendar-check me-2"></i>
-
-                                My Bookings
-
-                            </a>
-
-                        </li>
-
-
-                        <li>
-
-                            <hr class="dropdown-divider">
-
-                        </li>
-
-
-                        <li>
-
-                            <form method="post"
-                                  action="{% url 'logout' %}">
-
-                                {% csrf_token %}
-
-                                <button type="submit"
-                                        class="dropdown-item text-danger">
-
-                                    <i class="bi bi-box-arrow-right me-2"></i>
-
-                                    Logout
-
-                                </button>
-
-                            </form>
-
-                        </li>
-
-                    </ul>
-
-                </li>
-
-
+                    <li class="nav-item position-relative d-none d-lg-block">
+                        <a class="nav-link" href="{% url 'cart' %}">
+                            <i class="bi bi-cart3 fs-5 me-1"></i>Cart
+                            {% if cart_items_count and cart_items_count > 0 %}
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger camura-cart-badge">
+                                    {{ cart_items_count }}
+                                </span>
+                            {% endif %}
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center"
+                           href="#"
+                           id="profileDropdown"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            <i class="bi bi-person-circle fs-5 me-1"></i>
+                            {{ user.profile.full_name|default:user.username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="{% url 'profile' %}">
+                                    <i class="bi bi-person me-2"></i>My Account
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'address_list' %}">
+                                    <i class="bi bi-geo-alt me-2"></i>Addresses
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'my_orders' %}">
+                                    <i class="bi bi-box-seam me-2"></i>My Orders
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'my_bookings' %}">
+                                    <i class="bi bi-calendar-check me-2"></i>My Bookings
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form method="post" action="{% url 'logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="bi bi-box-arrow-right me-2"></i>Logout
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
                 {% else %}
-
-
-                <!-- LOGIN -->
-
-                <li class="nav-item">
-
-                    <a class="btn btn-warning text-dark btn-sm"
-                       href="{% url 'register' %}">
-
-                        <i class="bi bi-person me-1"></i>
-
-                        Login & Register
-
-                    </a>
-
-                </li>
-
-
+                    <li class="nav-item">
+                        <a class="btn btn-nav-auth" href="{% url 'register' %}">
+                            <i class="bi bi-person me-1"></i>Login &amp; Register
+                        </a>
+                    </li>
                 {% endif %}
-
             </ul>
 
         </div>
-
     </div>
-
 </nav>
-
-
-
-<!-- =========================================================
-     DESKTOP NAVBAR SPACER
-========================================================= -->
 
 <div class="navbar-spacer"></div>
 
-
-
 <!-- =========================================================
-     MOBILE BOTTOM NAVIGATION
+     MOBILE BOTTOM APP BAR
 ========================================================= -->
-
-<nav class="mobile-bottom-nav d-lg-none">
-
-
-    <!-- HOME -->
-
+<nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile quick navigation">
     <a href="{% url 'home' %}"
-       class="mobile-bottom-item
-       {% if request.resolver_match.url_name == 'home' %}
-           active
-       {% endif %}">
-
+       class="mobile-bottom-item {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
         <i class="bi bi-house"></i>
-
         <span>Home</span>
-
     </a>
-
-    <!-- shopping -->
 
     <a href="{% url 'product_list' %}"
-        class="mobile-bottom-item
-        {% if request.resolver_match.url_name == 'product_list' %}
-            active
-        {% endif %}">
-
+       class="mobile-bottom-item {% if request.resolver_match.url_name == 'product_list' %}active{% endif %}">
         <i class="bi bi-bag"></i>
-
         <span>Shop</span>
-
     </a>
-
-<!-- accesories  -->
 
     <a href="{% url 'accessories' %}"
-        class="mobile-bottom-item
-        {% if request.resolver_match.url_name == 'accessories' %}
-            active
-        {% endif %}">
-
-        <i class="bi bi-bag"></i>
-
+       class="mobile-bottom-item {% if request.resolver_match.url_name == 'accessories' %}active{% endif %}">
+        <i class="bi bi-hdd-network"></i>
         <span>Accessories</span>
-
-    </a>    
-
-    <!-- CART -->
+    </a>
 
     <a href="{% url 'cart' %}"
-       class="mobile-bottom-item
-       {% if request.resolver_match.url_name == 'cart' %}
-           active
-       {% endif %}">
-
+       class="mobile-bottom-item {% if request.resolver_match.url_name == 'cart' %}active{% endif %}">
         <div class="mobile-icon-wrapper">
-
             <i class="bi bi-cart3"></i>
-
-
             {% if user.is_authenticated and cart_items_count and cart_items_count > 0 %}
-
-            <span class="mobile-cart-badge">
-
-                {{ cart_items_count }}
-
-            </span>
-
+                <span class="mobile-cart-badge">{{ cart_items_count }}</span>
             {% endif %}
-
         </div>
-
         <span>Cart</span>
-
     </a>
-
-
-    <!-- SERVICE -->
 
     <a href="{% url 'book_service' %}"
-       class="mobile-bottom-item service-item
-       {% if request.resolver_match.url_name == 'book_service' %}
-           active
-       {% endif %}">
-
+       class="mobile-bottom-item service-item {% if request.resolver_match.url_name == 'book_service' %}active{% endif %}">
         <i class="bi bi-tools"></i>
-
-        <span>Book Service</span>
-
+        <span>Service</span>
     </a>
-
-
-    <!-- ACCOUNT -->
 
     {% if user.is_authenticated %}
-
-    <a href="{% url 'my_bookings' %}"
-       class="mobile-bottom-item
-       {% if request.resolver_match.url_name == 'my_bookings' %}
-           active
-       {% endif %}">
-
-        <i class="bi bi-person-circle"></i>
-
-        <span>My Bookings</span>
-
-    </a>
-
+        <a href="{% url 'my_bookings' %}"
+           class="mobile-bottom-item {% if request.resolver_match.url_name == 'my_bookings' %}active{% endif %}">
+            <i class="bi bi-person-circle"></i>
+            <span>Bookings</span>
+        </a>
     {% else %}
-
-    <a href="{% url 'register' %}"
-       class="mobile-bottom-item">
-
-        <i class="bi bi-person"></i>
-
-        <span>Login</span>
-
-    </a>
-
+        <a href="{% url 'register' %}" class="mobile-bottom-item">
+            <i class="bi bi-person"></i>
+            <span>Login</span>
+        </a>
     {% endif %}
-
 </nav>
 
-
-<!-- Bajaj Finance Offer Banner -->
-<!-- <div class="bajaj-finance-banner text-center py-2 px-2">
-    <span class="finance-blink">
-        💳 Bajaj Finance Available!
-        Easy EMI on All CCTV Products Above ₹10,000
-        🎉
-    </span>
-</div> -->
-
-
 <!-- =========================================================
-     PAGE CONTENT
+     MAIN PAGE CONTENT
 ========================================================= -->
-
-<main class="flex-grow-1 py-3">
-
+<main class="flex-grow-1">
     {% block content %}{% endblock %}
-
 </main>
 
-
-
 <!-- =========================================================
-     FOOTER
+     FLOATING WHATSAPP BUTTON
 ========================================================= -->
-
-<footer class="text-white pt-5 pb-4 mt-auto">
-
-    <div class="container text-center text-md-start">
-
-        <div class="row text-center text-md-start">
-
-
-            <!-- CAMURA -->
-
-            <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
-
-                <h5 class="text-uppercase mb-4 fw-bold text-warning">
-
-                    Camura.in
-
-                </h5>
-
-                <p>
-
-                    Your ultimate destination for high-quality
-                    CCTV Cameras, IP Cameras and Security devices.
-
-                </p>
-
-            </div>
-
-
-
-            <!-- OTHER -->
-
-            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
-
-                <h5 class="text-uppercase mb-4 fw-bold text-warning">
-
-                    Other
-
-                </h5>
-
-
-                <p>
-
-                    <a href="{% url 'product_list' %}"
-                       class="text-white text-decoration-none">
-
-                        CCTV Combo Kits
-
-                    </a>
-
-                </p>
-
-
-                <p>
-
-                    <a href="/engineer/register/"
-                       class="text-white text-decoration-none">
-
-                        Register as Engineer
-
-                    </a>
-
-                </p>
-                <p>
-                    {% if request.user.is_authenticated and request.user.is_superuser %}
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'registered_engineers' %}">
-                            <i class="bi bi-person-badge"></i>
-                            Registered Engineers
-                        </a>
-                    </li>
-
-                </p>
-                
-
-                {% endif %}
-
-
-
-
-                
-
-                <p>
-
-                    <a href="{% url 'careers' %}"
-                       class="text-white text-decoration-none">
-
-                        Career
-
-                    </a>
-
-                </p>
-
-
-                <p>
-
-                    <a href="{% url 'affiliate:apply' %}"
-                        class="text-white text-decoration-none">
-                        Affiliate
-                    </a>
-
-                </p>
-
-
-                <p>
-
-                    <a href="{% url 'affiliate:dashboard' %}"
-                        class="text-white text-decoration-none">
-                        Affiliate dashboard
-                    </a>
-
-                </p>
-                <p>
-                    <a href="{% url 'videos' %}"
-                        class="text-white text-decoration-none">
-                        Videos
-                    </a>
-
-                </p>
-
-
-
-            </div>
-
-
-
-            <!-- USEFUL LINKS -->
-
-            <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
-
-                <h5 class="text-uppercase mb-4 fw-bold text-warning">
-
-                    Useful Links
-
-                </h5>
-
-
-                <p>
-                    <a href="{% url 'about' %}"
-                       class="text-white text-decoration-none">
-                        About Us
-                    </a>
-                </p>
-
-
-                <p>
-                    <a href="{% url 'contact' %}"
-                       class="text-white text-decoration-none">
-                        Contact Us
-                    </a>
-                </p>
-
-
-                <p>
-                    <a href="{% url 'privacy_policy' %}"
-                       class="text-white text-decoration-none">
-                        Privacy Policy
-                    </a>
-                </p>
-
-
-                <p>
-                    <a href="{% url 'shipping_policy' %}"
-                       class="text-white text-decoration-none">
-                        Shipping Policy
-                    </a>
-                </p>
-
-
-                <p>
-                    <a href="{% url 'warranty' %}"
-                       class="text-white text-decoration-none">
-                        Warranty
-                    </a>
-                </p>
-
-
-                <p>
-                    <a href="{% url 'refund_cancellation_policy' %}"
-                       class="text-white text-decoration-none">
-                        Refund, Return & Cancellation Policy
-                    </a>
-                </p>
-
-
-                <p>
-                    <a href="{% url 'terms_and_conditions' %}"
-                       class="text-white text-decoration-none">
-                        Terms & Conditions
-                    </a>
-                </p>
-
-            </div>
-
-
-
-            <!-- CONTACT -->
-
-            <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
-
-                <h5 class="text-uppercase mb-4 fw-bold text-warning">
-
-                    Contact
-
-                </h5>
-
-
-                <p>
-
-                    <i class="bi bi-geo-alt-fill me-2"></i>
-
-                    Pawar Complex, Shop No.1
-                    Dharashiv - 413501
-
-                </p>
-
-
-                <p>
-
-                    <i class="bi bi-envelope-fill me-2"></i>
-
-                    support@camura.in
-
-                </p>
-
-
-                <p>
-
-                    <i class="bi bi-telephone-fill me-2"></i>
-
-                    +91 9766 052176
-
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <hr class="mb-4 border-light">
-
-
-        <div class="text-center small">
-
-            <p class="mb-0">
-
-                © {% now "Y" %} Camura.in — All Rights Reserved
-                
-
-            </p>
-            <p class="mb-0 mt-1 small">
-                Powered by <strong>N S Corporation</strong>
-            </p>
-
-        </div>
-
-    </div>
-
-</footer>
-
-
-
-<!-- =========================================================
-     BOOTSTRAP JS
-========================================================= -->
-
-<script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}">
-</script>
-
-<!-- =========================================================
-     google tag manager
-========================================================= -->
-
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MP6DWH9B"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<!-- =========================================================
-     DJANGO MESSAGES / TOAST
-========================================================= -->
-
-<div class="position-fixed top-0 end-0 p-3"
-     style="z-index: 1100">
-
-    {% if messages %}
-
-        {% for message in messages %}
-
-        <div class="toast align-items-center
-                    text-bg-{{ message.tags|default:'primary' }}
-                    border-0 mb-2"
-             role="alert"
-             aria-live="assertive"
-             aria-atomic="true">
-
-            <div class="d-flex">
-
-                <div class="toast-body">
-
-                    {{ message }}
-
-                </div>
-
-                <button type="button"
-                        class="btn-close btn-close-white me-2 m-auto"
-                        data-bs-dismiss="toast"
-                        aria-label="Close">
-                </button>
-
-            </div>
-
-        </div>
-
-        {% endfor %}
-
-    {% endif %}
-
-</div>
-
-
-
-<script>
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const toastElList =
-        [].slice.call(document.querySelectorAll('.toast'));
-
-    toastElList.forEach(function (toastEl) {
-
-        const toast =
-            new bootstrap.Toast(
-                toastEl,
-                {
-                    delay: 4000
-                }
-            );
-
-        toast.show();
-
-    });
-
-});
-
-</script>
-
-
-
-<!-- =========================================================
-     WHATSAPP
-========================================================= -->
-
-<a href="https://wa.me/919766052176?text=Hi%20I%20have%20visited%20Camura.in%20and%20I%20need%20some%20help."
+<a href="https://wa.me/919766052176?text=Hello%20Camura%2C%20I%20need%20help%20with%20CCTV."
    class="whatsapp-float"
    target="_blank"
-   title="Chat with us on WhatsApp"
+   rel="noopener noreferrer"
    aria-label="Chat with Camura on WhatsApp">
-
-    <img src="{% static 'img/whatsapp.webp' %}"
-         alt="WhatsApp"
-         class="whatsapp-icon"
-         width="45"
-         height="45">
-
+    <i class="bi bi-whatsapp"></i>
 </a>
 
-
-
-{% block extra_js %}{% endblock %}
-
-
-
-<!-- belwo is for mobile app  -->
-<script>
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-        navigator.serviceWorker.register(
-            "{% static 'js/service-worker.js' %}"
-        )
-        .then(function (registration) {
-            console.log("Camura Service Worker registered:", registration.scope);
-        })
-        .catch(function (error) {
-            console.log("Service Worker registration failed:", error);
-        });
-    });
-}
-</script>
-
-
-
-<!-- PWA INSTALL POPUP -->
-<div id="installAppModal"
-     class="modal fade"
-     tabindex="-1"
-     aria-hidden="true">
-
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow-lg">
-
-            <div class="modal-body text-center p-4">
-
-                <img src="{% static 'img/camura-icon-192.png' %}"
-                     width="80"
-                     height="80"
-                     class="rounded-4 mb-3"
-                     alt="Camura">
-
-                <h4 class="fw-bold">
-                    Install Camura App
-                </h4>
-
-                <p class="text-muted mb-3">
-                    Install Camura app on your phone for quick access
-                    to CCTV products, service booking, orders and your account.
-                </p>
-
-                <div class="text-start small mb-4">
-
-                    <div class="mb-2">
-                        <i class="bi bi-check-circle-fill text-success"></i>
-                        Book CCTV service
-                    </div>
-
-                    <div class="mb-2">
-                        <i class="bi bi-check-circle-fill text-success"></i>
-                        Shop CCTV products
-                    </div>
-
-                    <div class="mb-2">
-                        <i class="bi bi-check-circle-fill text-success"></i>
-                        View your orders
-                    </div>
-
-                    <div>
-                        <i class="bi bi-check-circle-fill text-success"></i>
-                        Manage your account
-                    </div>
-
-                </div>
-
-                <button id="installAppButton"
-                        class="btn btn-primary w-100 mb-2">
-                    <i class="bi bi-download"></i>
-                    Install App
-                </button>
-
-                <button id="notNowButton"
-                        class="btn btn-light w-100">
-                    Not Now
-                </button>
-
-            </div>
-
-        </div>
-    </div>
-</div>
-
-
-
-
-<!-- CAMURA COOKIE CONSENT BANNER -->
-<div id="camuraCookieBanner"
-     class="camura-cookie-banner"
-     role="dialog"
-     aria-label="Cookie consent"
-     aria-describedby="camuraCookieMessage"
-     hidden>
-
+<!-- =========================================================
+     COOKIE CONSENT BANNER
+========================================================= -->
+<div id="camura-cookie-banner" class="camura-cookie-banner" role="dialog" aria-labelledby="cookie-title" hidden>
     <div class="camura-cookie-content">
-        <div class="camura-cookie-icon" aria-hidden="true">🍪</div>
-
+        <div class="camura-cookie-icon">
+            <i class="bi bi-shield-lock"></i>
+        </div>
         <div class="camura-cookie-text">
-            <h5>We use cookies</h5>
-            <p id="camuraCookieMessage">
-                Camura uses cookies to improve your browsing experience
-                and measure website traffic through Google Analytics.
-                You can accept all cookies or reject non-essential cookies.
-                Read our
-                <a href="{% url 'privacy_policy' %}">Privacy Policy</a>.
+            <h5 id="cookie-title">Privacy &amp; Analytics Preferences</h5>
+            <p>
+                We use essential storage to run Camura smoothly and optional analytics to improve your shopping and service experience.
             </p>
         </div>
     </div>
-
     <div class="camura-cookie-actions">
-        <button type="button"
-                id="camuraRejectCookies"
-                class="camura-cookie-btn camura-cookie-reject">
-            Reject Non-Essential
+        <button type="button" id="camura-cookie-reject" class="camura-cookie-btn camura-cookie-reject">
+            Essential Only
         </button>
-
-        <button type="button"
-                id="camuraAcceptCookies"
-                class="camura-cookie-btn camura-cookie-accept">
-            Accept All
+        <button type="button" id="camura-cookie-accept" class="camura-cookie-btn camura-cookie-accept">
+            Accept Analytics
         </button>
     </div>
 </div>
 
+<!-- =========================================================
+     ENTERPRISE FOOTER
+========================================================= -->
+<footer class="camura-footer mt-auto">
+    <div class="container">
+        <div class="row g-4">
 
+            <!-- BRAND COLUMN -->
+            <div class="col-lg-4">
+                <div class="footer-brand">
+                    <img src="{% static 'img/camura_logo.png' %}" alt="Camura Logo" width="28" height="28">
+                    <span>Camura.in</span>
+                </div>
+                <p class="small mb-3" style="max-width: 340px; line-height: 1.65;">
+                    CCTV cameras, surveillance hardware, installation, inspection, and repair services in Dharashiv, Maharashtra.
+                </p>
+                <div class="small text-secondary">
+                    <i class="bi bi-geo-alt me-1 text-primary"></i>
+                    Pawar Complex, Shop No. 1, Opp. Judge Quarter, Behind Tuljabhawani Stadium, Dharashiv 413501
+                </div>
+            </div>
 
+            <!-- SOLUTIONS -->
+            <div class="col-6 col-md-4 col-lg-2">
+                <h5 class="footer-heading">Solutions</h5>
+                <ul class="footer-links">
+                    <li><a href="{% url 'product_list' %}">CCTV Combo Kits</a></li>
+                    <li><a href="{% url 'accessories' %}">CCTV Accessories</a></li>
+                    <li><a href="{% url 'book_service' %}">Book Service</a></li>
+                    <li><a href="{% url 'blog_list' %}">Security Guides</a></li>
+                </ul>
+            </div>
 
+            <!-- PARTNERS & CAREERS -->
+            <div class="col-6 col-md-4 col-lg-3">
+                <h5 class="footer-heading">Partners &amp; Careers</h5>
+                <ul class="footer-links">
+                    <li><a href="/engineer/register/">Register as Engineer</a></li>
+                    {% if request.user.is_authenticated and request.user.is_superuser %}
+                        <li>
+                            <a href="{% url 'registered_engineers' %}">
+                                <i class="bi bi-person-badge me-1 text-warning"></i>Registered Engineers
+                            </a>
+                        </li>
+                    {% endif %}
+                    <li><a href="{% url 'careers' %}">Careers at Camura</a></li>
+                    <li><a href="{% url 'affiliate:apply' %}">Affiliate Program</a></li>
+                </ul>
+            </div>
 
+            <!-- CONTACT -->
+            <div class="col-md-4 col-lg-3">
+                <h5 class="footer-heading">Direct Support</h5>
+                <ul class="footer-links">
+                    <li>
+                        <a href="tel:+919766052176">
+                            <i class="bi bi-telephone me-2 text-primary"></i>+91 97660 52176
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:support@camura.in">
+                            <i class="bi bi-envelope me-2 text-primary"></i>support@camura.in
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://wa.me/919766052176" target="_blank" rel="noopener noreferrer">
+                            <i class="bi bi-whatsapp me-2 text-success"></i>WhatsApp Support
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <div>&copy; {% now "Y" %} Camura (N S Corporation). All rights reserved.</div>
+            <div>Dharashiv, Maharashtra · English, Hindi &amp; Marathi Support</div>
+        </div>
+    </div>
+</footer>
+
+<!-- BOOTSTRAP BUNDLE JS -->
+<script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+<!-- COOKIE CONSENT CONTROLLER -->
 <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const CONSENT_KEY = "camura_cookie_consent";
+    const banner = document.getElementById("camura-cookie-banner");
+    const acceptBtn = document.getElementById("camura-cookie-accept");
+    const rejectBtn = document.getElementById("camura-cookie-reject");
 
-let deferredPrompt = null;
+    if (!banner) return;
 
-const installModalElement =
-    document.getElementById("installAppModal");
+    let saved = null;
+    try {
+        saved = localStorage.getItem(CONSENT_KEY);
+    } catch (e) {}
 
-const installButton =
-    document.getElementById("installAppButton");
-
-const notNowButton =
-    document.getElementById("notNowButton");
-
-let installModal = null;
-
-
-/*
-|--------------------------------------------------------------------------
-| Detect Android / Chrome install availability
-|--------------------------------------------------------------------------
-*/
-
-window.addEventListener("beforeinstallprompt", function (event) {
-
-    event.preventDefault();
-
-    deferredPrompt = event;
-
-    installModal =
-        new bootstrap.Modal(installModalElement);
-
-    /*
-     * Don't show immediately on every visit.
-     * Show after a small delay.
-     */
-
-    const dismissedUntil =
-        localStorage.getItem("camuraInstallDismissedUntil");
-
-    if (
-        !dismissedUntil ||
-        Date.now() > parseInt(dismissedUntil)
-    ) {
-
-        setTimeout(function () {
-
-            /*
-             * Don't show if already installed
-             */
-
-            if (!isCamuraInstalled()) {
-                installModal.show();
-            }
-
-        }, 3000);
+    if (!saved) {
+        banner.hidden = false;
     }
 
-});
-
-
-/*
-|--------------------------------------------------------------------------
-| Install button
-|--------------------------------------------------------------------------
-*/
-
-installButton.addEventListener("click", async function () {
-
-    if (!deferredPrompt) {
-        return;
-    }
-
-    deferredPrompt.prompt();
-
-    const result =
-        await deferredPrompt.userChoice;
-
-    console.log(
-        "Camura install result:",
-        result.outcome
-    );
-
-    deferredPrompt = null;
-
-    if (installModal) {
-        installModal.hide();
-    }
-
-});
-
-
-/*
-|--------------------------------------------------------------------------
-| Not Now
-|--------------------------------------------------------------------------
-*/
-
-notNowButton.addEventListener("click", function () {
-
-    /*
-     * Don't show again for 7 days
-     */
-
-    const sevenDays =
-        7 * 24 * 60 * 60 * 1000;
-
-    localStorage.setItem(
-        "camuraInstallDismissedUntil",
-        Date.now() + sevenDays
-    );
-
-    if (installModal) {
-        installModal.hide();
-    }
-
-});
-
-
-/*
-|--------------------------------------------------------------------------
-| Check if already installed
-|--------------------------------------------------------------------------
-*/
-
-function isCamuraInstalled() {
-
-    return (
-        window.matchMedia(
-            "(display-mode: standalone)"
-        ).matches
-        ||
-        window.navigator.standalone === true
-    );
-
-}
-
-
-/*
-|--------------------------------------------------------------------------
-| App installed
-|--------------------------------------------------------------------------
-*/
-
-window.addEventListener("appinstalled", function () {
-
-    console.log("Camura App installed successfully.");
-
-    deferredPrompt = null;
-
-});
-
-
-
-
-
-
-/* CAMURA COOKIE CONSENT */
-(function () {
-    const KEY = "camura_cookie_consent";
-
-    const banner = document.getElementById("camuraCookieBanner");
-    const acceptButton = document.getElementById("camuraAcceptCookies");
-    const rejectButton = document.getElementById("camuraRejectCookies");
-
-    if (!banner || !acceptButton || !rejectButton) {
-        return;
-    }
-
-    function getConsent() {
+    function setConsent(value) {
         try {
-            return localStorage.getItem(KEY);
-        } catch (error) {
-            return null;
-        }
-    }
-
-    function saveConsent(value) {
-        try {
-            localStorage.setItem(KEY, value);
-            return true;
-        } catch (error) {
-            return false;
-        }
-    }
-
-    const choice = getConsent();
-
-    // Show the banner unless the visitor has already made a choice.
-    banner.hidden = choice === "accepted" || choice === "rejected";
-
-    acceptButton.addEventListener("click", function () {
-        if (!saveConsent("accepted")) {
-            return;
-        }
-
-        // The consent-aware GA loader in <head> will now run.
-        window.location.reload();
-    });
-
-    rejectButton.addEventListener("click", function () {
-        if (!saveConsent("rejected")) {
-            return;
-        }
-
+            localStorage.setItem(CONSENT_KEY, value);
+        } catch (e) {}
         banner.hidden = true;
-    });
-})();
+        if (value === "accepted") {
+            window.location.reload();
+        }
+    }
 
-
+    if (acceptBtn) acceptBtn.addEventListener("click", () => setConsent("accepted"));
+    if (rejectBtn) rejectBtn.addEventListener("click", () => setConsent("rejected"));
+});
 </script>
 
-
+{% block extra_js %}{% endblock %}
 </body>
-
 </html>
