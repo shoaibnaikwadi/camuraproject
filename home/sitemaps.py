@@ -22,6 +22,8 @@ class StaticViewSitemap(Sitemap):
             "home",
             "product_list",
             "accessories",
+            "book_service",
+            "blog_list",
             "about",
             "contact",
             "privacy_policy",
