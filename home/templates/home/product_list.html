@@ -11,301 +11,859 @@ Explore CCTV cameras, security camera systems, DVRs, NVRs and surveillance combo
 
 {% block content %}
 
-<div class="container py-3 py-md-4">
+<style>
+/* =========================================================
+   CAMURA ENTERPRISE STORE DESIGN SYSTEM (.camura-store)
+   ========================================================= */
+.camura-store {
+    --cm-ink: #0a1628;
+    --cm-navy: #0f2544;
+    --cm-blue: #1463ff;
+    --cm-blue-hover: #0d4ed1;
+    --cm-blue-soft: #eef4ff;
+    --cm-slate: #475569;
+    --cm-muted: #64748b;
+    --cm-surface: #ffffff;
+    --cm-bg-subtle: #f8fafc;
+    --cm-border: #e2e8f0;
+    --cm-green: #16a34a;
+    --cm-green-soft: #f0fdf4;
+    --cm-red: #dc2626;
+    --cm-red-soft: #fef2f2;
+    --cm-radius-lg: 20px;
+    --cm-radius-md: 14px;
+    --cm-radius-sm: 10px;
+    --cm-shadow-sm: 0 1px 3px rgba(10, 22, 40, 0.04), 0 1px 2px rgba(10, 22, 40, 0.03);
+    --cm-shadow-md: 0 12px 28px -6px rgba(10, 22, 40, 0.08), 0 4px 12px -2px rgba(10, 22, 40, 0.04);
+    --cm-shadow-lg: 0 20px 40px -10px rgba(10, 22, 40, 0.14);
 
-    <!-- COMPACT SEARCH, FILTERS & HEADER PANEL -->
-    <section class="search-filter-panel mb-4" aria-label="Search and filter CCTV packages">
-        <form id="product-filter-form" method="get" action="{% url 'product_list' %}">
+    background-color: var(--cm-bg-subtle);
+    color: var(--cm-ink);
+    min-height: 80vh;
+    padding-bottom: 64px;
+}
 
-            <!-- HEADER & SEARCH ROW -->
-            <div class="row align-items-center g-3 mb-3">
-                <div class="col-lg-4">
-                    <span class="text-primary fw-semibold small text-uppercase d-block">Camura Store</span>
-                    <h1 class="h4 fw-bold mb-0">CCTV Packages</h1>
+.camura-store .container {
+    max-width: 1260px;
+}
+
+.camura-store a {
+    text-decoration: none;
+}
+
+/* =========================================================
+   1. STORE HEADER & COMMAND FILTER PANEL
+   ========================================================= */
+.camura-store .store-hero-bar {
+    background: #ffffff;
+    border-bottom: 1px solid var(--cm-border);
+    padding: 24px 0 26px;
+    margin-bottom: 24px;
+}
+
+.camura-store .eyebrow-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cm-blue);
+    background: var(--cm-blue-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+.camura-store .store-title {
+    font-size: clamp(1.45rem, 2.6vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--cm-ink);
+    margin: 0;
+    line-height: 1.15;
+}
+
+.camura-store .store-subtitle {
+    color: var(--cm-slate);
+    font-size: 0.92rem;
+    margin: 4px 0 0;
+}
+
+.camura-store .search-filter-panel {
+    margin-top: 20px;
+    padding: 18px 20px;
+    background: var(--cm-bg-subtle);
+    border: 1px solid var(--cm-border);
+    border-radius: var(--cm-radius-md);
+}
+
+/* Search Box */
+.camura-store .search-shell {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--cm-radius-sm);
+    padding: 4px 4px 4px 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.camura-store .search-shell:focus-within {
+    border-color: var(--cm-blue);
+    box-shadow: 0 0 0 3px rgba(20, 99, 255, 0.14);
+}
+
+.camura-store .search-shell i {
+    color: var(--cm-muted);
+    font-size: 0.95rem;
+}
+
+.camura-store .search-shell input {
+    border: none;
+    outline: none;
+    box-shadow: none !important;
+    background: transparent;
+    font-size: 0.92rem;
+    color: var(--cm-ink);
+    padding: 7px 10px;
+    width: 100%;
+}
+
+.camura-store .btn-search-submit {
+    background: var(--cm-blue);
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 18px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background 0.2s ease;
+}
+
+.camura-store .btn-search-submit:hover {
+    background: var(--cm-blue-hover);
+}
+
+/* Filter Dropdowns */
+.camura-store .filter-label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--cm-muted);
+    margin-bottom: 5px;
+}
+
+.camura-store .cm-select {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cm-ink);
+    padding: 7px 30px 7px 11px;
+    min-height: 38px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.camura-store .cm-select:focus {
+    border-color: var(--cm-blue);
+    box-shadow: 0 0 0 3px rgba(20, 99, 255, 0.12);
+}
+
+.camura-store .btn-clear-filters {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--cm-slate);
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    transition: all 0.2s ease;
+}
+
+.camura-store .btn-clear-filters:hover {
+    background: #f1f5f9;
+    color: var(--cm-ink);
+    border-color: #94a3b8;
+}
+
+/* =========================================================
+   2. RESULTS META BAR
+   ========================================================= */
+.camura-store .results-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.camura-store .results-heading {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--cm-ink);
+    margin: 0;
+}
+
+.camura-store .results-count-pill {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--cm-slate);
+    background: #ffffff;
+    border: 1px solid var(--cm-border);
+    padding: 5px 12px;
+    border-radius: 999px;
+    box-shadow: var(--cm-shadow-sm);
+}
+
+/* =========================================================
+   3. ENTERPRISE PRODUCT CARDS
+   ========================================================= */
+.camura-store .product-card {
+    background: #ffffff;
+    border: 1px solid var(--cm-border);
+    border-radius: var(--cm-radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: var(--cm-shadow-sm);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.25s ease;
+}
+
+.camura-store .product-card:hover {
+    transform: translateY(-4px);
+    border-color: #cbd5e1;
+    box-shadow: var(--cm-shadow-md);
+}
+
+/* Studio Product Stage */
+.camura-store .product-img-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 195px;
+    padding: 18px;
+    background: radial-gradient(circle at center, #ffffff 0%, #f1f5f9 100%);
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.camura-store .product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.camura-store .product-card:hover .product-img-wrap img {
+    transform: scale(1.05);
+}
+
+.camura-store .discount-pill {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    padding: 4px 8px;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+}
+
+.camura-store .stock-pill {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.camura-store .stock-in {
+    background: var(--cm-green-soft);
+    color: var(--cm-green);
+    border: 1px solid #bbf7d0;
+}
+
+.camura-store .stock-out {
+    background: var(--cm-red-soft);
+    color: var(--cm-red);
+    border: 1px solid #fecaca;
+}
+
+/* Card Body */
+.camura-store .product-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.camura-store .sku-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    color: var(--cm-muted);
+    margin-bottom: 4px;
+}
+
+.camura-store .product-title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 0.96rem;
+    font-weight: 750;
+    line-height: 1.38;
+    color: var(--cm-ink);
+    margin: 0 0 10px;
+}
+
+.camura-store .product-title a {
+    color: var(--cm-ink);
+    transition: color 0.15s ease;
+}
+
+.camura-store .product-title a:hover {
+    color: var(--cm-blue);
+}
+
+/* Spec Chips */
+.camura-store .spec-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.camura-store .spec-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 650;
+}
+
+.camura-store .chip-brand {
+    color: #1e293b;
+    background: #f1f5f9;
+}
+
+.camura-store .chip-tech {
+    color: #0369a1;
+    background: #e0f2fe;
+}
+
+.camura-store .chip-qty {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.camura-store .product-description {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--cm-slate);
+    margin: 0 0 12px;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* Pricing Block */
+.camura-store .price-block {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+    margin-bottom: 12px;
+}
+
+.camura-store .price-main {
+    font-size: 1.22rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--cm-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.camura-store .price-mrp {
+    font-size: 0.82rem;
+    color: var(--cm-muted);
+    text-decoration: line-through;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Action Buttons */
+.camura-store .btn-cart {
+    background: var(--cm-blue);
+    color: #ffffff;
+    border: 1px solid var(--cm-blue);
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    min-height: 38px;
+    padding: 6px 12px;
+    transition: all 0.2s ease;
+}
+
+.camura-store .btn-cart:hover:not(:disabled) {
+    background: var(--cm-blue-hover);
+    border-color: var(--cm-blue-hover);
+    color: #ffffff;
+}
+
+.camura-store .btn-cart:disabled {
+    background: #94a3b8;
+    border-color: #94a3b8;
+    opacity: 0.65;
+}
+
+.camura-store .btn-buy-now {
+    background: var(--cm-ink);
+    color: #ffffff;
+    border: 1px solid var(--cm-ink);
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    min-height: 38px;
+    padding: 6px 12px;
+    transition: all 0.2s ease;
+}
+
+.camura-store .btn-buy-now:hover:not(:disabled) {
+    background: #1e293b;
+    border-color: #1e293b;
+    color: #ffffff;
+}
+
+.camura-store .btn-buy-now:disabled {
+    background: #cbd5e1;
+    border-color: #cbd5e1;
+    color: #64748b;
+}
+
+.camura-store .share-btn {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--cm-slate);
+    border: 1px solid #cbd5e1;
+    transition: all 0.2s ease;
+}
+
+.camura-store .share-btn:hover {
+    background: var(--cm-blue-soft);
+    color: var(--cm-blue);
+    border-color: var(--cm-blue);
+}
+
+/* =========================================================
+   4. EMPTY STATE & BOTTOM CONSULTATION BANNER
+   ========================================================= */
+.camura-store .empty-products {
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: var(--cm-radius-lg);
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.camura-store .empty-icon-wrap {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: var(--cm-blue-soft);
+    color: var(--cm-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin-bottom: 14px;
+}
+
+.camura-store .consult-banner {
+    margin-top: 40px;
+    border-radius: var(--cm-radius-lg);
+    background: radial-gradient(circle at right top, #1d4ed8 0%, #0a1628 70%);
+    padding: 28px 32px;
+    color: #ffffff;
+    box-shadow: var(--cm-shadow-md);
+}
+
+.camura-store .btn-wa-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #ffffff;
+    color: var(--cm-ink);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 11px 20px;
+    border-radius: 10px;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.camura-store .btn-wa-light:hover {
+    background: #f1f5f9;
+    color: var(--cm-ink);
+    transform: translateY(-1px);
+}
+
+/* Floating Toast Notification for Share Link */
+.cm-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1080;
+    background: var(--cm-ink);
+    color: #ffffff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 12px 28px rgba(10, 22, 40, 0.28);
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.cm-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 767.98px) {
+    .camura-store .store-hero-bar {
+        padding: 18px 0 20px;
+    }
+    .camura-store .search-filter-panel {
+        padding: 14px;
+    }
+    .camura-store .product-img-wrap {
+        height: 165px;
+        padding: 14px;
+    }
+    .camura-store .consult-banner {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .camura-store * {
+        transition: none !important;
+    }
+}
+</style>
+
+<div class="camura-store">
+
+    <!-- 1. STORE HEADER & COMMAND FILTER PANEL -->
+    <header class="store-hero-bar">
+        <div class="container">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-5">
+                    <span class="eyebrow-tag"><i class="bi bi-shield-check"></i> Camura Direct Store</span>
+                    <h1 class="store-title">CCTV Packages & Systems</h1>
+                    <p class="store-subtitle">Genuine HD & IP surveillance hardware with brand warranty in Dharashiv.</p>
                 </div>
 
-                <!-- COMPACT SEARCH INPUT GROUP -->
-                <div class="col-lg-8">
-                    <div class="input-group">
-                        <span class="input-group-text bg-white text-muted">
+                <!-- SEARCH INPUT -->
+                <div class="col-lg-7">
+                    <form id="product-filter-form" method="get" action="{% url 'product_list' %}">
+                        <div class="search-shell">
                             <i class="bi bi-search" aria-hidden="true"></i>
-                        </span>
-                        <input
-                            type="search"
-                            id="product-search"
-                            name="q"
-                            class="form-control"
-                            placeholder="Search by name, brand or SKU..."
-                            value="{{ selected_query }}"
-                            aria-label="Search CCTV packages"
-                        >
-                        <button type="submit" class="btn btn-primary px-3">
-                            Search
-                        </button>
-                    </div>
+                            <input
+                                type="search"
+                                id="product-search"
+                                name="q"
+                                placeholder="Search by package name, brand, or SKU..."
+                                value="{{ selected_query }}"
+                                aria-label="Search CCTV packages"
+                            >
+                            <button type="submit" class="btn-search-submit">
+                                Search
+                            </button>
+                        </div>
+
+                        <!-- FILTER CONTROLS -->
+                        <div class="search-filter-panel">
+                            <div class="row g-2 align-items-end">
+
+                                <!-- BRAND -->
+                                <div class="col-6 col-md-3 col-lg">
+                                    <label for="brand-filter" class="filter-label">Brand</label>
+                                    <select name="brand" id="brand-filter" class="form-select cm-select auto-filter">
+                                        <option value="">All Brands</option>
+                                        {% for item_brand in brands %}
+                                            <option value="{{ item_brand }}" {% if selected_brand == item_brand %}selected{% endif %}>
+                                                {{ item_brand }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <!-- CAMERA TYPE -->
+                                <div class="col-6 col-md-3 col-lg">
+                                    <label for="camera-type-filter" class="filter-label">Technology</label>
+                                    <select name="camera_type" id="camera-type-filter" class="form-select cm-select auto-filter">
+                                        <option value="">All Types</option>
+                                        {% for value, label in camera_type_choices %}
+                                            <option value="{{ value }}" {% if selected_camera_type == value %}selected{% endif %}>
+                                                {{ label }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <!-- CAMERA QUANTITY -->
+                                <div class="col-6 col-md-3 col-lg">
+                                    <label for="quantity-filter" class="filter-label">Cameras</label>
+                                    <select name="camera_quantity" id="quantity-filter" class="form-select cm-select auto-filter">
+                                        <option value="">All Quantities</option>
+                                        {% for qty in camera_quantities %}
+                                            <option value="{{ qty }}" {% if selected_camera_quantity == qty|stringformat:"s" %}selected{% endif %}>
+                                                {{ qty }} Cameras
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <!-- SORT -->
+                                <div class="col-6 col-md-3 col-lg">
+                                    <label for="sort-filter" class="filter-label">Sort By</label>
+                                    <select name="sort" id="sort-filter" class="form-select cm-select auto-filter">
+                                        <option value="newest" {% if selected_sort == "newest" %}selected{% endif %}>Newest First</option>
+                                        <option value="quantity_low" {% if selected_sort == "quantity_low" %}selected{% endif %}>Cameras: Low to High</option>
+                                        <option value="quantity_high" {% if selected_sort == "quantity_high" %}selected{% endif %}>Cameras: High to Low</option>
+                                        <option value="brand_asc" {% if selected_sort == "brand_asc" %}selected{% endif %}>Brand: A to Z</option>
+                                        <option value="brand_desc" {% if selected_sort == "brand_desc" %}selected{% endif %}>Brand: Z to A</option>
+                                        <option value="price_low" {% if selected_sort == "price_low" %}selected{% endif %}>Price: Low to High</option>
+                                        <option value="price_high" {% if selected_sort == "price_high" %}selected{% endif %}>Price: High to Low</option>
+                                        <option value="name_asc" {% if selected_sort == "name_asc" %}selected{% endif %}>Name: A to Z</option>
+                                    </select>
+                                </div>
+
+                                <!-- CLEAR BUTTON -->
+                                <div class="col-12 col-lg-auto mt-2 mt-lg-0">
+                                    <a href="{% url 'product_list' %}" class="btn-clear-filters w-100">
+                                        <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </form>
                 </div>
             </div>
+        </div>
+    </header>
 
-            <!-- FILTERS (Single Row on Desktop) -->
-            <div class="row g-2 align-items-end pt-2 border-top">
+    <div class="container">
 
-                <!-- BRAND -->
-                <div class="col-6 col-md-3 col-lg">
-                    <label for="brand-filter" class="form-label small mb-1">Brand</label>
-                    <select name="brand" id="brand-filter" class="form-select form-select-sm auto-filter">
-                        <option value="">All Brands</option>
-                        {% for item_brand in brands %}
-                            <option value="{{ item_brand }}" {% if selected_brand == item_brand %}selected{% endif %}>
-                                {{ item_brand }}
-                            </option>
-                        {% endfor %}
-                    </select>
-                </div>
+        <!-- 2. RESULTS META BAR -->
+        <div class="results-bar">
+            <h2 class="results-heading">Available Surveillance Packages</h2>
+            <span class="results-count-pill">
+                {{ combos|length }} package{{ combos|length|pluralize }} available
+            </span>
+        </div>
 
-                <!-- CAMERA TYPE -->
-                <div class="col-6 col-md-3 col-lg">
-                    <label for="camera-type-filter" class="form-label small mb-1">Type</label>
-                    <select name="camera_type" id="camera-type-filter" class="form-select form-select-sm auto-filter">
-                        <option value="">All Types</option>
-                        {% for value, label in camera_type_choices %}
-                            <option value="{{ value }}" {% if selected_camera_type == value %}selected{% endif %}>
-                                {{ label }}
-                            </option>
-                        {% endfor %}
-                    </select>
-                </div>
+        <!-- 3. PRODUCT GRID -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4">
 
-                <!-- CAMERA QUANTITY -->
-                <div class="col-6 col-md-3 col-lg">
-                    <label for="quantity-filter" class="form-label small mb-1">Cameras</label>
-                    <select name="camera_quantity" id="quantity-filter" class="form-select form-select-sm auto-filter">
-                        <option value="">All Quantities</option>
-                        {% for qty in camera_quantities %}
-                            <option value="{{ qty }}" {% if selected_camera_quantity == qty|stringformat:"s" %}selected{% endif %}>
-                                {{ qty }} Cameras
-                            </option>
-                        {% endfor %}
-                    </select>
-                </div>
+            {% for combo in combos %}
+            <div class="col">
+                <article class="product-card">
 
-                <!-- SORT -->
-                <div class="col-6 col-md-3 col-lg">
-                    <label for="sort-filter" class="form-label small mb-1">Sort By</label>
-                    <select name="sort" id="sort-filter" class="form-select form-select-sm auto-filter">
-                        <option value="newest" {% if selected_sort == "newest" %}selected{% endif %}>Newest First</option>
-                        <option value="quantity_low" {% if selected_sort == "quantity_low" %}selected{% endif %}>Cameras: Low to High</option>
-                        <option value="quantity_high" {% if selected_sort == "quantity_high" %}selected{% endif %}>Cameras: High to Low</option>
-                        <option value="brand_asc" {% if selected_sort == "brand_asc" %}selected{% endif %}>Brand: A to Z</option>
-                        <option value="brand_desc" {% if selected_sort == "brand_desc" %}selected{% endif %}>Brand: Z to A</option>
-                        <option value="price_low" {% if selected_sort == "price_low" %}selected{% endif %}>Price: Low to High</option>
-                        <option value="price_high" {% if selected_sort == "price_high" %}selected{% endif %}>Price: High to Low</option>
-                        <option value="name_asc" {% if selected_sort == "name_asc" %}selected{% endif %}>Name: A to Z</option>
-                    </select>
-                </div>
+                    <!-- PRODUCT IMAGE STAGE -->
+                    <a href="{% url 'product_detail' combo.pk %}" class="product-img-wrap" aria-label="View {{ combo.name }}">
+                        {% if combo.mrp and combo.mrp > combo.price %}
+                            <span class="discount-pill">{{ combo.discount_percentage }}% OFF</span>
+                        {% endif %}
 
-                <!-- CLEAR BUTTON -->
-                <div class="col-12 col-lg-auto d-flex align-items-end mt-2 mt-lg-0">
-                    <a href="{% url 'product_list' %}" class="btn btn-outline-secondary btn-sm w-100">
-                        <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i> Clear
-                    </a>
-                </div>
+                        {% if combo.available_stock > 0 %}
+                            <span class="stock-pill stock-in">
+                                <i class="bi bi-check-circle-fill" aria-hidden="true"></i> In stock
+                            </span>
+                        {% else %}
+                            <span class="stock-pill stock-out">
+                                <i class="bi bi-x-circle-fill" aria-hidden="true"></i> Out of stock
+                            </span>
+                        {% endif %}
 
-            </div>
-        </form>
-    </section>
-
-    <!-- RESULTS HEADING -->
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-        <h2 class="h6 fw-bold mb-0">Available Packages</h2>
-        <span class="text-muted small">
-            {{ combos|length }} package{{ combos|length|pluralize }} found
-        </span>
-    </div>
-
-    <!-- PRODUCT GRID -->
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3">
-
-        {% for combo in combos %}
-        <div class="col">
-            <article class="card h-100 border-0 shadow-sm product-card">
-
-                <!-- PRODUCT IMAGE -->
-                <a href="{% url 'product_detail' combo.pk %}" class="product-image-link" aria-label="View {{ combo.name }}">
-                    <div class="product-img-wrap">
                         {% if combo.main_image %}
                             <img src="{{ combo.main_image.url }}" alt="{{ combo.name }} CCTV camera package" loading="lazy" width="400" height="300">
                         {% else %}
                             <img src="{% static 'img/no-image.png' %}" alt="Image unavailable for {{ combo.name }}" loading="lazy" width="400" height="300">
                         {% endif %}
-                    </div>
-                </a>
+                    </a>
 
-                <!-- PRODUCT DETAILS -->
-                <div class="card-body d-flex flex-column p-3">
+                    <!-- PRODUCT DETAILS -->
+                    <div class="product-body">
 
-                    <h3 class="product-title">
-                        <a href="{% url 'product_detail' combo.pk %}" class="text-decoration-none text-dark">
-                            {{ combo.name }}
-                        </a>
-                    </h3>
-
-                    {% if combo.sku %}
-                        <p class="text-muted small mb-2">SKU: {{ combo.sku }}</p>
-                    {% endif %}
-
-                    <!-- PRODUCT ATTRIBUTE BADGES -->
-                    <div class="d-flex flex-wrap gap-1 mb-2">
-                        {% if combo.brand %}
-                            <span class="product-badge brand-badge">
-                                <i class="bi bi-patch-check me-1" aria-hidden="true"></i>{{ combo.brand }}
-                            </span>
+                        {% if combo.sku %}
+                            <div class="sku-tag">SKU · {{ combo.sku }}</div>
                         {% endif %}
-                        {% if combo.camera_type %}
-                            <span class="product-badge technology-badge">{{ combo.get_camera_type_display }}</span>
-                        {% endif %}
-                        {% if combo.camera_quantity > 0 %}
-                            <span class="product-badge quantity-badge">
-                                <i class="bi bi-camera-video me-1" aria-hidden="true"></i>{{ combo.camera_quantity }} Cameras
-                            </span>
-                        {% endif %}
-                    </div>
 
-                    <!-- DESCRIPTION -->
-                    {% if combo.description %}
-                        <p class="product-description text-muted small mb-2">
-                            {{ combo.description|striptags|truncatechars:80 }}
-                        </p>
-                    {% endif %}
+                        <h3 class="product-title">
+                            <a href="{% url 'product_detail' combo.pk %}">
+                                {{ combo.name }}
+                            </a>
+                        </h3>
 
-                    <!-- PRICE & DISCOUNT -->
-                    <div class="product-price mt-auto mb-2">
-                        <div class="d-flex align-items-center flex-wrap gap-2">
-                            <span class="text-success fw-bold fs-5">₹{{ combo.price|floatformat:2 }}</span>
-                            {% if combo.mrp and combo.mrp > combo.price %}
-                                <span class="text-muted text-decoration-line-through small">₹{{ combo.mrp|floatformat:2 }}</span>
-                                <span class="badge bg-danger text-white px-1.5 py-0.5 small fw-semibold">{{ combo.discount_percentage }}% off</span>
+                        <!-- PRODUCT ATTRIBUTE BADGES -->
+                        <div class="spec-row">
+                            {% if combo.brand %}
+                                <span class="spec-chip chip-brand">
+                                    <i class="bi bi-patch-check-fill text-primary" aria-hidden="true"></i>{{ combo.brand }}
+                                </span>
+                            {% endif %}
+                            {% if combo.camera_type %}
+                                <span class="spec-chip chip-tech">{{ combo.get_camera_type_display }}</span>
+                            {% endif %}
+                            {% if combo.camera_quantity > 0 %}
+                                <span class="spec-chip chip-qty">
+                                    <i class="bi bi-camera-video-fill" aria-hidden="true"></i>{{ combo.camera_quantity }} Cam
+                                </span>
                             {% endif %}
                         </div>
-                    </div>
 
-                    <!-- STOCK STATUS -->
-                    {% if combo.available_stock > 0 %}
-                        <p class="small text-success mb-2"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i> In stock</p>
-                    {% else %}
-                        <p class="small text-danger mb-2"><i class="bi bi-x-circle-fill me-1" aria-hidden="true"></i> Currently unavailable</p>
-                    {% endif %}
+                        <!-- DESCRIPTION -->
+                        {% if combo.description %}
+                            <p class="product-description">
+                                {{ combo.description|striptags|truncatechars:85 }}
+                            </p>
+                        {% endif %}
 
-                    <!-- ADD TO CART AND SHARE -->
-                    <div class="d-flex align-items-center gap-2">
-                        <form method="post" action="{% url 'add_to_cart' product_type=combo.product_type product_id=combo.pk %}" class="flex-grow-1">
+                        <!-- PRICE & MRP -->
+                        <div class="price-block">
+                            <div class="d-flex align-items-baseline flex-wrap gap-2">
+                                <span class="price-main">₹{{ combo.price|floatformat:2 }}</span>
+                                {% if combo.mrp and combo.mrp > combo.price %}
+                                    <span class="price-mrp">₹{{ combo.mrp|floatformat:2 }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- ADD TO CART & SHARE -->
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <form method="post" action="{% url 'add_to_cart' product_type=combo.product_type product_id=combo.pk %}" class="flex-grow-1">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity" value="1">
+                                <button type="submit" class="btn btn-cart w-100" {% if combo.available_stock < 1 %}disabled{% endif %}>
+                                    <i class="bi bi-cart-plus me-1" aria-hidden="true"></i> Add to Cart
+                                </button>
+                            </form>
+
+                            <button
+                                type="button"
+                                class="share-btn"
+                                data-product-name="{{ combo.name }}"
+                                data-product-url="{% url 'product_detail' combo.pk %}"
+                                data-referral-code="{{ affiliate_referral_code }}"
+                                onclick="shareProductFromButton(this)"
+                                title="Share product"
+                                aria-label="Share {{ combo.name }}"
+                            >
+                                <i class="bi bi-share" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        <!-- BUY NOW -->
+                        <form method="post" action="{% url 'buy_now' combo.pk %}">
                             {% csrf_token %}
-                            <input type="hidden" name="quantity" value="1">
-                            <button type="submit" class="btn btn-primary btn-sm w-100" {% if combo.available_stock < 1 %}disabled{% endif %}>
-                                <i class="bi bi-cart-plus me-1" aria-hidden="true"></i> Add to Cart
+                            <input type="hidden" name="qty" value="1">
+                            <button type="submit" class="btn btn-buy-now w-100" {% if combo.available_stock < 1 %}disabled{% endif %}>
+                                <i class="bi bi-lightning-charge-fill text-warning me-1" aria-hidden="true"></i> Buy Now
                             </button>
                         </form>
 
-                        <button
-                            type="button"
-                            class="btn btn-outline-primary btn-sm share-btn"
-                            data-product-name="{{ combo.name }}"
-                            data-product-url="{% url 'product_detail' combo.pk %}"
-                            data-referral-code="{{ affiliate_referral_code }}"
-                            onclick="shareProductFromButton(this)"
-                            title="Share product"
-                            aria-label="Share {{ combo.name }}"
-                        >
-                            <i class="bi bi-share" aria-hidden="true"></i>
-                        </button>
                     </div>
-
-                    <!-- BUY NOW -->
-                    <form method="post" action="{% url 'buy_now' combo.pk %}" class="mt-1">
-                        {% csrf_token %}
-                        <input type="hidden" name="qty" value="1">
-                        <button type="submit" class="btn btn-warning btn-sm w-100" {% if combo.available_stock < 1 %}disabled{% endif %}>
-                            <i class="bi bi-lightning-charge-fill me-1" aria-hidden="true"></i> Buy Now
-                        </button>
-                    </form>
-
-                </div>
-            </article>
-        </div>
-
-        {% empty %}
-        <div class="col-12">
-            <div class="empty-products text-center p-4 rounded-3">
-                <i class="bi bi-camera-video display-5 text-secondary" aria-hidden="true"></i>
-                <h2 class="h6 fw-bold mt-2">No matching CCTV packages found</h2>
-                <p class="text-muted small mb-3">Try changing your search parameters or filters.</p>
-                <a href="{% url 'product_list' %}" class="btn btn-outline-primary btn-sm">View All Packages</a>
+                </article>
             </div>
+
+            {% empty %}
+            <div class="col-12">
+                <div class="empty-products">
+                    <div class="empty-icon-wrap">
+                        <i class="bi bi-camera-video" aria-hidden="true"></i>
+                    </div>
+                    <h2 class="h5 fw-bold text-dark">No matching CCTV packages found</h2>
+                    <p class="text-muted small mb-3">Try clearing one or more filters or searching with a different keyword.</p>
+                    <a href="{% url 'product_list' %}" class="btn btn-primary btn-sm px-3 fw-semibold">
+                        View All Packages
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+
         </div>
-        {% endfor %}
+
+        <!-- 4. GUIDED HELP BANNER -->
+        <section class="consult-banner" aria-label="Need help choosing a CCTV package">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-8">
+                    <h2 class="h5 fw-bold mb-1">Not sure which CCTV package fits your property?</h2>
+                    <p class="text-light opacity-75 small mb-0">
+                        Tell us how many rooms, entrances, or floors you want to cover—our Dharashiv team will recommend the exact setup on WhatsApp.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a
+                        href="https://wa.me/919766052176?text=Hello%20Camura%2C%20I%20need%20help%20choosing%20a%20CCTV%20package."
+                        class="btn-wa-light w-100 w-lg-auto"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="bi bi-whatsapp text-success fs-5"></i> Ask an Expert on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
 
     </div>
 </div>
 
-<!-- COMPACT PAGE CSS -->
-<style>
-    .search-filter-panel {
-        padding: 16px;
-        background: #fff;
-        border: 1px solid #e8edf3;
-        border-radius: 12px;
-        box-shadow: 0 4px 16px rgba(20, 40, 70, .04);
-    }
-    .product-card {
-        overflow: hidden;
-        border-radius: 12px;
-        transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .product-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, .08) !important;
-    }
-    .product-img-wrap {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        height: 160px;
-        padding: 10px;
-        background: #f8f9fa;
-    }
-    .product-img-wrap img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
-    .product-title {
-        display: -webkit-box;
-        overflow: hidden;
-        margin-bottom: 0.3rem;
-        font-size: 0.95rem;
-        font-weight: 700;
-        line-height: 1.4;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-    }
-    .product-badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 3px 6px;
-        border-radius: 4px;
-        font-size: 0.7rem;
-        font-weight: 600;
-    }
-    .brand-badge { color: #344054; background: #f1f4f8; }
-    .technology-badge { color: #075985; background: #e0f2fe; }
-    .quantity-badge { color: #166534; background: #dcfce7; }
-    .share-btn {
-        flex: 0 0 32px;
-        width: 32px;
-        height: 31px;
-        padding: 0;
-    }
-</style>
+<!-- NON-BLOCKING TOAST FOR SHARE FEEDBACK -->
+<div id="cm-share-toast" class="cm-toast" role="status" aria-live="polite">
+    <i class="bi bi-check-circle-fill text-success"></i>
+    <span>Product link copied to clipboard</span>
+</div>
 
 <!-- AUTOMATIC FILTERING & SHARING JS -->
 <script>
@@ -341,8 +899,15 @@ function shareProductFromButton(button) {
     }
 }
 
+let toastTimer = null;
 function copyLink(url) {
-    navigator.clipboard.writeText(url).then(() => alert("Product link copied!"));
+    navigator.clipboard.writeText(url).then(() => {
+        const toast = document.getElementById("cm-share-toast");
+        if (!toast) return;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    });
 }
 </script>
 
