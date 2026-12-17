@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% load static %}
 
@@ -5,6 +6,9 @@
 
 {% block content %}
 
+<!-- =====================================================
+     CAMURA STRUCTURED DATA
+===================================================== -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -18,7 +22,7 @@
       "url": "https://camura.in/",
       "logo": "https://camura.in/static/img/camura_logo.png",
       "image": "https://camura.in/static/img/camura_logo.png",
-      "description": "CCTV cameras, accessories, installation, inspection and repair services in Dharashiv.",
+      "description": "Shop genuine CCTV cameras and accessories and get CCTV installation, inspection and repair services in Dharashiv, Maharashtra.",
       "telephone": "+91-9766052176",
       "email": "support@camura.in",
       "address": {
@@ -46,7 +50,9 @@
       "@id": "https://camura.in/#website",
       "name": "Camura",
       "url": "https://camura.in/",
-      "publisher": {"@id": "https://camura.in/#business"},
+      "publisher": {
+        "@id": "https://camura.in/#business"
+      },
       "inLanguage": "en-IN"
     },
     {
@@ -54,9 +60,13 @@
       "@id": "https://camura.in/#webpage",
       "url": "https://camura.in/",
       "name": "CCTV Cameras, Installation & Repair in Dharashiv | Camura",
-      "description": "Shop CCTV cameras, book installation or repair, get quick WhatsApp help and request a project quotation from Camura.",
-      "isPartOf": {"@id": "https://camura.in/#website"},
-      "about": {"@id": "https://camura.in/#business"},
+      "description": "Shop CCTV cameras, book professional installation or repair, get WhatsApp support and request a CCTV project quotation from Camura in Dharashiv.",
+      "isPartOf": {
+        "@id": "https://camura.in/#website"
+      },
+      "about": {
+        "@id": "https://camura.in/#business"
+      },
       "inLanguage": "en-IN"
     },
     {
@@ -72,8 +82,13 @@
         "Mobile Viewing Configuration",
         "CCTV Maintenance"
       ],
-      "provider": {"@id": "https://camura.in/#business"},
-      "areaServed": {"@type": "City", "name": "Dharashiv"},
+      "provider": {
+        "@id": "https://camura.in/#business"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Dharashiv"
+      },
       "url": "https://camura.in/book-service/"
     }
   ]
@@ -81,32 +96,31 @@
 </script>
 
 <style>
-/* =========================================================
-   CAMURA ENTERPRISE DESIGN SYSTEM (SCOPED TO .camura-home)
-   ========================================================= */
+/* =====================================================
+   CAMURA HOMEPAGE DESIGN SYSTEM
+===================================================== */
+
 .camura-home {
     --cm-ink: #0a1628;
-    --cm-navy: #0f2544;
+    --cm-navy: #0b1e38;
     --cm-blue: #1463ff;
     --cm-blue-hover: #0d4ed1;
     --cm-blue-soft: #eef4ff;
     --cm-slate: #475569;
     --cm-muted: #64748b;
     --cm-surface: #ffffff;
-    --cm-bg-subtle: #f8fafc;
+    --cm-bg: #f7f9fc;
     --cm-border: #e2e8f0;
-    --cm-whatsapp: #16a34a;
-    --cm-whatsapp-soft: #f0fdf4;
-    --cm-radius-lg: 20px;
-    --cm-radius-md: 14px;
-    --cm-radius-sm: 10px;
-    --cm-shadow-sm: 0 1px 3px rgba(10, 22, 40, 0.04), 0 1px 2px rgba(10, 22, 40, 0.03);
-    --cm-shadow-md: 0 10px 30px -5px rgba(10, 22, 40, 0.07), 0 4px 12px -2px rgba(10, 22, 40, 0.04);
-    --cm-shadow-lg: 0 20px 40px -10px rgba(10, 22, 40, 0.14);
+    --cm-green: #16a34a;
+    --cm-radius: 18px;
+    --cm-shadow-sm: 0 2px 8px rgba(10,22,40,.04);
+    --cm-shadow-md: 0 12px 35px rgba(10,22,40,.08);
+    --cm-shadow-lg: 0 22px 55px rgba(0,0,0,.17);
 
     color: var(--cm-ink);
-    background-color: var(--cm-bg-subtle);
-    padding-bottom: 56px;
+    background: var(--cm-bg);
+    padding-bottom: 45px;
+    overflow: hidden;
 }
 
 .camura-home .container {
@@ -121,36 +135,322 @@
     padding: 32px 0;
 }
 
-.camura-home .eyebrow-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--cm-blue);
-    background: var(--cm-blue-soft);
-    padding: 5px 11px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-}
-
 .camura-home .section-title {
     color: var(--cm-ink);
-    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
     font-weight: 800;
-    letter-spacing: -0.03em;
+    letter-spacing: -.035em;
     line-height: 1.2;
     margin: 0;
 }
 
-/* =========================================================
-   1. PROMOTIONAL BANNER SLIDER & HERO FALLBACK
-   ========================================================= */
+.camura-home .eyebrow-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--cm-blue);
+    background: var(--cm-blue-soft);
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.camura-home .btn-cm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 11px 21px;
+    border-radius: 10px;
+    font-size: .91rem;
+    font-weight: 750;
+    transition: all .2s ease;
+    cursor: pointer;
+}
+
+.camura-home .btn-cm-primary {
+    background: var(--cm-blue);
+    color: #fff;
+    border: 1px solid var(--cm-blue);
+    box-shadow: 0 5px 15px rgba(20,99,255,.24);
+}
+
+.camura-home .btn-cm-primary:hover {
+    background: var(--cm-blue-hover);
+    border-color: var(--cm-blue-hover);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.camura-home .btn-cm-white {
+    background: #fff;
+    color: var(--cm-ink);
+    border: 1px solid #fff;
+}
+
+.camura-home .btn-cm-white:hover {
+    background: #eff6ff;
+    color: var(--cm-ink);
+    transform: translateY(-2px);
+}
+
+.camura-home .btn-cm-glass {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.3);
+    color: #fff;
+    backdrop-filter: blur(8px);
+}
+
+.camura-home .btn-cm-glass:hover {
+    background: rgba(255,255,255,.17);
+    color: #fff;
+}
+
+.camura-home .btn-cm-whatsapp {
+    background: #16a34a;
+    border: 1px solid #16a34a;
+    color: #fff;
+}
+
+.camura-home .btn-cm-whatsapp:hover {
+    background: #15803d;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* =====================================================
+   1. PREMIUM HERO BANNER
+===================================================== */
+
+.camura-home .premium-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 55px 0 38px;
+    background:
+        radial-gradient(circle at 85% 25%, rgba(37,99,235,.2), transparent 35%),
+        linear-gradient(120deg, #07162c 0%, #102b50 65%, #123c76 100%);
+    color: #fff;
+}
+
+.camura-home .premium-hero::before {
+    content: "";
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    right: -130px;
+    top: -190px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 45px rgba(255,255,255,.025),
+        0 0 0 90px rgba(255,255,255,.02);
+}
+
+.camura-home .premium-hero::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    left: -220px;
+    bottom: -180px;
+    background: rgba(20,99,255,.18);
+    filter: blur(60px);
+    border-radius: 50%;
+}
+
+.camura-home .premium-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.camura-home .hero-content {
+    max-width: 650px;
+}
+
+.camura-home .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 14px;
+    border: 1px solid rgba(147,197,253,.3);
+    background: rgba(59,130,246,.12);
+    color: #bfdbfe;
+    border-radius: 50px;
+    font-size: .75rem;
+    font-weight: 750;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.camura-home .hero-label span {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 10px #34d399;
+}
+
+.camura-home .premium-hero h1 {
+    color: #fff;
+    font-size: clamp(2.2rem, 4.5vw, 3.65rem);
+    font-weight: 850;
+    line-height: 1.12;
+    letter-spacing: -.045em;
+    margin: 0 0 20px;
+}
+
+.camura-home .premium-hero h1 span {
+    display: block;
+    color: #60a5fa;
+}
+
+.camura-home .hero-description {
+    max-width: 550px;
+    color: #cbd5e1;
+    font-size: 1.03rem;
+    line-height: 1.8;
+    margin-bottom: 27px;
+}
+
+.camura-home .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.camura-home .hero-actions .btn-cm {
+    min-height: 50px;
+    padding: 12px 22px;
+}
+
+/* Hero visual */
+
+.camura-home .hero-visual {
+    position: relative;
+    min-height: 345px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.camura-home .hero-camera-card {
+    position: relative;
+    width: min(100%, 390px);
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.14),
+        rgba(255,255,255,.035)
+    );
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 28px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 25px 70px rgba(0,0,0,.23);
+}
+
+.camura-home .camera-main-icon {
+    width: 145px;
+    height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 35px;
+    background: linear-gradient(145deg,#2563eb,#0ea5e9);
+    color: #fff;
+    font-size: 5.5rem;
+    box-shadow: 0 18px 45px rgba(37,99,235,.4);
+    transform: rotate(-5deg);
+}
+
+.camura-home .camera-card-title {
+    margin-top: 24px;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.camura-home .camera-card-subtitle {
+    color: #bfdbfe;
+    font-size: .85rem;
+    margin-top: 5px;
+}
+
+.camura-home .hero-floating-tag {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #fff;
+    color: #0f2544;
+    padding: 11px 15px;
+    border-radius: 12px;
+    font-size: .82rem;
+    font-weight: 750;
+    box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    z-index: 3;
+}
+
+.camura-home .hero-floating-tag i {
+    color: #2563eb;
+    font-size: 1.15rem;
+}
+
+.camura-home .hero-tag-top {
+    top: 15px;
+    right: -5px;
+}
+
+.camura-home .hero-tag-bottom {
+    bottom: 15px;
+    left: -5px;
+}
+
+/* Hero trust indicators */
+
+.camura-home .hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,.15);
+}
+
+.camura-home .hero-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #dbeafe;
+    font-size: .82rem;
+    font-weight: 600;
+}
+
+.camura-home .hero-trust-item i {
+    color: #60a5fa;
+    font-size: 1.15rem;
+}
+
+/* =====================================================
+   2. PROMOTIONAL BANNER SLIDER
+===================================================== */
+
 .camura-home .hero-wrapper {
-    background: linear-gradient(180deg, #ffffff 0%, var(--cm-bg-subtle) 100%);
-    padding: 18px 0 12px;
+    background: #fff;
+    padding: 22px 0 18px;
 }
 
 .camura-home .banner-shell {
@@ -159,7 +459,7 @@
 
 .camura-home .banner-viewport {
     overflow: hidden;
-    border-radius: var(--cm-radius-lg);
+    border-radius: var(--cm-radius);
     box-shadow: var(--cm-shadow-md);
     background: var(--cm-navy);
 }
@@ -182,9 +482,8 @@
     flex: 0 0 calc(50% - 8px);
     min-width: 0;
     overflow: hidden;
-    border-radius: var(--cm-radius-md);
+    border-radius: 12px;
     scroll-snap-align: start;
-    position: relative;
 }
 
 .camura-home .banner-slide:only-child {
@@ -199,81 +498,13 @@
 .camura-home .banner-slide img {
     display: block;
     width: 100%;
-    height: 250px;
+    height: 230px;
     object-fit: cover;
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform .5s ease;
 }
 
 .camura-home .banner-slide a:hover img {
     transform: scale(1.02);
-}
-
-/* Enterprise Hero Fallback (when no banners uploaded) */
-.camura-home .hero-enterprise {
-    position: relative;
-    overflow: hidden;
-    border-radius: var(--cm-radius-lg);
-    background: radial-gradient(circle at 85% 20%, #1d4ed8 0%, #0f2544 48%, #071120 100%);
-    padding: 44px 42px;
-    color: #ffffff;
-    box-shadow: var(--cm-shadow-lg);
-}
-
-.camura-home .hero-enterprise::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-    background-size: 24px 24px;
-    pointer-events: none;
-}
-
-.camura-home .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(8px);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #e0e7ff;
-    margin-bottom: 18px;
-}
-
-.camura-home .hero-pulse {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #34d399;
-    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
-}
-
-.camura-home .hero-enterprise h1 {
-    font-size: clamp(1.75rem, 3.6vw, 2.65rem);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1.12;
-    max-width: 650px;
-    margin: 0 0 14px;
-}
-
-.camura-home .hero-enterprise p {
-    color: #cbd5e1;
-    font-size: 1.05rem;
-    line-height: 1.6;
-    max-width: 560px;
-    margin: 0 0 26px;
-}
-
-.camura-home .hero-cta-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    position: relative;
-    z-index: 2;
 }
 
 .camura-home .banner-controls {
@@ -285,21 +516,21 @@
 
 .camura-home .banner-dots {
     display: flex;
-    gap: 6px;
+    gap: 7px;
 }
 
 .camura-home .banner-dot {
     width: 8px;
     height: 8px;
-    border-radius: 999px;
+    border-radius: 50px;
     background: #cbd5e1;
     border: none;
     padding: 0;
-    transition: all 0.25s ease;
+    transition: all .2s ease;
 }
 
 .camura-home .banner-dot.active {
-    width: 24px;
+    width: 25px;
     background: var(--cm-blue);
 }
 
@@ -313,31 +544,32 @@
     height: 38px;
     border: 1px solid var(--cm-border);
     border-radius: 50%;
-    background: #ffffff;
+    background: #fff;
     color: var(--cm-ink);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 1rem;
     box-shadow: var(--cm-shadow-sm);
-    transition: all 0.2s ease;
+    transition: all .2s ease;
 }
 
 .camura-home .banner-arrow:hover {
     background: var(--cm-ink);
-    color: #ffffff;
+    color: #fff;
     border-color: var(--cm-ink);
 }
 
-/* =========================================================
-   TRUST STRIP
-   ========================================================= */
+/* =====================================================
+   TRUST BAR
+===================================================== */
+
 .camura-home .trust-bar {
-    margin-top: 18px;
-    background: #ffffff;
+    margin-top: 20px;
+    background: #fff;
     border: 1px solid var(--cm-border);
-    border-radius: var(--cm-radius-md);
-    padding: 16px 22px;
+    border-radius: 15px;
+    padding: 17px 22px;
     box-shadow: var(--cm-shadow-sm);
 }
 
@@ -348,49 +580,49 @@
 }
 
 .camura-home .trust-icon {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
-    border-radius: 10px;
+    border-radius: 11px;
     background: var(--cm-blue-soft);
     color: var(--cm-blue);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
 }
 
 .camura-home .trust-title {
-    font-size: 0.86rem;
-    font-weight: 700;
+    font-size: .85rem;
+    font-weight: 750;
     color: var(--cm-ink);
-    line-height: 1.25;
 }
 
 .camura-home .trust-sub {
-    font-size: 0.76rem;
+    font-size: .75rem;
     color: var(--cm-muted);
 }
 
-/* =========================================================
-   2. SHOP ENTRY BANNER (NO PRODUCT LISTING)
-   ========================================================= */
+/* =====================================================
+   3. SHOP BANNER
+===================================================== */
+
 .camura-home .camura-shop-banner {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
     overflow: hidden;
-    border-radius: var(--cm-radius-lg);
-    background: linear-gradient(120deg, #0a1628 0%, #132d54 55%, #1463ff 100%);
+    border-radius: var(--cm-radius);
+    background: linear-gradient(120deg,#0a1628 0%,#132d54 55%,#1463ff 100%);
     padding: 36px 40px;
-    color: #ffffff;
+    color: #fff;
     box-shadow: var(--cm-shadow-md);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform .25s ease, box-shadow .25s ease;
 }
 
 .camura-home .camura-shop-banner:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     box-shadow: var(--cm-shadow-lg);
 }
 
@@ -402,46 +634,42 @@
 
 .camura-home .shop-banner-eyebrow {
     display: inline-block;
-    font-size: 0.74rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
+    font-size: .74rem;
+    font-weight: 800;
+    letter-spacing: .1em;
     text-transform: uppercase;
     color: #93c5fd;
     margin-bottom: 8px;
 }
 
 .camura-home .shop-banner-title {
-    font-size: clamp(1.45rem, 2.8vw, 2.05rem);
-    font-weight: 800;
-    letter-spacing: -0.025em;
+    font-size: clamp(1.45rem,2.8vw,2.05rem);
+    font-weight: 850;
+    letter-spacing: -.025em;
     margin: 0 0 10px;
-    color: #ffffff;
+    color: #fff;
 }
 
 .camura-home .shop-banner-sub {
-    font-size: 0.96rem;
-    line-height: 1.6;
+    font-size: .94rem;
+    line-height: 1.7;
     color: #dbeafe;
-    margin: 0 0 22px;
+    margin: 0 0 20px;
 }
 
 .camura-home .shop-banner-visual {
     position: relative;
     z-index: 2;
-    width: 190px;
+    width: 185px;
     height: 150px;
-    background: rgba(255, 255, 255, 0.97);
-    border-radius: var(--cm-radius-md);
+    flex-shrink: 0;
+    background: rgba(255,255,255,.97);
+    border-radius: 15px;
     padding: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
-    transition: transform 0.3s ease;
-}
-
-.camura-home .camura-shop-banner:hover .shop-banner-visual {
-    transform: scale(1.03);
+    box-shadow: 0 14px 32px rgba(0,0,0,.25);
 }
 
 .camura-home .shop-banner-visual img {
@@ -451,22 +679,23 @@
 }
 
 .camura-home .shop-banner-visual i {
-    font-size: 3.25rem;
+    font-size: 3.5rem;
     color: var(--cm-blue);
 }
 
-/* =========================================================
-   3–5. BENTO ACTION HUB (SERVICE, WHATSAPP, ENTERPRISE QUOTE)
-   ========================================================= */
+/* =====================================================
+   4. SERVICE / WHATSAPP / QUOTATION CARDS
+===================================================== */
+
 .camura-home .bento-card {
     height: 100%;
-    border-radius: var(--cm-radius-lg);
-    padding: 30px;
+    border-radius: var(--cm-radius);
+    padding: 29px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     border: 1px solid var(--cm-border);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform .25s ease, box-shadow .25s ease;
 }
 
 .camura-home .bento-card:hover {
@@ -488,19 +717,20 @@
 .camura-home .bento-card h2 {
     font-size: 1.3rem;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -.02em;
     margin: 0 0 10px;
 }
 
 .camura-home .bento-card p {
-    font-size: 0.94rem;
-    line-height: 1.65;
+    font-size: .93rem;
+    line-height: 1.7;
     margin: 0 0 20px;
 }
 
-/* Card 1: Service */
+/* Service */
+
 .camura-home .bento-service {
-    background: #ffffff;
+    background: #fff;
     box-shadow: var(--cm-shadow-sm);
 }
 
@@ -523,12 +753,12 @@
     margin: 0 0 22px;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px 12px;
+    gap: 10px 12px;
 }
 
 .camura-home .service-checklist li {
-    font-size: 0.84rem;
-    font-weight: 600;
+    font-size: .83rem;
+    font-weight: 650;
     color: var(--cm-ink);
     display: flex;
     align-items: center;
@@ -542,27 +772,28 @@
 .camura-home .city-pill {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.78rem;
+    gap: 7px;
+    font-size: .77rem;
     font-weight: 600;
     color: var(--cm-slate);
-    background: var(--cm-bg-subtle);
+    background: var(--cm-bg);
     border: 1px solid var(--cm-border);
-    padding: 6px 12px;
+    padding: 7px 12px;
     border-radius: 8px;
     margin-top: 16px;
 }
 
-/* Card 2: WhatsApp */
+/* WhatsApp */
+
 .camura-home .bento-whatsapp {
-    background: linear-gradient(160deg, #f0fdf4 0%, #dcfce7 100%);
+    background: linear-gradient(160deg,#f0fdf4,#dcfce7);
     border-color: #bbf7d0;
 }
 
 .camura-home .bento-whatsapp .bento-icon {
     background: #16a34a;
-    color: #ffffff;
-    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.25);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(22,163,74,.25);
 }
 
 .camura-home .bento-whatsapp h2 {
@@ -573,22 +804,23 @@
     color: #14532d;
 }
 
-/* Card 3: Enterprise Quote */
+/* Quotation */
+
 .camura-home .bento-quote {
-    background: radial-gradient(circle at top right, #1e3a8a 0%, #0a1628 75%);
+    background: radial-gradient(circle at top right,#1e3a8a 0%,#0a1628 75%);
     border-color: #1e293b;
-    color: #ffffff;
+    color: #fff;
     box-shadow: var(--cm-shadow-md);
 }
 
 .camura-home .bento-quote .bento-icon {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255,255,255,.12);
     color: #60a5fa;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255,255,255,.15);
 }
 
 .camura-home .bento-quote h2 {
-    color: #ffffff;
+    color: #fff;
 }
 
 .camura-home .bento-quote p {
@@ -599,41 +831,48 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
 }
 
 .camura-home .sector-tag {
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: .76rem;
+    font-weight: 650;
     color: #e2e8f0;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 5px 11px;
-    border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    padding: 6px 11px;
+    border-radius: 50px;
 }
 
-/* =========================================================
-   HOW IT WORKS (3-STEP DEPLOYMENT)
-   ========================================================= */
+/* =====================================================
+   5. HOW IT WORKS
+===================================================== */
+
 .camura-home .process-card {
-    background: #ffffff;
+    background: #fff;
     border: 1px solid var(--cm-border);
-    border-radius: var(--cm-radius-md);
+    border-radius: 14px;
     padding: 24px;
     height: 100%;
     box-shadow: var(--cm-shadow-sm);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.camura-home .process-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--cm-shadow-md);
 }
 
 .camura-home .step-num {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
     background: var(--cm-ink);
-    color: #ffffff;
-    font-size: 0.8rem;
+    color: #fff;
+    font-size: .8rem;
     font-weight: 800;
     margin-bottom: 14px;
 }
@@ -642,408 +881,876 @@
     font-size: 1.02rem;
     font-weight: 750;
     color: var(--cm-ink);
-    margin: 0 0 6px;
+    margin: 0 0 8px;
 }
 
 .camura-home .process-card p {
-    font-size: 0.88rem;
+    font-size: .87rem;
     color: var(--cm-slate);
     margin: 0;
-    line-height: 1.55;
+    line-height: 1.65;
 }
 
-/* =========================================================
-   BUTTON SYSTEM
-   ========================================================= */
-.camura-home .btn-cm {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 10px 20px;
-    border-radius: var(--cm-radius-sm);
-    font-size: 0.92rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    transition: all 0.2s ease;
-    cursor: pointer;
-}
+/* =====================================================
+   RESPONSIVE
+===================================================== */
 
-.camura-home .btn-cm-primary {
-    background: var(--cm-blue);
-    color: #ffffff;
-    border: 1px solid var(--cm-blue);
-    box-shadow: 0 4px 12px rgba(20, 99, 255, 0.25);
-}
-
-.camura-home .btn-cm-primary:hover {
-    background: var(--cm-blue-hover);
-    border-color: var(--cm-blue-hover);
-    color: #ffffff;
-    transform: translateY(-1px);
-}
-
-.camura-home .btn-cm-whatsapp {
-    background: #16a34a;
-    color: #ffffff;
-    border: 1px solid #16a34a;
-    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
-}
-
-.camura-home .btn-cm-whatsapp:hover {
-    background: #15803d;
-    border-color: #15803d;
-    color: #ffffff;
-    transform: translateY(-1px);
-}
-
-.camura-home .btn-cm-white {
-    background: #ffffff;
-    color: var(--cm-ink);
-    border: 1px solid #ffffff;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-}
-
-.camura-home .btn-cm-white:hover {
-    background: #f1f5f9;
-    color: var(--cm-ink);
-    transform: translateY(-1px);
-}
-
-.camura-home .btn-cm-glass {
-    background: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    backdrop-filter: blur(6px);
-}
-
-.camura-home .btn-cm-glass:hover {
-    background: rgba(255, 255, 255, 0.18);
-    color: #ffffff;
-}
-
-/* =========================================================
-   RESPONSIVE REFINEMENTS
-   ========================================================= */
-@media (max-width: 767.98px) {
-    .camura-home .section-space {
-        padding: 22px 0;
+@media(max-width:991.98px) {
+    .camura-home .hero-trust {
+        gap: 15px;
     }
+
+    .camura-home .hero-trust-item {
+        font-size: .77rem;
+    }
+}
+
+@media(max-width:767.98px) {
+
+    .camura-home .section-space {
+        padding: 23px 0;
+    }
+
+    .camura-home .premium-hero {
+        padding: 38px 0 30px;
+    }
+
+    .camura-home .premium-hero h1 {
+        font-size: clamp(2rem,8vw,2.55rem);
+    }
+
+    .camura-home .hero-description {
+        font-size: .94rem;
+        line-height: 1.7;
+    }
+
+    .camura-home .hero-actions {
+        flex-direction: column;
+    }
+
+    .camura-home .hero-actions .btn-cm {
+        width: 100%;
+    }
+
+    .camura-home .hero-visual {
+        min-height: 275px;
+        margin-top: 10px;
+    }
+
+    .camura-home .hero-camera-card {
+        min-height: 235px;
+        width: 85%;
+    }
+
+    .camura-home .camera-main-icon {
+        width: 108px;
+        height: 108px;
+        font-size: 4rem;
+    }
+
+    .camura-home .hero-tag-top {
+        right: 0;
+    }
+
+    .camura-home .hero-tag-bottom {
+        left: 0;
+    }
+
+    .camura-home .hero-trust {
+        gap: 15px 8px;
+        margin-top: 25px;
+    }
+
+    .camura-home .hero-trust-item {
+        width: calc(50% - 5px);
+        font-size: .76rem;
+    }
+
+    .camura-home .hero-wrapper {
+        padding: 16px 0;
+    }
+
     .camura-home .banner-track {
         gap: 0;
     }
+
     .camura-home .banner-slide {
         flex: 0 0 100%;
-        border-radius: var(--cm-radius-md);
     }
+
     .camura-home .banner-slide img {
         height: 165px;
     }
-    .camura-home .hero-enterprise {
-        padding: 28px 22px;
-    }
+
     .camura-home .camura-shop-banner {
         flex-direction: column;
         align-items: flex-start;
         gap: 20px;
-        padding: 26px 24px;
+        padding: 27px 23px;
     }
+
     .camura-home .shop-banner-visual {
         width: 100%;
-        height: 150px;
+        height: 135px;
     }
+
+    .camura-home .bento-card {
+        padding: 23px;
+    }
+
     .camura-home .service-checklist {
         grid-template-columns: 1fr;
     }
-    .camura-home .bento-card {
-        padding: 24px;
+
+    .camura-home .trust-bar {
+        padding: 15px;
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .camura-home .banner-track {
-        scroll-behavior: auto;
-    }
-    .camura-home * {
+@media(prefers-reduced-motion:reduce) {
+    .camura-home *,
+    .camura-home *::before,
+    .camura-home *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
         transition: none !important;
     }
 }
 </style>
 
+
 <div class="camura-home">
 
-    <!-- 1. PROMOTIONAL BANNERS / ENTERPRISE HERO -->
-    <section class="hero-wrapper" aria-label="Camura promotions and overview">
+    <!-- =================================================
+         1. MAIN HERO BANNER
+    ================================================== -->
+
+    <section class="premium-hero"
+             aria-label="Camura CCTV cameras and security solutions">
+
         <div class="container">
-            {% if banners %}
-                <div class="banner-shell">
-                    <div class="banner-viewport">
-                        <div class="banner-track" id="camura-banner-track" aria-label="Promotional banners">
-                            {% for banner in banners %}
-                                <div class="banner-slide">
-                                    {% if banner.link_url %}<a href="{{ banner.link_url }}" aria-label="{{ banner.title }}">{% endif %}
-                                        <picture>
-                                            {% if banner.mobile_image %}
-                                                <source media="(max-width: 767.98px)" srcset="{{ banner.mobile_image.url }}">
-                                            {% endif %}
-                                            <img
-                                                src="{{ banner.desktop_image.url }}"
-                                                alt="{{ banner.title|default:'Camura CCTV cameras and security solutions' }}"
-                                                {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
-                                                decoding="async">
-                                        </picture>
-                                    {% if banner.link_url %}</a>{% endif %}
-                                </div>
-                            {% endfor %}
+
+            <div class="row align-items-center g-4">
+
+                <!-- HERO CONTENT -->
+
+                <div class="col-lg-7">
+
+                    <div class="hero-content">
+
+                        <div class="hero-label">
+                            <span></span>
+                            Your Local CCTV Security Partner
                         </div>
+
+                        <h1>
+                            Smart CCTV Security
+                            <span>for Your Home & Business</span>
+                        </h1>
+
+                        <p class="hero-description">
+                            Protect what matters with genuine CCTV cameras,
+                            professional installation and reliable repair
+                            services. Discover complete security solutions
+                            from Camura in Dharashiv.
+                        </p>
+
+                        <div class="hero-actions">
+
+                            <a href="/productlist/"
+                               class="btn-cm btn-cm-primary">
+
+                                <i class="bi bi-camera-video"></i>
+                                Explore CCTV Shop
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                            <a href="/book-service/"
+                               class="btn-cm btn-cm-glass">
+
+                                <i class="bi bi-tools"></i>
+                                Book Installation / Repair
+
+                            </a>
+
+                        </div>
+
+                        <div class="hero-trust">
+
+                            <div class="hero-trust-item">
+                                <i class="bi bi-shield-check"></i>
+                                Genuine Products
+                            </div>
+
+                            <div class="hero-trust-item">
+                                <i class="bi bi-tools"></i>
+                                Installation Support
+                            </div>
+
+                            <div class="hero-trust-item">
+                                <i class="bi bi-headset"></i>
+                                Customer Support
+                            </div>
+
+                            <div class="hero-trust-item">
+                                <i class="bi bi-geo-alt"></i>
+                                Dharashiv
+                            </div>
+
+                        </div>
+
                     </div>
 
-                    {% if banners|length > 1 %}
-                        <div class="banner-controls">
-                            <div class="banner-dots" id="camura-banner-dots" aria-label="Slide pagination"></div>
-                            <div class="banner-arrows">
-                                <button type="button" class="banner-arrow" id="camura-banner-prev" aria-label="Previous banner">
-                                    <i class="bi bi-chevron-left"></i>
-                                </button>
-                                <button type="button" class="banner-arrow" id="camura-banner-next" aria-label="Next banner">
-                                    <i class="bi bi-chevron-right"></i>
-                                </button>
-                            </div>
-                        </div>
-                    {% endif %}
                 </div>
-            {% else %}
-                <div class="hero-enterprise">
-                    <div class="hero-badge">
-                        <span class="hero-pulse"></span>
-                        Dharashiv’s Trusted Security & Surveillance Partner
-                    </div>
-                    <h1>Intelligent CCTV security built for homes & businesses.</h1>
-                    <p>
-                        Genuine HD & IP cameras, clean cabling, rapid on-site repair, and instant mobile viewing setup across Dharashiv.
-                    </p>
-                    <div class="hero-cta-group">
-                        <a href="/productlist/" class="btn-cm btn-cm-white">
-                            Explore CCTV Store <i class="bi bi-arrow-right"></i>
-                        </a>
-                        <a href="/book-service/" class="btn-cm btn-cm-glass">
-                            <i class="bi bi-tools"></i> Book Installation / Repair
-                        </a>
-                    </div>
-                </div>
-            {% endif %}
 
-            <!-- TRUST & AUTHORITY STRIP -->
-            <div class="trust-bar">
-                <div class="row g-3">
-                    <div class="col-6 col-lg-3">
-                        <div class="trust-item">
-                            <div class="trust-icon"><i class="bi bi-shield-check"></i></div>
-                            <div>
-                                <div class="trust-title">100% Genuine Hardware</div>
-                                <div class="trust-sub">Official brand warranties</div>
+
+                <!-- HERO VISUAL -->
+
+                <div class="col-lg-5">
+
+                    <div class="hero-visual">
+
+                        <div class="hero-camera-card">
+
+                            <div class="camera-main-icon">
+                                <i class="bi bi-camera-video-fill"></i>
                             </div>
-                        </div>
-                    </div>
-                    <div class="col-6 col-lg-3">
-                        <div class="trust-item">
-                            <div class="trust-icon"><i class="bi bi-lightning-charge"></i></div>
-                            <div>
-                                <div class="trust-title">Fast Dharashiv Service</div>
-                                <div class="trust-sub">Local technicians on call</div>
+
+                            <div class="camera-card-title">
+                                Complete CCTV Solutions
                             </div>
-                        </div>
-                    </div>
-                    <div class="col-6 col-lg-3">
-                        <div class="trust-item">
-                            <div class="trust-icon"><i class="bi bi-phone"></i></div>
-                            <div>
-                                <div class="trust-title">Live Mobile Viewing</div>
-                                <div class="trust-sub">iOS & Android app setup</div>
+
+                            <div class="camera-card-subtitle">
+                                Security • Installation • Maintenance
                             </div>
+
                         </div>
-                    </div>
-                    <div class="col-6 col-lg-3">
-                        <div class="trust-item">
-                            <div class="trust-icon"><i class="bi bi-headset"></i></div>
-                            <div>
-                                <div class="trust-title">Direct WhatsApp Desk</div>
-                                <div class="trust-sub">Instant support & quotes</div>
-                            </div>
+
+                        <div class="hero-floating-tag hero-tag-top">
+                            <i class="bi bi-shield-lock-fill"></i>
+                            Smart Protection
                         </div>
+
+                        <div class="hero-floating-tag hero-tag-bottom">
+                            <i class="bi bi-phone-fill"></i>
+                            Mobile Live Viewing
+                        </div>
+
                     </div>
+
                 </div>
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- 2. SHOP ENTRY BANNER (CLICK TO OPEN STORE) -->
-    <section class="section-space" id="shop">
+
+    <!-- =================================================
+         2. DJANGO PROMOTIONAL BANNER SLIDER
+    ================================================== -->
+
+    {% if banners %}
+
+    <section class="hero-wrapper"
+             aria-label="Camura promotional offers">
+
         <div class="container">
-            <a href="/productlist/" class="camura-shop-banner" aria-label="Shop CCTV cameras and accessories">
-                <div class="shop-banner-content">
-                    <span class="shop-banner-eyebrow">CAMURA CCTV STORE</span>
-                    <h2 class="shop-banner-title">Shop CCTV Cameras & Accessories</h2>
-                    <p class="shop-banner-sub">
-                        Browse Wi-Fi smart cameras, color night-vision dome & bullet units, DVRs/NVRs, surveillance hard drives, and complete kits.
-                    </p>
-                    <span class="btn-cm btn-cm-white">
-                        Explore Shop <i class="bi bi-arrow-right"></i>
-                    </span>
+
+            <div class="banner-shell">
+
+                <div class="banner-viewport">
+
+                    <div class="banner-track"
+                         id="camura-banner-track"
+                         aria-label="Promotional banners">
+
+                        {% for banner in banners %}
+
+                        <div class="banner-slide">
+
+                            {% if banner.link_url %}
+                            <a href="{{ banner.link_url }}"
+                               aria-label="{{ banner.title }}">
+                            {% endif %}
+
+                                <picture>
+
+                                    {% if banner.mobile_image %}
+                                    <source
+                                        media="(max-width: 767.98px)"
+                                        srcset="{{ banner.mobile_image.url }}">
+                                    {% endif %}
+
+                                    <img
+                                        src="{{ banner.desktop_image.url }}"
+                                        alt="{{ banner.title|default:'Camura CCTV cameras and security solutions' }}"
+                                        {% if forloop.first %}
+                                        fetchpriority="high"
+                                        {% else %}
+                                        loading="lazy"
+                                        {% endif %}
+                                        decoding="async">
+
+                                </picture>
+
+                            {% if banner.link_url %}
+                            </a>
+                            {% endif %}
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
                 </div>
+
+
+                {% if banners|length > 1 %}
+
+                <div class="banner-controls">
+
+                    <div class="banner-dots"
+                         id="camura-banner-dots"
+                         aria-label="Slide pagination">
+                    </div>
+
+                    <div class="banner-arrows">
+
+                        <button type="button"
+                                class="banner-arrow"
+                                id="camura-banner-prev"
+                                aria-label="Previous banner">
+
+                            <i class="bi bi-chevron-left"></i>
+
+                        </button>
+
+                        <button type="button"
+                                class="banner-arrow"
+                                id="camura-banner-next"
+                                aria-label="Next banner">
+
+                            <i class="bi bi-chevron-right"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         TRUST & AUTHORITY STRIP
+    ================================================== -->
+
+    <section class="container" aria-label="Why choose Camura">
+
+        <div class="trust-bar">
+
+            <div class="row g-3">
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="trust-item">
+
+                        <div class="trust-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+
+                        <div>
+                            <div class="trust-title">
+                                Genuine Hardware
+                            </div>
+
+                            <div class="trust-sub">
+                                Brand-backed products
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="trust-item">
+
+                        <div class="trust-icon">
+                            <i class="bi bi-lightning-charge"></i>
+                        </div>
+
+                        <div>
+                            <div class="trust-title">
+                                Local Service
+                            </div>
+
+                            <div class="trust-sub">
+                                Dharashiv city
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="trust-item">
+
+                        <div class="trust-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+
+                        <div>
+                            <div class="trust-title">
+                                Mobile Viewing
+                            </div>
+
+                            <div class="trust-sub">
+                                iOS & Android setup
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-lg-3">
+
+                    <div class="trust-item">
+
+                        <div class="trust-icon">
+                            <i class="bi bi-headset"></i>
+                        </div>
+
+                        <div>
+                            <div class="trust-title">
+                                WhatsApp Support
+                            </div>
+
+                            <div class="trust-sub">
+                                Quick assistance
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         3. CCTV SHOP
+    ================================================== -->
+
+    <section class="section-space" id="shop">
+
+        <div class="container">
+
+            <a href="/productlist/"
+               class="camura-shop-banner"
+               aria-label="Explore Camura CCTV cameras and accessories">
+
+                <div class="shop-banner-content">
+
+                    <span class="shop-banner-eyebrow">
+                        CAMURA CCTV STORE
+                    </span>
+
+                    <h2 class="shop-banner-title">
+                        Shop CCTV Cameras & Accessories
+                    </h2>
+
+                    <p class="shop-banner-sub">
+                        Explore Wi-Fi smart cameras, HD and IP cameras,
+                        dome and bullet cameras, DVRs, NVRs, surveillance
+                        hard drives and complete CCTV kits.
+                    </p>
+
+                    <span class="btn-cm btn-cm-white">
+
+                        Explore Shop
+                        <i class="bi bi-arrow-right"></i>
+
+                    </span>
+
+                </div>
+
+
                 <div class="shop-banner-visual">
+
                     {% if latest_products and latest_products.0.main_image %}
+
                         <img
                             src="{{ latest_products.0.main_image.url }}"
-                            alt="Shop CCTV cameras and security products at Camura"
+                            alt="CCTV cameras and security products available at Camura"
                             loading="lazy"
                             decoding="async">
+
                     {% else %}
+
                         <i class="bi bi-camera-video-fill"></i>
+
                     {% endif %}
+
                 </div>
+
             </a>
+
         </div>
+
     </section>
 
-    <!-- 3, 4 & 5. BENTO ACTION HUB -->
+
+    <!-- =================================================
+         4. SERVICE / WHATSAPP / PROJECT QUOTATION
+    ================================================== -->
+
     <section class="section-space pt-2" id="services">
+
         <div class="container">
+
             <div class="row g-4">
 
-                <!-- 3. BOOK A SERVICE (Primary Left Column) -->
+
+                <!-- CCTV INSTALLATION AND REPAIR -->
+
                 <div class="col-lg-7" id="book-service">
+
                     <div class="bento-card bento-service">
+
                         <div>
-                            <div class="bento-icon"><i class="bi bi-tools"></i></div>
-                            <h2>Need CCTV installation or repair?</h2>
+
+                            <div class="bento-icon">
+                                <i class="bi bi-tools"></i>
+                            </div>
+
+                            <h2>
+                                Need CCTV Installation or Repair?
+                            </h2>
+
                             <p>
-                                Book an inspection for a new installation or an existing CCTV issue.
-                                We help with camera setup, DVR/NVR, recording and mobile viewing.
+                                Book an inspection for a new CCTV installation
+                                or an existing camera problem. Get assistance
+                                with cameras, DVR/NVR, recording and mobile
+                                viewing configuration.
                             </p>
+
                             <ul class="service-checklist">
-                                <li><i class="bi bi-check-circle-fill"></i> New Camera Installation</li>
-                                <li><i class="bi bi-check-circle-fill"></i> No-Signal & Blur Repair</li>
-                                <li><i class="bi bi-check-circle-fill"></i> DVR / NVR & HDD Setup</li>
-                                <li><i class="bi bi-check-circle-fill"></i> Mobile App Viewing</li>
+
+                                <li>
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    New Camera Installation
+                                </li>
+
+                                <li>
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    No-Signal & Blur Repair
+                                </li>
+
+                                <li>
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    DVR / NVR & HDD Setup
+                                </li>
+
+                                <li>
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    Mobile App Viewing
+                                </li>
+
                             </ul>
+
                         </div>
+
+
                         <div>
+
+                            <a href="/book-service/"
+                               class="btn-cm btn-cm-primary">
+
+                                Book a Service
+                                <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
                             <div>
-                                <a href="/book-service/" class="btn-cm btn-cm-primary">
-                                    Book a service <i class="bi bi-arrow-right"></i>
-                                </a>
-                            </div>
-                            <div>
+
                                 <span class="city-pill">
+
                                     <i class="bi bi-geo-alt-fill text-primary"></i>
-                                    On-site installation and repair service is available within Dharashiv city only.
+
+                                    On-site installation and repair service
+                                    is available within Dharashiv city only.
+
                                 </span>
+
                             </div>
+
                         </div>
+
                     </div>
+
                 </div>
 
-                <!-- 4. WHATSAPP QUICK HELP (Right Column) -->
+
+                <!-- WHATSAPP SUPPORT -->
+
                 <div class="col-lg-5" id="quick-help">
+
                     <div class="bento-card bento-whatsapp">
+
                         <div>
-                            <div class="bento-icon"><i class="bi bi-whatsapp"></i></div>
-                            <h2>Need quick help? Chat with us.</h2>
+
+                            <div class="bento-icon">
+                                <i class="bi bi-whatsapp"></i>
+                            </div>
+
+                            <h2>
+                                Need Quick Help? Chat With Us.
+                            </h2>
+
                             <p>
-                                Ask about a CCTV camera, product availability, compatibility or an existing system.
-                                You can also send us a photo of the issue on WhatsApp.
+                                Have questions about CCTV cameras,
+                                product availability, compatibility
+                                or an existing security system?
+                                Send us a message or share a photo
+                                of the issue on WhatsApp.
                             </p>
+
                         </div>
+
+
                         <div>
+
                             <a
                                 href="https://wa.me/919766052176?text=Hello%20Camura%2C%20I%20need%20help%20with%20CCTV."
                                 class="btn-cm btn-cm-whatsapp w-100"
                                 target="_blank"
                                 rel="noopener noreferrer">
-                                <i class="bi bi-whatsapp"></i> WhatsApp us
+
+                                <i class="bi bi-whatsapp"></i>
+                                WhatsApp Us
+
                             </a>
+
                         </div>
+
                     </div>
+
                 </div>
 
-                <!-- 5. LARGE PROJECT QUOTATION (Full-Width Enterprise Banner) -->
+
+                <!-- LARGE PROJECT QUOTATION -->
+
                 <div class="col-12" id="project-quote">
+
                     <div class="bento-card bento-quote">
+
                         <div class="row align-items-center g-4">
+
                             <div class="col-lg-8">
-                                <div class="bento-icon"><i class="bi bi-buildings"></i></div>
-                                <h2>Planning a large CCTV project?</h2>
-                                <p class="mb-3">
-                                    For offices, shops, warehouses, apartments, schools or multiple-camera installations,
-                                    tell us about your project and request a free quotation.
-                                </p>
-                                <div class="sector-tags mb-0">
-                                    <span class="sector-tag">Offices & Showrooms</span>
-                                    <span class="sector-tag">Warehouses & Factories</span>
-                                    <span class="sector-tag">Apartments & Societies</span>
-                                    <span class="sector-tag">Schools & Institutions</span>
+
+                                <div class="bento-icon">
+                                    <i class="bi bi-buildings"></i>
                                 </div>
+
+                                <h2>
+                                    Planning a Large CCTV Project?
+                                </h2>
+
+                                <p class="mb-3">
+                                    Planning CCTV security for an office,
+                                    showroom, warehouse, apartment, school
+                                    or commercial property? Tell us about
+                                    your requirements and request a
+                                    project quotation.
+                                </p>
+
+                                <div class="sector-tags mb-0">
+
+                                    <span class="sector-tag">
+                                        Offices & Showrooms
+                                    </span>
+
+                                    <span class="sector-tag">
+                                        Warehouses & Factories
+                                    </span>
+
+                                    <span class="sector-tag">
+                                        Apartments & Societies
+                                    </span>
+
+                                    <span class="sector-tag">
+                                        Schools & Institutions
+                                    </span>
+
+                                </div>
+
                             </div>
+
+
                             <div class="col-lg-4 text-lg-end">
+
                                 <a
-                                    href="https://wa.me/919766052176?text=Hello%20Camura%2C%20I%20would%20like%20a%20free%20quotation%20for%20a%20CCTV%20project.%20Please%20contact%20me."
-                                    class="btn-cm btn-cm-white w-100 w-lg-auto"
+                                    href="https://wa.me/919766052176?text=Hello%20Camura%2C%20I%20would%20like%20a%20quotation%20for%20a%20CCTV%20project.%20Please%20contact%20me."
+                                    class="btn-cm btn-cm-white w-100"
                                     target="_blank"
                                     rel="noopener noreferrer">
-                                    Get a free quotation <i class="bi bi-arrow-up-right"></i>
+
+                                    Get a Project Quotation
+                                    <i class="bi bi-arrow-up-right"></i>
+
                                 </a>
+
                             </div>
+
                         </div>
+
                     </div>
+
                 </div>
 
+
             </div>
+
         </div>
+
     </section>
 
-    <!-- HOW CAMURA WORKS -->
-    <section class="section-space pt-2" aria-label="How Camura works">
+
+    <!-- =================================================
+         5. HOW CAMURA WORKS
+    ================================================== -->
+
+    <section class="section-space pt-2"
+             aria-label="How Camura CCTV services work">
+
         <div class="container">
+
             <div class="mb-4">
-                <span class="eyebrow-tag">Simple Process</span>
-                <h2 class="section-title">From inquiry to live mobile view</h2>
+
+                <span class="eyebrow-tag">
+                    Simple Process
+                </span>
+
+                <h2 class="section-title">
+                    From Inquiry to Complete CCTV Installation
+                </h2>
+
             </div>
+
+
             <div class="row g-3">
+
+
                 <div class="col-md-4">
+
                     <div class="process-card">
+
                         <span class="step-num">01</span>
-                        <h3>Choose Hardware or Book a Visit</h3>
-                        <p>Order cameras directly online, message us on WhatsApp, or schedule an on-site inspection in Dharashiv.</p>
+
+                        <h3>
+                            Choose Hardware or Book a Visit
+                        </h3>
+
+                        <p>
+                            Browse CCTV products online, contact us
+                            on WhatsApp or book an on-site inspection
+                            in Dharashiv.
+                        </p>
+
                     </div>
+
                 </div>
+
+
                 <div class="col-md-4">
+
                     <div class="process-card">
+
                         <span class="step-num">02</span>
-                        <h3>Clean, Concealed Installation</h3>
-                        <p>Our technicians mount cameras at optimal angles with neat wiring, weatherproof boxes, and DVR/NVR setup.</p>
+
+                        <h3>
+                            Professional Installation
+                        </h3>
+
+                        <p>
+                            Get camera mounting, neat wiring,
+                            suitable camera positioning and
+                            DVR/NVR configuration.
+                        </p>
+
                     </div>
+
                 </div>
+
+
                 <div class="col-md-4">
+
                     <div class="process-card">
+
                         <span class="step-num">03</span>
-                        <h3>Mobile App & Warranty Handover</h3>
-                        <p>We configure live viewing and playback alerts on your family’s or team’s smartphones before signing off.</p>
+
+                        <h3>
+                            Mobile Viewing & Handover
+                        </h3>
+
+                        <p>
+                            We help configure live viewing and
+                            playback on your smartphone and
+                            explain the installed system.
+                        </p>
+
                     </div>
+
                 </div>
+
+
             </div>
+
         </div>
+
     </section>
+
 
 </div>
 
+
+<!-- =====================================================
+     PROMOTIONAL BANNER SLIDER JAVASCRIPT
+===================================================== -->
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+
     const track = document.getElementById("camura-banner-track");
+
     if (!track) return;
 
     const slides = track.querySelectorAll(".banner-slide");
+
     const previous = document.getElementById("camura-banner-prev");
     const next = document.getElementById("camura-banner-next");
     const dotsContainer = document.getElementById("camura-banner-dots");
@@ -1052,80 +1759,268 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let autoplayId = null;
 
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    /* CREATE SLIDER DOTS */
+
     if (dotsContainer) {
-        slides.forEach((_, idx) => {
+
+        slides.forEach(function (_, index) {
+
             const dot = document.createElement("button");
+
             dot.type = "button";
-            dot.className = "banner-dot" + (idx === 0 ? " active" : "");
-            dot.setAttribute("aria-label", "Go to slide " + (idx + 1));
-            dot.addEventListener("click", () => {
-                const slideWidth = slides[0].getBoundingClientRect().width;
-                const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-                track.scrollTo({ left: idx * (slideWidth + gap), behavior: "smooth" });
+
+            dot.className =
+                "banner-dot" + (index === 0 ? " active" : "");
+
+            dot.setAttribute(
+                "aria-label",
+                "Go to promotional banner " + (index + 1)
+            );
+
+            dot.addEventListener("click", function () {
+
+                scrollToSlide(index);
+
             });
+
             dotsContainer.appendChild(dot);
+
         });
+
     }
+
+
+    /* SLIDE DIMENSIONS */
+
+    function getSlideStep() {
+
+        const slideWidth =
+            slides[0].getBoundingClientRect().width;
+
+        const gap =
+            parseFloat(getComputedStyle(track).columnGap) || 0;
+
+        return slideWidth + gap;
+
+    }
+
+
+    /* SCROLL TO SLIDE */
+
+    function scrollToSlide(index) {
+
+        track.scrollTo({
+
+            left: index * getSlideStep(),
+
+            behavior: prefersReducedMotion.matches
+                ? "auto"
+                : "smooth"
+
+        });
+
+    }
+
+
+    /* UPDATE ACTIVE DOT */
 
     function updateActiveDot() {
+
         if (!dotsContainer) return;
-        const dots = dotsContainer.querySelectorAll(".banner-dot");
-        const slideWidth = slides[0].getBoundingClientRect().width || 1;
-        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+
+        const dots =
+            dotsContainer.querySelectorAll(".banner-dot");
+
+        const step = getSlideStep();
+
+        if (!step) return;
+
         const activeIndex = Math.min(
             slides.length - 1,
-            Math.max(0, Math.round(track.scrollLeft / (slideWidth + gap)))
+            Math.max(0, Math.round(track.scrollLeft / step))
         );
-        dots.forEach((d, i) => d.classList.toggle("active", i === activeIndex));
+
+        dots.forEach(function (dot, index) {
+
+            const active = index === activeIndex;
+
+            dot.classList.toggle("active", active);
+
+            dot.setAttribute(
+                "aria-current",
+                active ? "true" : "false"
+            );
+
+        });
+
     }
+
+
+    /* MOVE SLIDER */
 
     function moveBanner(direction) {
-        const slideWidth = slides[0].getBoundingClientRect().width;
-        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-        const maxScroll = track.scrollWidth - track.clientWidth;
+
+        const maxScroll =
+            track.scrollWidth - track.clientWidth;
 
         if (direction > 0 && track.scrollLeft >= maxScroll - 4) {
-            track.scrollTo({ left: 0, behavior: "smooth" });
+
+            track.scrollTo({
+                left: 0,
+                behavior: prefersReducedMotion.matches ? "auto" : "smooth"
+            });
+
         } else if (direction < 0 && track.scrollLeft <= 4) {
-            track.scrollTo({ left: maxScroll, behavior: "smooth" });
+
+            track.scrollTo({
+                left: maxScroll,
+                behavior: prefersReducedMotion.matches ? "auto" : "smooth"
+            });
+
         } else {
-            track.scrollBy({ left: direction * (slideWidth + gap), behavior: "smooth" });
+
+            track.scrollBy({
+
+                left: direction * getSlideStep(),
+
+                behavior: prefersReducedMotion.matches
+                    ? "auto"
+                    : "smooth"
+
+            });
+
         }
+
     }
+
+
+    /* AUTOPLAY */
 
     function stopAutoplay() {
+
         if (autoplayId) {
+
             window.clearInterval(autoplayId);
+
             autoplayId = null;
+
         }
+
     }
+
 
     function startAutoplay() {
+
         stopAutoplay();
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        if (prefersReducedMotion.matches) return;
 
         autoplayId = window.setInterval(function () {
-            if (!document.hidden && !track.matches(":hover") && !track.contains(document.activeElement)) {
+
+            if (
+                !document.hidden &&
+                !track.matches(":hover") &&
+                !track.contains(document.activeElement)
+            ) {
+
                 moveBanner(1);
+
             }
+
         }, 4500);
+
     }
 
-    if (next) next.addEventListener("click", function () { moveBanner(1); });
-    if (previous) previous.addEventListener("click", function () { moveBanner(-1); });
 
-    track.addEventListener("scroll", updateActiveDot, { passive: true });
+    /* BUTTON EVENTS */
+
+    if (next) {
+
+        next.addEventListener("click", function () {
+
+            moveBanner(1);
+
+        });
+
+    }
+
+
+    if (previous) {
+
+        previous.addEventListener("click", function () {
+
+            moveBanner(-1);
+
+        });
+
+    }
+
+
+    /* TRACK EVENTS */
+
+    track.addEventListener(
+        "scroll",
+        updateActiveDot,
+        { passive: true }
+    );
+
     track.addEventListener("mouseenter", stopAutoplay);
+
     track.addEventListener("mouseleave", startAutoplay);
+
     track.addEventListener("focusin", stopAutoplay);
+
     track.addEventListener("focusout", startAutoplay);
 
+
+    /* TAB VISIBILITY */
+
     document.addEventListener("visibilitychange", function () {
-        if (document.hidden) stopAutoplay();
-        else startAutoplay();
+
+        if (document.hidden) {
+
+            stopAutoplay();
+
+        } else {
+
+            startAutoplay();
+
+        }
+
     });
 
+
+    /* RESPECT MOTION PREFERENCE CHANGES */
+
+    if (prefersReducedMotion.addEventListener) {
+
+        prefersReducedMotion.addEventListener("change", function () {
+
+            if (prefersReducedMotion.matches) {
+
+                stopAutoplay();
+
+            } else {
+
+                startAutoplay();
+
+            }
+
+        });
+
+    }
+
+
+    /* INITIALIZE */
+
+    updateActiveDot();
+
     startAutoplay();
+
 });
 </script>
 
