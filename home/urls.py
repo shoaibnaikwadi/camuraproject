@@ -264,7 +264,21 @@ urlpatterns = [
         views.book_service,
         name="book_service",
     ),
+    
+    
+    path(
+        "cctv-repair-service-dharashiv/",
+        views.cctv_repair_service_dharashiv,
+        name="cctv_repair_service_dharashiv",
+    ),
 
+    path(
+        "faq/",
+        views.faq,
+        name="faq",
+    ),
+    
+    
     path(
         "booking-payment/<int:booking_id>/",
         views.booking_payment,

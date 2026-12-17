@@ -1,0 +1,915 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+FAQs | CCTV Cameras, Installation & Repair | Camura.in
+{% endblock %}
+
+{% block meta_description %}
+Find answers to common questions about CCTV cameras, CCTV installation, repair services, bookings, payments, products and support from Camura.in in Dharashiv.
+{% endblock %}
+
+{% block social_meta %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="Frequently Asked Questions | Camura.in">
+<meta property="og:description" content="Answers to common questions about CCTV cameras, installation, repair services, bookings and support from Camura.in.">
+<meta property="og:url" content="https://camura.in/faq/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Frequently Asked Questions | Camura.in">
+<meta name="twitter:description" content="Get answers about CCTV products, installation, repair and support.">
+{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What products can I buy from Camura.in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Camura.in offers CCTV cameras, security systems, CCTV combo kits and related accessories from brands including Hikvision, CP Plus, Dahua, Godrej and TP-Link, subject to availability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Camura provide CCTV installation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Camura provides CCTV installation services for homes, shops, offices and other properties. On-site installation service is available within Dharashiv city."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is on-site CCTV service available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On-site CCTV installation and repair services are available within Dharashiv city, Maharashtra. Contact Camura to confirm service availability for your location."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I book a CCTV repair service?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Visit the Book Service page on Camura.in, sign in to your account and submit the service booking form. You will then be guided through the booking and payment process."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Camura repair existing CCTV systems?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Camura provides CCTV repair assistance for common issues such as camera problems, recording issues, connectivity problems and system faults. Contact us to discuss your issue and service availability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a CCTV installation quotation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can contact Camura for a quotation for CCTV projects. Share details such as property type, number of cameras and installation requirements so the project can be understood."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which CCTV brands does Camura offer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Camura works with brands including Hikvision, CP Plus, Dahua, Godrej and TP-Link. Product and model availability may vary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I contact Camura for help?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can contact Camura by phone or WhatsApp at +91 97660 52176, or email support@camura.in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do CCTV products come with a warranty?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Warranty coverage depends on the product, manufacturer and applicable warranty terms. Please check the individual product details or contact Camura before purchasing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I ask for help before choosing a CCTV system?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Contact Camura with details about your property and security requirements. We can help you understand suitable CCTV options."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+/* FAQ PAGE */
+.faq-page {
+    --faq-navy: #0b1425;
+    --faq-blue: #2563eb;
+    --faq-muted: #64748b;
+    color: #172033;
+    padding-bottom: 65px;
+}
+
+.faq-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 76px 20px 70px;
+    border-radius: 0 0 28px 28px;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(56,189,248,.22), transparent 30%),
+        radial-gradient(circle at 10% 90%, rgba(37,99,235,.24), transparent 35%),
+        linear-gradient(135deg, #081326, #142b50);
+    color: #fff;
+    text-align: center;
+}
+
+.faq-hero-inner {
+    max-width: 760px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.faq-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px;
+    background: rgba(255,255,255,.08);
+    color: #c8e6ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.faq-hero h1 {
+    margin: 22px 0 14px;
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 800;
+    letter-spacing: -1.7px;
+}
+
+.faq-hero p {
+    max-width: 620px;
+    margin: auto;
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.faq-search-wrap {
+    max-width: 570px;
+    margin: 30px auto 0;
+    position: relative;
+}
+
+.faq-search-wrap i {
+    position: absolute;
+    left: 19px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 19px;
+}
+
+.faq-search {
+    width: 100%;
+    height: 58px;
+    padding: 0 20px 0 52px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 15px;
+    outline: none;
+    background: #fff;
+    color: #172033;
+    font-size: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.18);
+}
+
+.faq-search:focus {
+    box-shadow: 0 0 0 4px rgba(56,189,248,.25);
+}
+
+.faq-main {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 48px 18px 0;
+}
+
+.faq-intro {
+    margin-bottom: 34px;
+    text-align: center;
+}
+
+.faq-intro h2 {
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -.7px;
+    color: var(--faq-navy);
+}
+
+.faq-intro p {
+    color: var(--faq-muted);
+    margin: 10px auto 0;
+    line-height: 1.7;
+}
+
+.faq-category {
+    margin-bottom: 35px;
+}
+
+.faq-category-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    color: var(--faq-navy);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.faq-category-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #eff6ff;
+    color: var(--faq-blue);
+    font-size: 19px;
+}
+
+.faq-accordion {
+    display: grid;
+    gap: 11px;
+}
+
+.faq-item {
+    overflow: hidden;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    background: #fff;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.faq-item:hover,
+.faq-item:has(.accordion-button:not(.collapsed)) {
+    border-color: #bfdbfe;
+    box-shadow: 0 8px 24px rgba(15,23,42,.055);
+}
+
+.faq-item .accordion-button {
+    min-height: 66px;
+    padding: 18px 21px;
+    background: #fff;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+.faq-item .accordion-button:not(.collapsed) {
+    color: #1d4ed8;
+    background: #f8fbff;
+}
+
+.faq-item .accordion-button::after {
+    width: 16px;
+    height: 16px;
+    background-size: 16px;
+}
+
+.faq-item .accordion-body {
+    padding: 4px 21px 22px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.faq-item .accordion-body a {
+    color: var(--faq-blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.faq-item .accordion-body a:hover {
+    text-decoration: underline;
+}
+
+.faq-no-results {
+    display: none;
+    padding: 35px 20px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    color: #64748b;
+    text-align: center;
+}
+
+.faq-no-results i {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 30px;
+}
+
+.faq-contact {
+    position: relative;
+    overflow: hidden;
+    margin-top: 55px;
+    padding: 42px 28px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #0b1425, #173b70);
+    color: #fff;
+    text-align: center;
+}
+
+.faq-contact h2 {
+    margin-bottom: 12px;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+}
+
+.faq-contact p {
+    max-width: 580px;
+    margin: 0 auto 24px;
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+.faq-contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.faq-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 12px 20px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s, background .2s;
+}
+
+.faq-btn:hover {
+    transform: translateY(-2px);
+}
+
+.faq-btn-primary {
+    background: #fff;
+    color: #0b1425;
+}
+
+.faq-btn-primary:hover {
+    background: #eaf3ff;
+    color: #0b1425;
+}
+
+.faq-btn-outline {
+    border: 1px solid rgba(255,255,255,.4);
+    color: #fff;
+}
+
+.faq-btn-outline:hover {
+    background: rgba(255,255,255,.1);
+    color: #fff;
+}
+
+.faq-quick-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.faq-quick-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    color: #172033;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.faq-quick-link:hover {
+    border-color: #bfdbfe;
+    background: #f8fbff;
+    color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.faq-quick-link i {
+    color: var(--faq-blue);
+    font-size: 21px;
+}
+
+.faq-quick-link strong {
+    display: block;
+    font-size: 13px;
+}
+
+.faq-quick-link small {
+    display: block;
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+@media (max-width: 767px) {
+    .faq-hero {
+        padding: 55px 18px 48px;
+        border-radius: 0 0 20px 20px;
+    }
+
+    .faq-hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .faq-main {
+        padding: 35px 14px 0;
+    }
+
+    .faq-item .accordion-button {
+        min-height: 60px;
+        padding: 16px;
+        font-size: 14px;
+    }
+
+    .faq-item .accordion-body {
+        padding: 2px 16px 18px;
+    }
+
+    .faq-quick-links {
+        grid-template-columns: 1fr;
+    }
+
+    .faq-contact {
+        padding: 35px 18px;
+    }
+
+    .faq-btn {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="faq-page">
+
+    <!-- HERO -->
+    <section class="faq-hero">
+        <div class="faq-hero-inner">
+            <span class="faq-eyebrow">
+                <i class="bi bi-patch-question"></i>
+                Help & Support
+            </span>
+
+            <h1>Frequently Asked Questions</h1>
+
+            <p>
+                Everything you need to know about CCTV cameras,
+                installation, repairs, products and services at Camura.
+            </p>
+
+            <div class="faq-search-wrap">
+                <i class="bi bi-search"></i>
+                <input
+                    type="search"
+                    class="faq-search"
+                    id="faqSearch"
+                    placeholder="Search your question..."
+                    aria-label="Search frequently asked questions"
+                >
+            </div>
+        </div>
+    </section>
+
+    <main class="faq-main">
+
+        <div class="faq-intro">
+            <h2>How can we help you?</h2>
+            <p>
+                Browse the categories below or search for a specific question.
+                We are here to help you make the right security decision.
+            </p>
+        </div>
+
+        <div id="faqGroups">
+
+            <!-- PRODUCTS -->
+            <section class="faq-category" data-category>
+                <h3 class="faq-category-title">
+                    <span class="faq-category-icon">
+                        <i class="bi bi-camera-video"></i>
+                    </span>
+                    CCTV Products & Brands
+                </h3>
+
+                <div class="faq-accordion accordion">
+
+                    <div class="faq-item" data-faq>
+                        <h4 class="accordion-header" id="faq-heading-1">
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq-answer-1"
+                                aria-expanded="false"
+                                aria-controls="faq-answer-1">
+                                What products can I buy from Camura.in?
+                            </button>
+                        </h4>
+                        <div id="faq-answer-1"
+                            class="accordion-collapse collapse"
+                            aria-labelledby="faq-heading-1">
+                            <div class="accordion-body">
+                                You can explore CCTV cameras, security systems,
+                                CCTV combo kits and related accessories.
+                                Product availability may vary.
+                                <a href="{% url 'product_list' %}">Explore our shop</a>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-faq>
+                        <h4 class="accordion-header" id="faq-heading-2">
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq-answer-2">
+                                Which CCTV brands does Camura offer?
+                            </button>
+                        </h4>
+                        <div id="faq-answer-2" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                We work with brands including Hikvision,
+                                CP Plus, Dahua, Godrej and TP-Link.
+                                Specific models and availability can vary.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-faq>
+                        <h4 class="accordion-header" id="faq-heading-3">
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq-answer-3">
+                                How do I choose the right CCTV camera?
+                            </button>
+                        </h4>
+                        <div id="faq-answer-3" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                The right camera depends on the area to monitor,
+                                lighting conditions, indoor or outdoor use,
+                                recording requirements and budget. Contact us
+                                with your requirements for assistance.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-faq>
+                        <h4 class="accordion-header" id="faq-heading-4">
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq-answer-4">
+                                Do CCTV products come with a warranty?
+                            </button>
+                        </h4>
+                        <div id="faq-answer-4" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                Warranty coverage depends on the product,
+                                manufacturer and applicable warranty terms.
+                                Please check the product details or contact
+                                us before purchasing.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- INSTALLATION -->
+            <section class="faq-category" data-category>
+                <h3 class="faq-category-title">
+                    <span class="faq-category-icon">
+                        <i class="bi bi-tools"></i>
+                    </span>
+                    CCTV Installation & Projects
+                </h3>
+
+                <div class="faq-accordion accordion">
+
+                    <div class="faq-item" data-faq>
+                        <h4 class="accordion-header" id="faq-heading-5">
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq-answer-5">
+                                Does Camura provide CCTV installation?
+                            </button>
+                        </h4>
+                        <div id="faq-answer-5" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                Yes. We provide CCTV installation services
+                                for homes, shops, offices and other properties.
+                                On-site installation is available within
+                                Dharashiv city.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-faq>
+                        <h4 class="accordion-header" id="faq-heading-6">
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq-answer-6">
+                                Can I get a quotation for a large CCTV project?
+                            </button>
+                        </h4>
+                        <div id="faq-answer-6" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                Yes. Contact us with your property type,
+                                approximate camera quantity and project
+                                requirements. We can discuss the appropriate
+                                solution and quotation.
+                                <a href="https://wa.me/919766052176"
+                                   target="_blank" rel="noopener">
+                                    Request project assistance on WhatsApp
+                                </a>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-faq>
+                        <h4 class="accordion-header" id="faq-heading-7">
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq-answer-7">
+                                Where is on-site installation available?
+                            </button>
+                        </h4>
+                        <div id="faq-answer-7" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                Our on-site CCTV installation and repair
+                                services are available within Dharashiv city,
+                                Maharashtra. Contact us to confirm availability
+                                for your location.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- REPAIR -->
+            <section class="faq-category" data-category>
+                <h3 class="faq-category-title">
+                    <span class="faq-category-icon">
+                        <i class="bi bi-wrench-adjustable"></i>
+                    </span>
+                    Repair & Service Booking
+                </h3>
+
+                <div class="faq-accordion accordion">
+
+                    <div class="faq-item" data-faq>
+                        <h4 class="accordion-header" id="faq-heading-8">
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq-answer-8">
+                                How can I book a CCTV repair service?
+                            </button>
+                        </h4>
+                        <div id="faq-answer-8" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                Visit our Book Service page, sign in to your
+                                account and submit the service booking form.
+                                You will then be guided through the booking
+                                and payment process.
+                                <a href="{% url 'book_service' %}">
+                                    Book a service
+                                </a>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-faq>
+                        <h4 class="accordion-header" id="faq-heading-9">
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq-answer-9">
+                                Does Camura repair existing CCTV systems?
+                            </button>
+                        </h4>
+                        <div id="faq-answer-9" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                We provide repair assistance for common CCTV
+                                problems, including camera faults, recording
+                                issues and connectivity problems. Contact us
+                                to discuss your issue and service availability.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-faq>
+                        <h4 class="accordion-header" id="faq-heading-10">
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq-answer-10">
+                                Do I need an account to book a service?
+                            </button>
+                        </h4>
+                        <div id="faq-answer-10" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                Yes. You need to sign in to your Camura account
+                                to submit a service booking through the online
+                                booking form.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ORDER & SUPPORT -->
+            <section class="faq-category" data-category>
+                <h3 class="faq-category-title">
+                    <span class="faq-category-icon">
+                        <i class="bi bi-headset"></i>
+                    </span>
+                    Orders & Customer Support
+                </h3>
+
+                <div class="faq-accordion accordion">
+
+                    <div class="faq-item" data-faq>
+                        <h4 class="accordion-header" id="faq-heading-11">
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq-answer-11">
+                                How can I contact Camura for help?
+                            </button>
+                        </h4>
+                        <div id="faq-answer-11" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                Call or WhatsApp us at
+                                <a href="tel:+919766052176">+91 97660 52176</a>
+                                or email
+                                <a href="mailto:support@camura.in">
+                                    support@camura.in
+                                </a>.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-faq>
+                        <h4 class="accordion-header" id="faq-heading-12">
+                            <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#faq-answer-12">
+                                Can I get help before buying a CCTV system?
+                            </button>
+                        </h4>
+                        <div id="faq-answer-12" class="accordion-collapse collapse">
+                            <div class="accordion-body">
+                                Yes. Share your property type, security
+                                requirements and approximate budget with us.
+                                We can help you understand suitable CCTV options.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+        <div class="faq-no-results" id="faqNoResults">
+            <i class="bi bi-search"></i>
+            <strong>No matching questions found.</strong>
+            <p class="mb-0 mt-2">
+                Try another search term or contact our support team.
+            </p>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="faq-quick-links">
+            <a class="faq-quick-link" href="{% url 'product_list' %}">
+                <i class="bi bi-shop"></i>
+                <span>
+                    <strong>Explore Products</strong>
+                    <small>Browse CCTV products</small>
+                </span>
+            </a>
+
+            <a class="faq-quick-link" href="{% url 'book_service' %}">
+                <i class="bi bi-calendar-check"></i>
+                <span>
+                    <strong>Book a Service</strong>
+                    <small>Request repair assistance</small>
+                </span>
+            </a>
+
+            <a class="faq-quick-link" href="{% url 'contact' %}">
+                <i class="bi bi-envelope"></i>
+                <span>
+                    <strong>Contact Us</strong>
+                    <small>Talk to our team</small>
+                </span>
+            </a>
+        </div>
+
+        <!-- CONTACT CTA -->
+        <section class="faq-contact">
+            <h2>Still have questions?</h2>
+            <p>
+                Can't find the answer you're looking for?
+                Talk to our team about CCTV products, installation
+                or repair assistance.
+            </p>
+
+            <div class="faq-contact-actions">
+                <a class="faq-btn faq-btn-primary"
+                   href="https://wa.me/919766052176"
+                   target="_blank" rel="noopener">
+                    <i class="bi bi-whatsapp"></i>
+                    Chat on WhatsApp
+                </a>
+
+                <a class="faq-btn faq-btn-outline"
+                   href="tel:+919766052176">
+                    <i class="bi bi-telephone"></i>
+                    Call +91 97660 52176
+                </a>
+            </div>
+        </section>
+
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const search = document.getElementById("faqSearch");
+    const groups = document.querySelectorAll("[data-category]");
+    const noResults = document.getElementById("faqNoResults");
+
+    if (!search) return;
+
+    search.addEventListener("input", function () {
+        const query = this.value.trim().toLowerCase();
+        let totalVisible = 0;
+
+        groups.forEach(function (group) {
+            const items = group.querySelectorAll("[data-faq]");
+            let groupVisible = 0;
+
+            items.forEach(function (item) {
+                const matches = item.textContent.toLowerCase().includes(query);
+
+                item.style.display = matches ? "" : "none";
+
+                if (matches) {
+                    groupVisible++;
+                    totalVisible++;
+                }
+            });
+
+            group.style.display = groupVisible ? "" : "none";
+        });
+
+        noResults.style.display = totalVisible ? "none" : "block";
+    });
+});
+</script>
+{% endblock %}

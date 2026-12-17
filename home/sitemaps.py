@@ -23,6 +23,8 @@ class StaticViewSitemap(Sitemap):
             "product_list",
             "accessories",
             "book_service",
+            "cctv_repair_service_dharashiv",
+            "faq",
             "blog_list",
             "about",
             "contact",

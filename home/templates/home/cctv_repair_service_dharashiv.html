@@ -1,0 +1,1117 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+CCTV Repair Service in Dharashiv | Camura.in
+{% endblock %}
+
+{% block meta_description %}
+Need CCTV repair in Dharashiv? Contact Camura for CCTV camera repair, installation support and security system assistance. Book your service online.
+{% endblock %}
+
+{% block social_meta %}
+<meta property="og:site_name" content="Camura.in">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CCTV Repair Service in Dharashiv | Camura">
+<meta property="og:description" content="CCTV repair and installation support in Dharashiv city. Contact Camura to book your service.">
+<meta property="og:url" content="https://camura.in/cctv-repair-service-dharashiv/">
+<meta property="og:image" content="https://camura.in{% load static %}{% static 'img/camura_logo2.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CCTV Repair Service in Dharashiv | Camura">
+<meta name="twitter:description" content="Get CCTV repair and installation support in Dharashiv from Camura.">
+{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "CCTV Repair and Installation Support in Dharashiv",
+  "serviceType": "CCTV camera repair and installation support",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "Camura.in",
+    "url": "https://camura.in/",
+    "telephone": "+91-9766052176",
+    "email": "support@camura.in",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Pawar Complex, Shop 1, Opp. Judge Quarter, Behind Tuljabhawani Stadium",
+      "addressLocality": "Dharashiv",
+      "addressRegion": "Maharashtra",
+      "postalCode": "413501",
+      "addressCountry": "IN"
+    }
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "Dharashiv"
+  },
+  "url": "https://camura.in/cctv-repair-service-dharashiv/"
+}
+</script>
+
+<style>
+/* =========================================
+   CAMURA CCTV REPAIR LANDING PAGE
+========================================= */
+
+.repair-page {
+    --repair-navy: #0b1425;
+    --repair-blue: #2563eb;
+    --repair-muted: #64748b;
+    color: #172033;
+}
+
+.repair-page .container {
+    max-width: 1200px;
+}
+
+.repair-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 85px 0;
+    color: #fff;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(56,189,248,.20), transparent 32%),
+        linear-gradient(120deg, #091426 0%, #142a4a 60%, #10213c 100%);
+    border-radius: 0 0 25px 25px;
+}
+
+.repair-hero::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    right: -120px;
+    bottom: -180px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 35px rgba(255,255,255,.025),
+                0 0 0 70px rgba(255,255,255,.02);
+}
+
+.repair-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border: 1px solid rgba(147,197,253,.25);
+    background: rgba(59,130,246,.13);
+    border-radius: 50px;
+    color: #bfdbfe;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.repair-hero h1 {
+    max-width: 700px;
+    margin: 23px 0 20px;
+    color: #fff;
+    font-size: clamp(34px, 5vw, 57px);
+    line-height: 1.13;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.repair-hero h1 span {
+    color: #60c7ff;
+}
+
+.repair-hero-text {
+    max-width: 600px;
+    color: #c4d1e4;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.repair-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.repair-btn-primary,
+.repair-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 51px;
+    padding: 0 23px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .25s ease;
+}
+
+.repair-btn-primary {
+    background: #2563eb;
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(37,99,235,.3);
+}
+
+.repair-btn-primary:hover {
+    background: #1d4ed8;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.repair-btn-outline {
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.06);
+}
+
+.repair-btn-outline:hover {
+    background: #fff;
+    color: #10213c;
+}
+
+.repair-hero-visual {
+    position: relative;
+    z-index: 1;
+    min-height: 310px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.repair-camera-card {
+    position: relative;
+    width: min(100%, 390px);
+    padding: 35px;
+    text-align: center;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 25px 65px rgba(0,0,0,.2);
+}
+
+.repair-camera-icon {
+    width: 125px;
+    height: 125px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 28px;
+    color: #8bd7ff;
+    background: linear-gradient(145deg, rgba(96,165,250,.2), rgba(255,255,255,.05));
+    border: 1px solid rgba(147,197,253,.22);
+    font-size: 65px;
+}
+
+.repair-camera-card h3 {
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.repair-camera-card p {
+    color: #bdcce0;
+    font-size: 12px;
+    margin: 0;
+}
+
+.repair-trust-strip {
+    position: relative;
+    z-index: 2;
+    margin: -1px auto 0;
+    padding: 23px 0;
+    background: #fff;
+    border-bottom: 1px solid #e8edf5;
+}
+
+.repair-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+}
+
+.repair-trust-item i {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+    background: #eff6ff;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.repair-trust-item strong {
+    display: block;
+    color: #172033;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.repair-trust-item span {
+    display: block;
+    margin-top: 3px;
+    color: #718096;
+    font-size: 10px;
+}
+
+.repair-section {
+    padding: 75px 0;
+}
+
+.repair-section-white {
+    background: #fff;
+}
+
+.repair-section-heading {
+    max-width: 700px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.repair-section-heading .eyebrow {
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.repair-section-heading h2 {
+    margin: 12px 0;
+    color: #0b1425;
+    font-size: clamp(25px, 3.5vw, 37px);
+    font-weight: 800;
+    letter-spacing: -1.1px;
+}
+
+.repair-section-heading p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.repair-service-card {
+    height: 100%;
+    padding: 27px;
+    background: #fff;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    transition: .25s ease;
+}
+
+.repair-service-card:hover {
+    transform: translateY(-5px);
+    border-color: #bfdbfe;
+    box-shadow: 0 15px 35px rgba(15,23,42,.07);
+}
+
+.repair-service-icon {
+    width: 51px;
+    height: 51px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+    background: #eff6ff;
+    border-radius: 14px;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.repair-service-card h3 {
+    margin-bottom: 10px;
+    color: #172033;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.repair-service-card p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.repair-problem-list {
+    display: grid;
+    gap: 13px;
+}
+
+.repair-problem {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+    background: #fff;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+}
+
+.repair-problem i {
+    color: #2563eb;
+    font-size: 19px;
+}
+
+.repair-problem strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #172033;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.repair-problem span {
+    color: #718096;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.repair-process-card {
+    height: 100%;
+    padding: 25px;
+    background: #f7f9fd;
+    border: 1px solid #e8edf5;
+    border-radius: 15px;
+}
+
+.repair-step-number {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    background: #2563eb;
+    color: #fff;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.repair-process-card h3 {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.repair-process-card p {
+    margin: 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.repair-area-panel {
+    padding: 35px;
+    background: linear-gradient(120deg, #0b1425, #18365e);
+    border-radius: 20px;
+    color: white;
+}
+
+.repair-area-panel h2 {
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.repair-area-panel p {
+    color: #c3d1e5;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.repair-faq {
+    max-width: 850px;
+    margin: auto;
+}
+
+.repair-faq .accordion-item {
+    margin-bottom: 12px;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.repair-faq .accordion-button {
+    padding: 19px;
+    color: #172033;
+    background: #fff;
+    box-shadow: none;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.repair-faq .accordion-button:not(.collapsed) {
+    color: #2563eb;
+    background: #f8fbff;
+}
+
+.repair-faq .accordion-body {
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.repair-final-cta {
+    padding: 55px 25px;
+    color: white;
+    text-align: center;
+    background: linear-gradient(120deg, #1d4ed8, #0b1425);
+    border-radius: 20px;
+}
+
+.repair-final-cta h2 {
+    color: white;
+    font-size: clamp(25px, 4vw, 35px);
+    font-weight: 800;
+}
+
+.repair-final-cta p {
+    max-width: 600px;
+    margin: 13px auto 24px;
+    color: #dbeafe;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.repair-final-cta .repair-btn-primary {
+    background: #fff;
+    color: #1d4ed8;
+}
+
+.repair-final-cta .repair-btn-primary:hover {
+    background: #eff6ff;
+}
+
+@media (max-width: 767px) {
+    .repair-hero {
+        padding: 55px 0 45px;
+        border-radius: 0 0 18px 18px;
+    }
+
+    .repair-hero h1 {
+        letter-spacing: -1.3px;
+    }
+
+    .repair-hero-text {
+        font-size: 13px;
+    }
+
+    .repair-hero-visual {
+        min-height: 235px;
+        margin-top: 25px;
+    }
+
+    .repair-camera-card {
+        max-width: 300px;
+        padding: 23px;
+    }
+
+    .repair-camera-icon {
+        width: 90px;
+        height: 90px;
+        font-size: 48px;
+    }
+
+    .repair-trust-strip {
+        padding: 18px 0;
+    }
+
+    .repair-trust-item {
+        padding: 8px 0;
+    }
+
+    .repair-section {
+        padding: 52px 0;
+    }
+
+    .repair-area-panel {
+        padding: 25px;
+    }
+
+    .repair-hero-actions {
+        flex-direction: column;
+    }
+
+    .repair-hero-actions a {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="repair-page">
+
+    <!-- HERO -->
+    <section class="repair-hero">
+        <div class="container">
+            <div class="row align-items-center g-4">
+
+                <div class="col-lg-7">
+                    <span class="repair-eyebrow">
+                        <i class="bi bi-shield-check"></i>
+                        Camura CCTV Support
+                    </span>
+
+                    <h1>
+                        CCTV Repair Service in
+                        <span>Dharashiv</span>
+                    </h1>
+
+                    <p class="repair-hero-text">
+                        Is your CCTV camera not working properly?
+                        Need help with your DVR, NVR, recording or
+                        camera installation? Contact Camura for
+                        CCTV repair and security system support
+                        within Dharashiv city.
+                    </p>
+
+                    <div class="repair-hero-actions">
+                        <a href="{% url 'book_service' %}"
+                           class="repair-btn-primary">
+                            <i class="bi bi-calendar-check"></i>
+                            Book CCTV Service
+                        </a>
+
+                        <a href="https://wa.me/919766052176?text=Hi%20Camura%2C%20I%20need%20CCTV%20repair%20assistance."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="repair-btn-outline">
+                            <i class="bi bi-whatsapp"></i>
+                            WhatsApp Us
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="repair-hero-visual">
+                        <div class="repair-camera-card">
+                            <div class="repair-camera-icon">
+                                <i class="bi bi-camera-video"></i>
+                            </div>
+                            <h3>CCTV Repair & Support</h3>
+                            <p>Camera systems · DVR · NVR · Installation</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TRUST STRIP -->
+    <section class="repair-trust-strip">
+        <div class="container">
+            <div class="row g-3">
+
+                <div class="col-6 col-lg-3">
+                    <div class="repair-trust-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <div>
+                            <strong>Dharashiv City</strong>
+                            <span>Local on-site service area</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="repair-trust-item">
+                        <i class="bi bi-camera-video"></i>
+                        <div>
+                            <strong>CCTV Support</strong>
+                            <span>Camera system assistance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="repair-trust-item">
+                        <i class="bi bi-calendar-check"></i>
+                        <div>
+                            <strong>Online Booking</strong>
+                            <span>Submit a service request</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="repair-trust-item">
+                        <i class="bi bi-headset"></i>
+                        <div>
+                            <strong>Customer Assistance</strong>
+                            <span>Contact our team</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SERVICES -->
+    <section class="repair-section repair-section-white">
+        <div class="container">
+
+            <div class="repair-section-heading">
+                <span class="eyebrow">Our Services</span>
+                <h2>CCTV Repair & Installation Support</h2>
+                <p>
+                    Get assistance with common CCTV system problems
+                    and installation requirements. Our team can
+                    assess your requirements and guide you on the
+                    next steps.
+                </p>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="repair-service-card">
+                        <div class="repair-service-icon">
+                            <i class="bi bi-camera-video"></i>
+                        </div>
+                        <h3>CCTV Camera Repair</h3>
+                        <p>
+                            Assistance with cameras that are not
+                            displaying video, have connection issues
+                            or are not functioning as expected.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="repair-service-card">
+                        <div class="repair-service-icon">
+                            <i class="bi bi-display"></i>
+                        </div>
+                        <h3>DVR & NVR Support</h3>
+                        <p>
+                            Help with recorder-related problems,
+                            camera connections and CCTV system
+                            configuration.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="repair-service-card">
+                        <div class="repair-service-icon">
+                            <i class="bi bi-record-circle"></i>
+                        </div>
+                        <h3>Recording & Playback</h3>
+                        <p>
+                            Assistance when CCTV recordings are
+                            missing, playback is not working or
+                            recording settings need attention.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="repair-service-card">
+                        <div class="repair-service-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <h3>Mobile Viewing Support</h3>
+                        <p>
+                            Assistance with remote CCTV viewing,
+                            mobile application setup and
+                            connectivity configuration.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="repair-service-card">
+                        <div class="repair-service-icon">
+                            <i class="bi bi-tools"></i>
+                        </div>
+                        <h3>CCTV Installation</h3>
+                        <p>
+                            CCTV camera installation support for
+                            homes, shops, offices and other
+                            premises within Dharashiv city.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="repair-service-card">
+                        <div class="repair-service-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h3>System Maintenance</h3>
+                        <p>
+                            Assistance with CCTV system checks,
+                            camera performance and general
+                            security system maintenance.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- COMMON PROBLEMS -->
+    <section class="repair-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-5">
+                    <span class="repair-eyebrow"
+                          style="background:#eff6ff;color:#2563eb;border-color:#dbeafe">
+                        Common CCTV Problems
+                    </span>
+
+                    <h2 class="mt-3 mb-3 fw-bold"
+                        style="font-size:clamp(27px,3vw,37px);letter-spacing:-1px">
+                        Is Your CCTV System Giving You Trouble?
+                    </h2>
+
+                    <p class="text-secondary"
+                       style="font-size:13px;line-height:1.9">
+                        CCTV problems can affect your ability to
+                        monitor your home, shop or office. Tell us
+                        what is happening so we can understand your
+                        service requirement.
+                    </p>
+
+                    <a href="{% url 'book_service' %}"
+                       class="repair-btn-primary mt-3">
+                        Request CCTV Service
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="repair-problem-list">
+
+                        <div class="repair-problem">
+                            <i class="bi bi-camera-video-off"></i>
+                            <div>
+                                <strong>CCTV Camera Showing No Video</strong>
+                                <span>Your camera screen is black or the camera feed is unavailable.</span>
+                            </div>
+                        </div>
+
+                        <div class="repair-problem">
+                            <i class="bi bi-wifi-off"></i>
+                            <div>
+                                <strong>Camera Offline</strong>
+                                <span>Your camera is disconnected or unavailable on the monitoring screen.</span>
+                            </div>
+                        </div>
+
+                        <div class="repair-problem">
+                            <i class="bi bi-hdd"></i>
+                            <div>
+                                <strong>DVR or NVR Not Working</strong>
+                                <span>Your recorder is not functioning or connected cameras are not appearing.</span>
+                            </div>
+                        </div>
+
+                        <div class="repair-problem">
+                            <i class="bi bi-clock-history"></i>
+                            <div>
+                                <strong>Recording or Playback Issues</strong>
+                                <span>You cannot find or play back your CCTV recordings.</span>
+                            </div>
+                        </div>
+
+                        <div class="repair-problem">
+                            <i class="bi bi-phone"></i>
+                            <div>
+                                <strong>CCTV Not Working on Mobile</strong>
+                                <span>You cannot view your CCTV cameras through your mobile application.</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- BOOKING PROCESS -->
+    <section class="repair-section repair-section-white">
+        <div class="container">
+
+            <div class="repair-section-heading">
+                <span class="eyebrow">Simple Process</span>
+                <h2>How to Book CCTV Repair Service</h2>
+                <p>
+                    Submit your service request through Camura's
+                    online booking process.
+                </p>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="repair-process-card">
+                        <div class="repair-step-number">01</div>
+                        <h3>Register or Log In</h3>
+                        <p>
+                            Access your Camura account to submit
+                            a CCTV service booking.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="repair-process-card">
+                        <div class="repair-step-number">02</div>
+                        <h3>Submit Your Requirement</h3>
+                        <p>
+                            Select the service type and provide
+                            the details of your CCTV problem.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="repair-process-card">
+                        <div class="repair-step-number">03</div>
+                        <h3>Complete Your Booking</h3>
+                        <p>
+                            Follow the booking and payment steps
+                            shown on the website.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="{% url 'book_service' %}"
+                   class="repair-btn-primary">
+                    <i class="bi bi-calendar-check"></i>
+                    Start Your Booking
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SERVICE AREA -->
+    <section class="repair-section">
+        <div class="container">
+            <div class="repair-area-panel">
+                <div class="row align-items-center g-4">
+
+                    <div class="col-lg-8">
+                        <span class="repair-eyebrow">
+                            <i class="bi bi-geo-alt"></i>
+                            Our Service Location
+                        </span>
+
+                        <h2 class="mt-3">
+                            CCTV Repair Service in Dharashiv City
+                        </h2>
+
+                        <p class="mb-0">
+                            Camura provides on-site CCTV installation
+                            and repair services within Dharashiv city,
+                            Maharashtra. If your property is outside
+                            the city, contact our team first to confirm
+                            whether assistance is available.
+                        </p>
+                    </div>
+
+                    <div class="col-lg-4 text-lg-end">
+                        <a href="https://wa.me/919766052176?text=Hi%20Camura%2C%20please%20confirm%20CCTV%20service%20availability%20for%20my%20location."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="repair-btn-primary">
+                            <i class="bi bi-whatsapp"></i>
+                            Confirm Availability
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FAQ -->
+    <section class="repair-section repair-section-white">
+        <div class="container">
+
+            <div class="repair-section-heading">
+                <span class="eyebrow">Frequently Asked Questions</span>
+                <h2>CCTV Repair FAQs</h2>
+                <p>
+                    Important information about booking CCTV
+                    repair and installation support with Camura.
+                </p>
+            </div>
+
+            <div class="accordion repair-faq" id="repairFaq">
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#repairFaq1"
+                                aria-expanded="true">
+                            Does Camura provide CCTV repair in Dharashiv?
+                        </button>
+                    </h3>
+                    <div id="repairFaq1"
+                         class="accordion-collapse collapse show"
+                         data-bs-parent="#repairFaq">
+                        <div class="accordion-body">
+                            Yes. Camura provides CCTV installation
+                            and repair support within Dharashiv city.
+                            Contact us to discuss your requirement.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#repairFaq2">
+                            Can I book CCTV repair online?
+                        </button>
+                    </h3>
+                    <div id="repairFaq2"
+                         class="accordion-collapse collapse"
+                         data-bs-parent="#repairFaq">
+                        <div class="accordion-body">
+                            Yes. Visit our Book Service page, register
+                            or log in, submit your service details and
+                            follow the booking and payment process.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#repairFaq3">
+                            Can you help if my CCTV camera shows a black screen?
+                        </button>
+                    </h3>
+                    <div id="repairFaq3"
+                         class="accordion-collapse collapse"
+                         data-bs-parent="#repairFaq">
+                        <div class="accordion-body">
+                            You can submit a service request describing
+                            the black screen or missing camera feed.
+                            Our team can assess the issue and advise
+                            on the next steps.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#repairFaq4">
+                            Does Camura provide DVR and NVR support?
+                        </button>
+                    </h3>
+                    <div id="repairFaq4"
+                         class="accordion-collapse collapse"
+                         data-bs-parent="#repairFaq">
+                        <div class="accordion-body">
+                            You can contact Camura for assistance with
+                            DVR and NVR connectivity, camera display
+                            and recording-related problems.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#repairFaq5">
+                            Does Camura provide on-site service outside Dharashiv city?
+                        </button>
+                    </h3>
+                    <div id="repairFaq5"
+                         class="accordion-collapse collapse"
+                         data-bs-parent="#repairFaq">
+                        <div class="accordion-body">
+                            Our on-site installation and repair service
+                            is limited to Dharashiv city. Contact us
+                            before booking if your location is outside
+                            the city.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="repair-section pt-0">
+        <div class="container">
+            <div class="repair-final-cta">
+
+                <span class="repair-eyebrow">
+                    Camura CCTV Support
+                </span>
+
+                <h2 class="mt-3">
+                    Need Help With Your CCTV System?
+                </h2>
+
+                <p>
+                    Tell us about your camera or recorder problem.
+                    Book CCTV repair or installation support with
+                    Camura in Dharashiv.
+                </p>
+
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a href="{% url 'book_service' %}"
+                       class="repair-btn-primary">
+                        <i class="bi bi-calendar-check"></i>
+                        Book a Service
+                    </a>
+
+                    <a href="tel:+919766052176"
+                       class="repair-btn-outline">
+                        <i class="bi bi-telephone"></i>
+                        Call +91 97660 52176
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

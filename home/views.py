@@ -2519,6 +2519,18 @@ def book_service(request):
             "form": form,
         },
     )
+    
+    
+
+def cctv_repair_service_dharashiv(request):
+    return render(
+        request,
+        "home/cctv_repair_service_dharashiv.html",
+    )
+
+
+def faq(request):
+    return render(request, "home/faq.html")
 
 
 # ============================================================
