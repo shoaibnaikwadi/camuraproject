@@ -233,6 +233,37 @@ CSRF_TRUSTED_ORIGINS = [
 
 #cloudflate https setting tunnel
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+# ============================================================
+# PRODUCTION SECURITY
+# ============================================================
+
+if ENVIRONMENT == "production":
+
+    DEBUG = False
+
+    # HTTPS
+    SECURE_SSL_REDIRECT = True
+
+    # Secure cookies
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
+    SESSION_COOKIE_HTTPONLY = True
+
+    # Browser security
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    X_FRAME_OPTIONS = "DENY"
+
+    SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
+    # HSTS
+    SECURE_HSTS_SECONDS = 31536000
+
+    # Enable only when all subdomains support HTTPS
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+
+    SECURE_HSTS_PRELOAD = False
 # =========================
 # Secret Key
 # =========================
@@ -241,13 +272,13 @@ SECRET_KEY = config("SECRET_KEY")
 # =========================
 # Debug
 # =========================
-DEBUG = config('DEBUG', cast=bool, default=True)
+DEBUG = config('DEBUG', cast=bool, default=False)
 
 # =========================
 # Allowed Hosts
 # =========================
-# ALLOWED_HOSTS = config('ALLOWED_HOSTS', default="127.0.0.1").split(",")
-ALLOWED_HOSTS = ["camura.in", "www.camura.in", "127.0.0.1"]
+# ALLOWED_HOSTS = ["camura.in", "www.camura.in", "127.0.0.1"]
+ALLOWED_HOSTS = config("ALLOWED_HOSTS", default="camura.in,www.camura.in,127.0.0.1" ).split(",")
 
 # =========================
 # Login URLs
@@ -265,8 +296,10 @@ CRISPY_TEMPLATE_PACK = "bootstrap5"
 # =========================
 # Razorpay keys
 # =========================
-RAZORPAY_KEY_ID = config('RAZORPAY_KEY_ID', default="rzp_live_Rv0NRXmcULFzjb")
-RAZORPAY_KEY_SECRET = config('RAZORPAY_KEY_SECRET', default="H4xTtbl55gEDTN9MG5x1Q3EP")
+
+
+RAZORPAY_KEY_ID = config('RAZORPAY_KEY_ID')
+RAZORPAY_KEY_SECRET = config('RAZORPAY_KEY_SECRET')
 
 # =========================
 # Installed apps
