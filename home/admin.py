@@ -215,9 +215,25 @@ from django.db import transaction
 from django.utils.html import format_html
 from django.utils.text import slugify
 
-from .models import Product, ComboComponent
+from .models import Product, ComboComponent, ProductImage, ProductVideo
 
 
+
+class ProductImageInline(admin.TabularInline):
+    model = ProductImage
+    extra = 1
+    fields = ("image", "alt_text", "sort_order")
+    ordering = ("sort_order", "id")
+
+
+class ProductVideoInline(admin.StackedInline):
+    model = ProductVideo
+    extra = 0
+    max_num = 1
+    fields = ("youtube_url", "title")
+    
+    
+    
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
 
@@ -264,7 +280,11 @@ class ProductAdmin(admin.ModelAdmin):
 
     readonly_fields = ("thumbnail", "available_stock")
 
-    inlines = (ComboComponentInline,)
+    inlines = (
+        ComboComponentInline,
+        ProductImageInline,
+        ProductVideoInline,
+    )
 
     actions = ("copy_products",)
 
@@ -366,7 +386,7 @@ class ProductAdmin(admin.ModelAdmin):
 
                 clone.save()
 
-                # Copy the combo's component configuration.
+                                # Copy combo components.
                 if original.product_type == Product.ProductType.COMBO:
                     for item in original.components.all():
                         ComboComponent.objects.create(
@@ -374,6 +394,28 @@ class ProductAdmin(admin.ModelAdmin):
                             component=item.component,
                             quantity=item.quantity,
                         )
+
+                # Copy gallery image records.
+                for image in original.gallery_images.all():
+                    ProductImage.objects.create(
+                        product=clone,
+                        image=image.image,
+                        alt_text=image.alt_text,
+                        sort_order=image.sort_order,
+                    )
+
+                # Copy YouTube video configuration.
+                try:
+                    original_video = original.video
+                except ProductVideo.DoesNotExist:
+                    original_video = None
+
+                if original_video:
+                    ProductVideo.objects.create(
+                        product=clone,
+                        youtube_url=original_video.youtube_url,
+                        title=original_video.title,
+                    )
 
                 copied_count += 1
 
@@ -384,7 +426,6 @@ class ProductAdmin(admin.ModelAdmin):
             "Review the SKU, slug, price and components before publishing.",
             messages.SUCCESS,
         )
-
 
 
 

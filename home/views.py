@@ -587,7 +587,7 @@ def product_list(request):
 from django.shortcuts import get_object_or_404, render
 from django.db.models import Q
 
-from .models import Product
+from .models import Product, ProductImage, ProductVideo
 from affiliates.models import AffiliateProfile
 
 def product_detail(request, pk):
@@ -597,18 +597,78 @@ def product_detail(request, pk):
         is_active=True,
     )
 
-    # Suggestions are shown only for combo/package products.
+    # --------------------------------------------------------
+    # PRODUCT IMAGE GALLERY
+    # --------------------------------------------------------
+
+    gallery_images = ProductImage.objects.filter(
+        product=product
+    ).order_by("sort_order", "id")
+
+    # --------------------------------------------------------
+    # YOUTUBE VIDEO
+    # --------------------------------------------------------
+
+    youtube_embed_url = ""
+    youtube_thumbnail_url = ""
+
+    try:
+        video = product.video
+    except ProductVideo.DoesNotExist:
+        video = None
+
+    if video and video.youtube_url:
+        import re
+        from urllib.parse import urlparse, parse_qs
+
+        parsed_url = urlparse(video.youtube_url.strip())
+        hostname = (parsed_url.hostname or "").lower()
+        video_id = ""
+
+        if hostname in (
+            "youtube.com",
+            "www.youtube.com",
+            "m.youtube.com",
+        ):
+            if parsed_url.path == "/watch":
+                video_id = parse_qs(
+                    parsed_url.query
+                ).get("v", [""])[0]
+
+            elif parsed_url.path.startswith("/shorts/"):
+                parts = parsed_url.path.strip("/").split("/")
+                if len(parts) >= 2:
+                    video_id = parts[1]
+
+            elif parsed_url.path.startswith("/embed/"):
+                parts = parsed_url.path.strip("/").split("/")
+                if len(parts) >= 2:
+                    video_id = parts[1]
+
+        elif hostname in ("youtu.be", "www.youtu.be"):
+            video_id = parsed_url.path.strip("/").split("/")[0]
+
+        if re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
+            youtube_embed_url = (
+                f"https://www.youtube-nocookie.com/embed/{video_id}"
+            )
+            youtube_thumbnail_url = (
+                f"https://img.youtube.com/vi/{video_id}/hqdefault.jpg"
+            )
+
+    # --------------------------------------------------------
+    # SUGGESTED PRODUCTS
+    # --------------------------------------------------------
+
     suggested_products = Product.objects.none()
 
     if product.product_type == Product.ProductType.COMBO:
 
-        # Products already included in this package.
         included_component_ids = product.components.values_list(
             "component_id",
             flat=True,
         )
 
-        # Suggest complementary single products only.
         suggested_products = (
             Product.objects.filter(
                 Q(name__icontains="rack")
@@ -628,8 +688,6 @@ def product_detail(request, pk):
     # AFFILIATE REFERRAL CODE
     # --------------------------------------------------------
 
-    # Only authenticated users with enabled affiliate profiles
-    # receive their referral code.
     affiliate_referral_code = ""
 
     if request.user.is_authenticated:
@@ -657,6 +715,10 @@ def product_detail(request, pk):
             "available_stock": product.available_stock,
             "suggested_products": suggested_products,
             "affiliate_referral_code": affiliate_referral_code,
+            "gallery_images": gallery_images,
+            "product_video": video,
+            "youtube_embed_url": youtube_embed_url,
+            "youtube_thumbnail_url": youtube_thumbnail_url,
         },
     )
 

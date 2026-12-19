@@ -76,32 +76,108 @@
     <!-- PRODUCT OVERVIEW -->
     <div class="row g-4 g-lg-5">
 
-        <!-- PRODUCT IMAGE -->
-        <div class="col-12 col-lg-5">
+        
+<!-- PRODUCT IMAGE GALLERY -->
+<div class="col-12 col-lg-5">
 
-            <div class="product-image-box shadow-sm">
+    <div class="camura-gallery">
 
-                {% if product.main_image %}
+        <!-- Main image / video display -->
+        <div class="product-image-box shadow-sm" id="galleryMainStage">
+
+            {% if product.main_image %}
+            <img
+                id="galleryMainImage"
+                src="{{ product.main_image.url }}"
+                class="main-product-image"
+                alt="{{ product.name }} CCTV product"
+                width="600"
+                height="400"
+                fetchpriority="high"
+            >
+            {% else %}
+            <img
+                id="galleryMainImage"
+                src="{% static 'img/no-image.png' %}"
+                class="main-product-image"
+                alt="{{ product.name }} image unavailable"
+                width="600"
+                height="400"
+                fetchpriority="high"
+            >
+            {% endif %}
+
+        </div>
+
+        <!-- Image and video thumbnails -->
+        <div class="product-gallery-thumbnails" aria-label="Product images">
+
+            {% if product.main_image %}
+            <button
+                type="button"
+                class="gallery-thumb active"
+                data-gallery-image="{{ product.main_image.url }}"
+                data-gallery-alt="{{ product.name }} CCTV product"
+                aria-label="View main product image"
+                aria-pressed="true"
+            >
+                <img src="{{ product.main_image.url }}"
+                     alt=""
+                     loading="lazy">
+            </button>
+            {% endif %}
+
+            {% for gallery_image in gallery_images %}
+            <button
+                type="button"
+                class="gallery-thumb"
+                data-gallery-image="{{ gallery_image.image.url }}"
+                data-gallery-alt="{{ gallery_image.alt_text|default:product.name }}"
+                aria-label="View product image {{ forloop.counter }}"
+                aria-pressed="false"
+            >
                 <img
-                    src="{{ product.main_image.url }}"
-                    class="main-product-image"
-                    alt="{{ product.name }} CCTV product"
-                    width="600"
-                    height="400"
-                    fetchpriority="high"
+                    src="{{ gallery_image.image.url }}"
+                    alt=""
+                    loading="lazy"
                 >
-                {% else %}
-                <img
-                    src="{% static 'img/no-image.png' %}"
-                    class="main-product-image"
-                    alt="{{ product.name }} image unavailable"
-                    width="600"
-                    height="400"
-                    fetchpriority="high"
-                >
-                {% endif %}
+            </button>
+            {% endfor %}
 
-            </div>
+            {% if youtube_embed_url and youtube_thumbnail_url %}
+            <button
+                type="button"
+                class="gallery-thumb gallery-video-thumb"
+                data-gallery-video="{{ youtube_embed_url }}"
+                aria-label="Play product video"
+                aria-pressed="false"
+            >
+                <img
+                    src="{{ youtube_thumbnail_url }}"
+                    alt=""
+                    loading="lazy"
+                >
+                <span class="gallery-play-icon">▶</span>
+            </button>
+            {% endif %}
+
+        </div>
+
+        {% if gallery_images or youtube_embed_url %}
+        <p class="gallery-hint">
+            <i class="bi bi-images"></i>
+            Select an image or video to explore this product
+        </p>
+        {% endif %}
+
+    </div>
+
+    <!-- TRUST INFORMATION -->
+    <div class="mt-3">
+        <!-- Keep your existing trust information here -->
+    </div>
+
+</div>
 
             <!-- TRUST INFORMATION -->
             <div class="row g-2 mt-2">
@@ -1209,6 +1285,104 @@
         }
     }
 
+
+/* =========================================
+   CAMURA PRODUCT IMAGE GALLERY
+========================================= */
+
+.camura-gallery {
+    width: 100%;
+}
+
+.product-image-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.main-product-image {
+    transition: opacity .2s ease;
+}
+
+.product-gallery-thumbnails {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 4px 2px 10px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.gallery-thumb {
+    position: relative;
+    flex: 0 0 76px;
+    width: 76px;
+    height: 76px;
+    padding: 5px;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.gallery-thumb.active {
+    border: 2px solid #dc3545;
+}
+
+.gallery-thumb:focus-visible {
+    outline: 3px solid #0d6efd;
+    outline-offset: 2px;
+}
+
+.gallery-video-thumb img {
+    opacity: .75;
+}
+
+.gallery-play-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 25px;
+    background: rgba(0, 0, 0, .35);
+}
+
+.gallery-hint {
+    margin-top: 8px;
+    color: #6c757d;
+    font-size: 12px;
+}
+
+.gallery-video-frame {
+    display: block;
+    width: 100%;
+    height: 400px;
+    border: 0;
+    border-radius: 12px;
+    background: #000;
+}
+
+@media (max-width: 767.98px) {
+    .gallery-thumb {
+        flex-basis: 68px;
+        width: 68px;
+        height: 68px;
+    }
+
+    .gallery-video-frame {
+        height: 300px;
+    }
+}
+
+
 </style>
 
 
@@ -1447,6 +1621,66 @@ async function copyProductLink(url) {
     }
 
 }
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const stage = document.getElementById("galleryMainStage");
+    const thumbnails = document.querySelectorAll(".gallery-thumb");
+
+    if (!stage || !thumbnails.length) return;
+
+    thumbnails.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            thumbnails.forEach(function (thumb) {
+                thumb.classList.remove("active");
+                thumb.setAttribute("aria-pressed", "false");
+            });
+
+            button.classList.add("active");
+            button.setAttribute("aria-pressed", "true");
+
+            const imageUrl = button.dataset.galleryImage;
+            const imageAlt = button.dataset.galleryAlt || "Product image";
+            const videoUrl = button.dataset.galleryVideo;
+
+            if (videoUrl) {
+
+                const iframe = document.createElement("iframe");
+
+                iframe.src = videoUrl + "?autoplay=1&rel=0";
+                iframe.className = "gallery-video-frame";
+                iframe.title = "Product demonstration video";
+                iframe.allow =
+                    "accelerometer; autoplay; clipboard-write; " +
+                    "encrypted-media; gyroscope; picture-in-picture; web-share";
+                iframe.allowFullscreen = true;
+                iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+                stage.replaceChildren(iframe);
+
+            } else if (imageUrl) {
+
+                const image = document.createElement("img");
+
+                image.src = imageUrl;
+                image.alt = imageAlt;
+                image.className = "main-product-image";
+                image.width = 600;
+                image.height = 400;
+                image.loading = "eager";
+
+                stage.replaceChildren(image);
+            }
+
+        });
+
+    });
+
+});
+
 
 </script>
 
