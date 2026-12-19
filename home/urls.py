@@ -128,6 +128,12 @@ urlpatterns = [
         views.buy_now,
         name="buy_now",
     ),
+    
+    path(
+        "resume-buy-now/",
+        views.resume_buy_now,
+        name="resume_buy_now",
+    ),
 
     path(
         "process-buy-now/<int:combo_id>/",

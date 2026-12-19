@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5 text-center">
+
+    <div class="card shadow-sm border-0 mx-auto"
+         style="max-width:500px; border-radius:18px;">
+
+        <div class="card-body p-4">
+
+            <h3 class="fw-bold">Preparing Your Order</h3>
+
+            <p class="text-muted">
+                Your login is successful. We are continuing
+                your purchase.
+            </p>
+
+            <p class="fw-semibold">
+                {{ product.name }}
+            </p>
+
+            <p>
+                Quantity: {{ quantity }}
+            </p>
+
+            <form method="POST"
+                  action="{% url 'buy_now' product.pk %}">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="qty"
+                       value="{{ quantity }}">
+
+                <button type="submit"
+                        class="btn btn-primary btn-lg w-100">
+                    Continue to Checkout
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("form");
+    if (form) {
+        form.submit();
+    }
+});
+</script>
+
+{% endblock %}

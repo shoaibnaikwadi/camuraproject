@@ -383,25 +383,27 @@ def register(request):
                         None,
                     )
 
-                if next_url:
+                # Resume a pending Buy Now purchase first.
+                if request.session.get("pending_buy_now_product_id"):
 
-                    return redirect(
-                        next_url
-                    )
+                    if not (
+                        (profile.full_name or "").strip()
+                        and (profile.email or "").strip()
+                    ):
+                        return redirect("profile")
+
+                    return redirect("resume_buy_now")
+
+                if next_url:
+                    return redirect(next_url)
 
                 if (
                     profile.full_name
                     and profile.email
                 ):
+                    return redirect("product_list")
 
-                    return redirect(
-                        "product_list"
-                    )
-
-                return redirect(
-                    "profile"
-                )
-
+                return redirect("profile")
             else:
 
                 messages.error(
@@ -1445,7 +1447,6 @@ from .models import Product, CustomerProfile, Order, OrderItem
 # Keep your existing money_to_paise and get_razorpay_client imports.
 
 
-@login_required
 @require_POST
 def buy_now(request, combo_id):
     """
@@ -1486,6 +1487,14 @@ def buy_now(request, combo_id):
             f"Only {available_stock} unit(s) are currently available.",
         )
         return redirect("product_detail", pk=product.pk)
+    
+    # Preserve Buy Now selection before OTP authentication.
+    if not request.user.is_authenticated:
+        request.session["pending_buy_now_product_id"] = product.pk
+        request.session["pending_buy_now_quantity"] = quantity
+        request.session.modified = True
+
+        return redirect("register")
 
     # Save the selected product and quantity for the address/payment flow.
     request.session["buy_now_product_id"] = product.pk
@@ -1499,7 +1508,51 @@ def buy_now(request, combo_id):
         f"{reverse('select_address')}?from=buy_now&combo_id={product.pk}"
     )
 
+@login_required
+def resume_buy_now(request):
+    product_id = request.session.get(
+        "pending_buy_now_product_id"
+    )
 
+    quantity = request.session.get(
+        "pending_buy_now_quantity"
+    )
+
+    if not product_id:
+        messages.error(
+            request,
+            "Your Buy Now session has expired. Please select a product again."
+        )
+        return redirect("product_list")
+
+    product = get_object_or_404(
+        Product,
+        pk=product_id,
+        is_active=True,
+    )
+
+    try:
+        quantity = int(quantity)
+    except (TypeError, ValueError):
+        return redirect("product_detail", pk=product.pk)
+
+    if quantity < 1 or quantity > product.available_stock:
+        messages.error(
+            request,
+            "The requested quantity is no longer available."
+        )
+        return redirect("product_detail", pk=product.pk)
+
+    return render(
+        request,
+        "home/resume_buy_now.html",
+        {
+            "product": product,
+            "quantity": quantity,
+        }
+    )
+    
+    
 @login_required
 @require_POST
 def process_buy_now(request, combo_id):
@@ -2128,6 +2181,9 @@ def profile(request):
                         request,
                         "Your profile has been updated successfully."
                     )
+                    if request.session.get("pending_buy_now_product_id"):
+                        return redirect("resume_buy_now")
+
 
                     return redirect("profile")
 
