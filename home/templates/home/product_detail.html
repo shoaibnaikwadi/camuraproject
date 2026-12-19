@@ -76,7 +76,7 @@
     <!-- PRODUCT OVERVIEW -->
     <div class="row g-4 g-lg-5">
 
-        
+
 <!-- PRODUCT IMAGE GALLERY -->
 <div class="col-12 col-lg-5">
 
@@ -121,9 +121,7 @@
                 aria-label="View main product image"
                 aria-pressed="true"
             >
-                <img src="{{ product.main_image.url }}"
-                     alt=""
-                     loading="lazy">
+                <img src="{{ product.main_image.url }}" alt="" loading="lazy">
             </button>
             {% endif %}
 
@@ -136,11 +134,7 @@
                 aria-label="View product image {{ forloop.counter }}"
                 aria-pressed="false"
             >
-                <img
-                    src="{{ gallery_image.image.url }}"
-                    alt=""
-                    loading="lazy"
-                >
+                <img src="{{ gallery_image.image.url }}" alt="" loading="lazy">
             </button>
             {% endfor %}
 
@@ -152,11 +146,7 @@
                 aria-label="Play product video"
                 aria-pressed="false"
             >
-                <img
-                    src="{{ youtube_thumbnail_url }}"
-                    alt=""
-                    loading="lazy"
-                >
+                <img src="{{ youtube_thumbnail_url }}" alt="" loading="lazy">
                 <span class="gallery-play-icon">▶</span>
             </button>
             {% endif %}
@@ -173,53 +163,48 @@
     </div>
 
     <!-- TRUST INFORMATION -->
-    <div class="mt-3">
-        <!-- Keep your existing trust information here -->
+    <div class="row g-2 mt-3">
+
+        <div class="col-6">
+            <div class="trust-item">
+                <i class="bi bi-shield-check text-success"></i>
+                <span>Secure Shopping</span>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="trust-item">
+                <i class="bi bi-headset text-primary"></i>
+                <span>Customer Support</span>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="trust-item">
+                <i class="bi bi-credit-card text-success"></i>
+                <span>Online Payment</span>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="trust-item">
+                <i class="bi bi-box-seam text-primary"></i>
+                <span>
+                    {% if product.product_type == "combo" %}
+                        Combo Kit
+                    {% else %}
+                        Individual Product
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+
     </div>
 
 </div>
 
-            <!-- TRUST INFORMATION -->
-            <div class="row g-2 mt-2">
 
-                <div class="col-6">
-                    <div class="trust-item">
-                        <i class="bi bi-shield-check text-success"></i>
-                        <span>Secure Shopping</span>
-                    </div>
-                </div>
-
-                <div class="col-6">
-                    <div class="trust-item">
-                        <i class="bi bi-headset text-primary"></i>
-                        <span>Customer Support</span>
-                    </div>
-                </div>
-
-                <div class="col-6">
-                    <div class="trust-item">
-                        <i class="bi bi-credit-card text-success"></i>
-                        <span>Online Payment</span>
-                    </div>
-                </div>
-
-                <div class="col-6">
-                    <div class="trust-item">
-                        <i class="bi bi-box-seam text-primary"></i>
-                        <span>
-                            {% if product.product_type == "combo" %}
-                                Combo Kit
-                            {% else %}
-                                Individual Product
-                            {% endif %}
-                        </span>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
+ 
 
         <!-- PRODUCT DETAILS -->
         <div class="col-12 col-lg-7">
@@ -1380,6 +1365,44 @@
     .gallery-video-frame {
         height: 300px;
     }
+}
+
+/* PRODUCT OVERVIEW TWO-COLUMN LAYOUT */
+
+@media (min-width: 992px) {
+
+    .product-image-box {
+        min-height: 420px;
+    }
+
+    .main-product-image {
+        height: 420px;
+    }
+
+    .product-gallery-thumbnails {
+        gap: 12px;
+    }
+
+    .product-title {
+        font-size: 2rem;
+    }
+
+    .purchase-panel {
+        padding: 20px;
+    }
+
+}
+
+@media (min-width: 1200px) {
+
+    .product-image-box {
+        min-height: 460px;
+    }
+
+    .main-product-image {
+        height: 460px;
+    }
+
 }
 
 
