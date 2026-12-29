@@ -39,7 +39,7 @@ sitemaps = {
 
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path('shoaibnaikwadi/', admin.site.urls),
     path('', include('home.urls')),
     path("blog/", include("blog.urls")),
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django_sitemap'),
