@@ -227,8 +227,236 @@ def send_otp(mobile):
 # REGISTRATION
 # ============================================================
 
-def register(request):
+# def register(request):
 
+#     stage = "mobile"
+
+#     next_url = (
+#         request.GET.get("next")
+#         or request.POST.get("next")
+#     )
+
+#     if request.method == "POST":
+
+#         # ----------------------------------------------------
+#         # SEND OTP
+#         # ----------------------------------------------------
+
+#         if "send_otp" in request.POST:
+
+#             mobile = (
+#                 request.POST.get(
+#                     "mobile"
+#                 )
+#                 or ""
+#             ).strip()
+
+#             if not mobile:
+
+#                 messages.error(
+#                     request,
+#                     "Please enter your mobile number."
+#                 )
+
+#                 return render(
+#                     request,
+#                     "home/register.html",
+#                     {
+#                         "stage": "mobile",
+#                         "next_url": next_url,
+#                     },
+#                 )
+
+#             otp = send_otp(
+#                 mobile
+#             )
+
+#             request.session[
+#                 "reg_mobile"
+#             ] = mobile
+
+#             request.session[
+#                 "reg_otp"
+#             ] = otp
+            
+#             request.session["reg_otp_attempts"] = 0
+
+#             request.session[
+#                 "user_exists"
+#             ] = User.objects.filter(
+#                 username=mobile
+#             ).exists()
+
+#             request.session[
+#                 "login_next"
+#             ] = next_url
+
+#             stage = "otp"
+
+#             messages.success(
+#                 request,
+#                 "OTP sent successfully!"
+#             )
+
+#         # ----------------------------------------------------
+#         # VERIFY OTP
+#         # ----------------------------------------------------
+
+#         elif "verify_otp" in request.POST:
+
+#             entered = (
+#                 request.POST.get(
+#                     "otp"
+#                 )
+#                 or ""
+#             ).strip()
+
+#             real = str(
+#                 request.session.get(
+#                     "reg_otp",
+#                     ""
+#                 )
+#             )
+
+#             mobile = request.session.get(
+#                 "reg_mobile"
+#             )
+
+#             if not mobile or not real:
+
+#                 messages.error(
+#                     request,
+#                     "OTP session expired. "
+#                     "Please request a new OTP."
+#                 )
+
+#                 return redirect(
+#                     "register"
+#                 )
+
+#             if entered == real:
+
+#                 if request.session.get(
+#                     "user_exists"
+#                 ):
+
+#                     user = User.objects.get(
+#                         username=mobile
+#                     )
+
+#                 else:
+
+#                     user = User.objects.create_user(
+#                         username=mobile,
+#                         password=mobile,
+#                     )
+
+#                 login(
+#                     request,
+#                     user,
+#                 )
+
+#                 profile, created = (
+#                     Profile.objects.get_or_create(
+#                         user=user
+#                     )
+#                 )
+
+#                 profile.mobile = mobile
+#                 profile.save(
+#                     update_fields=[
+#                         "mobile"
+#                     ]
+#                 )
+
+#                 next_url = request.session.get(
+#                     "login_next"
+#                 )
+
+#                 for key in [
+#                     "reg_mobile",
+#                     "reg_otp",
+#                     "reg_otp_attempts",
+#                     "user_exists",
+#                     "login_next",
+#                 ]:
+
+#                     request.session.pop(
+#                         key,
+#                         None,
+#                     )
+
+#                 # Resume a pending Buy Now purchase first.
+#                 if request.session.get("pending_buy_now_product_id"):
+
+#                     if not (
+#                         (profile.full_name or "").strip()
+#                         and (profile.email or "").strip()
+#                     ):
+#                         return redirect("profile")
+
+#                     return redirect("resume_buy_now")
+
+#                 if next_url:
+#                     return redirect(next_url)
+
+#                 if (
+#                     profile.full_name
+#                     and profile.email
+#                 ):
+#                     return redirect("product_list")
+
+#                 return redirect("profile")
+#             else:
+
+#                 attempts = request.session.get(
+#                     "reg_otp_attempts", 0
+#                 )
+
+#                 attempts += 1
+
+#                 request.session["reg_otp_attempts"] = attempts
+
+#                 if attempts >= 3:
+
+#                     # Invalidate OTP and clear registration session.
+#                     for key in [
+#                         "reg_mobile",
+#                         "reg_otp",
+#                         "reg_otp_attempts",
+#                         "user_exists",
+#                         "login_next",
+#                     ]:
+#                         request.session.pop(key, None)
+
+#                     messages.error(
+#                         request,
+#                         "Maximum OTP attempts exceeded. Please login and try again."
+#                     )
+
+#                     return redirect("login")
+
+#                 remaining = 3 - attempts
+
+#                 messages.error(
+#                     request,
+#                     f"Invalid OTP. You have {remaining} attempts remaining."
+#                 )
+
+#                 stage = "otp"
+
+#     return render(
+#         request,
+#         "home/register.html",
+#         {
+#             "stage": stage,
+#             "next_url": next_url,
+#         },
+#     )
+
+
+
+def register(request):
     stage = "mobile"
 
     next_url = (
@@ -238,154 +466,70 @@ def register(request):
 
     if request.method == "POST":
 
-        # ----------------------------------------------------
         # SEND OTP
-        # ----------------------------------------------------
-
         if "send_otp" in request.POST:
-
-            mobile = (
-                request.POST.get(
-                    "mobile"
-                )
-                or ""
-            ).strip()
+            mobile = (request.POST.get("mobile") or "").strip()
 
             if not mobile:
+                messages.error(request, "Please enter your mobile number.")
+                return render(request, "home/register.html", {
+                    "stage": "mobile",
+                    "next_url": next_url,
+                })
 
-                messages.error(
-                    request,
-                    "Please enter your mobile number."
-                )
+            otp = send_otp(mobile)
 
-                return render(
-                    request,
-                    "home/register.html",
-                    {
-                        "stage": "mobile",
-                        "next_url": next_url,
-                    },
-                )
-
-            otp = send_otp(
-                mobile
-            )
-
-            request.session[
-                "reg_mobile"
-            ] = mobile
-
-            request.session[
-                "reg_otp"
-            ] = otp
-
-            request.session[
-                "user_exists"
-            ] = User.objects.filter(
-                username=mobile
-            ).exists()
-
-            request.session[
-                "login_next"
-            ] = next_url
+            request.session["reg_mobile"] = mobile
+            request.session["reg_otp"] = otp
+            request.session["reg_otp_attempts"] = 0
+            request.session["user_exists"] = User.objects.filter(username=mobile).exists()
+            request.session["login_next"] = next_url
 
             stage = "otp"
+            messages.success(request, "OTP sent successfully!")
 
-            messages.success(
-                request,
-                "OTP sent successfully!"
-            )
-
-        # ----------------------------------------------------
         # VERIFY OTP
-        # ----------------------------------------------------
-
         elif "verify_otp" in request.POST:
-
-            entered = (
-                request.POST.get(
-                    "otp"
-                )
-                or ""
-            ).strip()
-
-            real = str(
-                request.session.get(
-                    "reg_otp",
-                    ""
-                )
-            )
-
-            mobile = request.session.get(
-                "reg_mobile"
-            )
+            entered = (request.POST.get("otp") or "").strip()
+            real = str(request.session.get("reg_otp", ""))
+            mobile = request.session.get("reg_mobile")
 
             if not mobile or not real:
-
                 messages.error(
                     request,
-                    "OTP session expired. "
-                    "Please request a new OTP."
+                    "OTP session expired. Please request a new OTP."
                 )
-
-                return redirect(
-                    "register"
-                )
+                return redirect("register")
 
             if entered == real:
-
-                if request.session.get(
-                    "user_exists"
-                ):
-
-                    user = User.objects.get(
-                        username=mobile
-                    )
-
+                if request.session.get("user_exists"):
+                    user = User.objects.get(username=mobile)
                 else:
-
                     user = User.objects.create_user(
                         username=mobile,
                         password=mobile,
                     )
 
-                login(
-                    request,
-                    user,
-                )
+                login(request, user)
 
-                profile, created = (
-                    Profile.objects.get_or_create(
-                        user=user
-                    )
-                )
-
+                profile, created = Profile.objects.get_or_create(user=user)
                 profile.mobile = mobile
-                profile.save(
-                    update_fields=[
-                        "mobile"
-                    ]
-                )
+                profile.save(update_fields=["mobile"])
 
-                next_url = request.session.get(
-                    "login_next"
-                )
+                next_url = request.session.get("login_next")
 
+                # Clear OTP session data
                 for key in [
                     "reg_mobile",
                     "reg_otp",
+                    "reg_otp_attempts",
                     "user_exists",
                     "login_next",
                 ]:
+                    request.session.pop(key, None)
 
-                    request.session.pop(
-                        key,
-                        None,
-                    )
-
-                # Resume a pending Buy Now purchase first.
+                # Resume pending Buy Now purchase first
                 if request.session.get("pending_buy_now_product_id"):
-
                     if not (
                         (profile.full_name or "").strip()
                         and (profile.email or "").strip()
@@ -397,32 +541,44 @@ def register(request):
                 if next_url:
                     return redirect(next_url)
 
-                if (
-                    profile.full_name
-                    and profile.email
-                ):
+                if profile.full_name and profile.email:
                     return redirect("product_list")
 
                 return redirect("profile")
+
             else:
+                attempts = request.session.get("reg_otp_attempts", 0) + 1
+                request.session["reg_otp_attempts"] = attempts
+
+                if attempts >= 3:
+                    # Invalidate OTP and clear registration session
+                    for key in [
+                        "reg_mobile",
+                        "reg_otp",
+                        "reg_otp_attempts",
+                        "user_exists",
+                        "login_next",
+                    ]:
+                        request.session.pop(key, None)
+
+                    messages.error(
+                        request,
+                        "Maximum OTP attempts exceeded. Please login and try again."
+                    )
+                    return redirect("register")
+
+                remaining = 3 - attempts
 
                 messages.error(
                     request,
-                    "Invalid OTP."
+                    f"Invalid OTP. You have {remaining} attempts remaining."
                 )
-
                 stage = "otp"
 
-    return render(
-        request,
-        "home/register.html",
-        {
-            "stage": stage,
-            "next_url": next_url,
-        },
-    )
-
-
+    return render(request, "home/register.html", {
+        "stage": stage,
+        "next_url": next_url,
+    })
 
 
 

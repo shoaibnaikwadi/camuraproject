@@ -34,11 +34,11 @@ urlpatterns = [
     path("", views.home, name="home"),
 
     path(
-        "login/",
+        "loginold/",
         auth_views.LoginView.as_view(
             template_name="home/login.html"
         ),
-        name="login",
+        name="loginold",
     ),
 
     path(
