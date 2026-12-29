@@ -38,7 +38,7 @@ urlpatterns = [
         auth_views.LoginView.as_view(
             template_name="home/login.html"
         ),
-        name="loginold",
+        name="loginold", 
     ),
 
     path(
