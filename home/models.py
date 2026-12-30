@@ -366,7 +366,48 @@ class Order(models.Model):
         choices=ORDER_STATUS_CHOICES,
         default="Received",
     )
+    
+        # Stock management
     stock_deducted = models.BooleanField(default=False)
+
+    stock_restored = models.BooleanField(default=False)
+
+    stock_deduction_details = models.JSONField(
+        default=dict,
+        blank=True,
+    )
+
+    # Refund management
+    REFUND_STATUS_CHOICES = [
+        ("Not Required", "Not Required"),
+        ("Pending", "Pending"),
+        ("Processing", "Processing"),
+        ("Refunded", "Refunded"),
+        ("Failed", "Failed"),
+    ]
+
+    refund_status = models.CharField(
+        max_length=20,
+        choices=REFUND_STATUS_CHOICES,
+        default="Not Required",
+    )
+
+    refund_id = models.CharField(
+        max_length=100,
+        blank=True,
+    )
+
+    refund_amount = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        null=True,
+        blank=True,
+    )
+
+    refund_processed_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
 
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -754,3 +795,55 @@ class ProductVideo(models.Model):
 
     def __str__(self):
         return f"{self.product.name} - YouTube Video"
+
+
+
+
+
+
+class OrderStatusHistory(models.Model):
+
+    CHANGED_BY_CHOICES = [
+        ("customer", "Customer"),
+        ("admin", "Admin"),
+        ("system", "System"),
+    ]
+
+    order = models.ForeignKey(
+        Order,
+        on_delete=models.CASCADE,
+        related_name="status_history",
+    )
+
+    old_status = models.CharField(
+        max_length=20,
+        blank=True,
+    )
+
+    new_status = models.CharField(
+        max_length=20,
+        choices=Order.ORDER_STATUS_CHOICES,
+    )
+
+    changed_by = models.CharField(
+        max_length=20,
+        choices=CHANGED_BY_CHOICES,
+        default="system",
+    )
+
+    remarks = models.TextField(
+        blank=True,
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    class Meta:
+        ordering = ["created_at", "pk"]
+
+    def __str__(self):
+        return (
+            f"Order #{self.order_id}: "
+            f"{self.old_status} → {self.new_status}"
+        )

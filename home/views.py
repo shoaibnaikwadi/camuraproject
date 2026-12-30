@@ -22,11 +22,11 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
-from .stock import deduct_order_stock
-from affiliates.services import attach_referral_to_order
+from .stock import deduct_order_stock, restore_order_stock
 from .models import (
     Order,
     OrderItem,
+    OrderStatusHistory,
     CartItem,
     Product,
     CustomerProfile,
@@ -1868,16 +1868,204 @@ def process_buy_now(request, combo_id):
 
 
 
+# @csrf_exempt
+# @require_POST
+# def payment_success(request):
+#     razorpay_order_id = request.POST.get("razorpay_order_id")
+#     razorpay_payment_id = request.POST.get("razorpay_payment_id")
+#     razorpay_signature = request.POST.get("razorpay_signature")
+
+#     # --------------------------------------------------
+#     # 1. Check required Razorpay payment details
+#     # --------------------------------------------------
+#     if not all((
+#         razorpay_order_id,
+#         razorpay_payment_id,
+#         razorpay_signature,
+#     )):
+#         return render(
+#             request,
+#             "home/payment_failed.html",
+#             {"error": "Missing payment details."},
+#         )
+
+#     # --------------------------------------------------
+#     # 2. Verify signature and captured payment with Razorpay
+#     # --------------------------------------------------
+#     try:
+#         client = get_razorpay_client()
+
+#         client.utility.verify_payment_signature({
+#             "razorpay_order_id": razorpay_order_id,
+#             "razorpay_payment_id": razorpay_payment_id,
+#             "razorpay_signature": razorpay_signature,
+#         })
+
+#         # A valid signature alone does not prove the payment
+#         # has been captured.
+#         payment_info = client.payment.fetch(
+#             razorpay_payment_id
+#         )
+
+#         if payment_info.get("order_id") != razorpay_order_id:
+#             raise ValueError(
+#                 "Payment does not match the Razorpay order."
+#             )
+
+#         if payment_info.get("status") != "captured":
+#             return render(
+#                 request,
+#                 "home/payment_failed.html",
+#                 {
+#                     "error": (
+#                         "Payment has not been captured yet. "
+#                         "Please contact support if money was deducted."
+#                     )
+#                 },
+#             )
+
+#     except Exception:
+#         return render(
+#             request,
+#             "home/payment_failed.html",
+#             {
+#                 "error": (
+#                     "Payment verification failed. "
+#                     "Please contact support if money was deducted."
+#                 )
+#             },
+#         )
+
+#     # --------------------------------------------------
+#     # 3. Mark order as paid and deduct stock atomically
+#     # --------------------------------------------------
+#     stock_error = None
+
+#     try:
+#         with transaction.atomic():
+#             order = get_object_or_404(
+#                 Order.objects.select_for_update(),
+#                 razorpay_order_id=razorpay_order_id,
+#                 payment_method="online",
+#             )
+
+#             # Save payment information.
+#             if order.payment_status != "Paid":
+#                 order.payment_id = razorpay_payment_id
+#                 order.payment_status = "Paid"
+
+#                 order.save(
+#                     update_fields=[
+#                         "payment_id",
+#                         "payment_status",
+#                     ]
+#                 )
+
+#             # Deduct physical inventory only after payment verification.
+#             # deduct_order_stock() must handle combo components and
+#             # use order.stock_deducted to prevent repeat deductions.
+#             try:
+#                 deduct_order_stock(order)
+
+#             except ValidationError as exc:
+#                 # Payment is already captured. Keep the order marked
+#                 # as paid, but report the stock problem for resolution.
+#                 stock_error = "; ".join(exc.messages)
+
+#     except Order.DoesNotExist:
+#         return render(
+#             request,
+#             "home/payment_failed.html",
+#             {
+#                 "error": (
+#                     "The paid order could not be found. "
+#                     "Please contact support."
+#                 )
+#             },
+#         )
+
+#     # --------------------------------------------------
+#     # 4. Remove only purchased quantities from the cart
+#     # --------------------------------------------------
+#     # If stock deduction failed, preserve the cart for investigation.
+#     if order.user_id and not stock_error:
+#         purchased = {}
+
+#         for item in order.orderitem_set.all():
+#             if item.product_id:
+#                 purchased[item.product_id] = (
+#                     purchased.get(item.product_id, 0)
+#                     + item.quantity
+#                 )
+
+#         for product_id, quantity in purchased.items():
+#             cart_item = CartItem.objects.filter(
+#                 user=order.user,
+#                 product_id=product_id,
+#             ).first()
+
+#             if cart_item:
+#                 if cart_item.quantity <= quantity:
+#                     cart_item.delete()
+#                 else:
+#                     cart_item.quantity -= quantity
+#                     cart_item.save(update_fields=["quantity"])
+
+#     # --------------------------------------------------
+#     # 5. Clear checkout session details
+#     # --------------------------------------------------
+#     if request.user.is_authenticated:
+#         request.session.pop("selected_address_id", None)
+#         request.session.pop("buy_now_combo_id", None)
+#         request.session.pop("buy_now_product_id", None)
+#         request.session.pop("buy_now_quantity", None)
+#         request.session.pop("checkout_from", None)
+
+#     # --------------------------------------------------
+#     # 6. Show the correct result to the customer
+#     # --------------------------------------------------
+#     if stock_error:
+#         messages.warning(
+#             request,
+#             (
+#                 "Your payment was captured, but automatic stock "
+#                 "deduction failed. Please contact support before "
+#                 f"the order is fulfilled. Details: {stock_error}"
+#             ),
+#         )
+#     else:
+#         messages.success(
+#             request,
+#             "Payment successful. Your order is confirmed.",
+#         )
+
+#     if order.user_id:
+#         return redirect(
+#             "order_success",
+#             order_id=order.pk,
+#         )
+
+#     return render(
+#         request,
+#         "home/order_success.html",
+#         {"order": order},
+#     )
+
+
+
+
+
+
+
+
 @csrf_exempt
 @require_POST
 def payment_success(request):
+
     razorpay_order_id = request.POST.get("razorpay_order_id")
     razorpay_payment_id = request.POST.get("razorpay_payment_id")
     razorpay_signature = request.POST.get("razorpay_signature")
 
-    # --------------------------------------------------
-    # 1. Check required Razorpay payment details
-    # --------------------------------------------------
     if not all((
         razorpay_order_id,
         razorpay_payment_id,
@@ -1890,8 +2078,9 @@ def payment_success(request):
         )
 
     # --------------------------------------------------
-    # 2. Verify signature and captured payment with Razorpay
+    # 1. Verify Razorpay signature and captured payment
     # --------------------------------------------------
+
     try:
         client = get_razorpay_client()
 
@@ -1901,16 +2090,12 @@ def payment_success(request):
             "razorpay_signature": razorpay_signature,
         })
 
-        # A valid signature alone does not prove the payment
-        # has been captured.
         payment_info = client.payment.fetch(
             razorpay_payment_id
         )
 
         if payment_info.get("order_id") != razorpay_order_id:
-            raise ValueError(
-                "Payment does not match the Razorpay order."
-            )
+            raise ValueError("Payment does not match the Razorpay order.")
 
         if payment_info.get("status") != "captured":
             return render(
@@ -1937,40 +2122,60 @@ def payment_success(request):
         )
 
     # --------------------------------------------------
-    # 3. Mark order as paid and deduct stock atomically
+    # 2. Lock order and process payment
     # --------------------------------------------------
+
     stock_error = None
+    order_cancelled = False
 
     try:
         with transaction.atomic():
-            order = get_object_or_404(
-                Order.objects.select_for_update(),
-                razorpay_order_id=razorpay_order_id,
-                payment_method="online",
+
+            order = (
+                Order.objects
+                .select_for_update()
+                .get(
+                    razorpay_order_id=razorpay_order_id,
+                    payment_method="online",
+                )
             )
 
-            # Save payment information.
-            if order.payment_status != "Paid":
-                order.payment_id = razorpay_payment_id
-                order.payment_status = "Paid"
+            order_cancelled = (
+                order.order_status == "Cancelled"
+            )
 
-                order.save(
-                    update_fields=[
-                        "payment_id",
-                        "payment_status",
-                    ]
-                )
+            order.payment_id = razorpay_payment_id
+            order.payment_status = "Paid"
 
-            # Deduct physical inventory only after payment verification.
-            # deduct_order_stock() must handle combo components and
-            # use order.stock_deducted to prevent repeat deductions.
-            try:
-                deduct_order_stock(order)
+            update_fields = [
+                "payment_id",
+                "payment_status",
+            ]
 
-            except ValidationError as exc:
-                # Payment is already captured. Keep the order marked
-                # as paid, but report the stock problem for resolution.
-                stock_error = "; ".join(exc.messages)
+            # A captured payment for an already cancelled order
+            # must be refunded. Never deduct stock again.
+            if order_cancelled:
+
+                if order.refund_status == "Not Required":
+                    order.refund_status = "Pending"
+                    update_fields.append("refund_status")
+
+                if order.refund_amount is None:
+                    order.refund_amount = order.total_amount
+                    update_fields.append("refund_amount")
+
+                order.save(update_fields=update_fields)
+
+            else:
+
+                order.save(update_fields=update_fields)
+
+                # Deduct inventory only for active orders.
+                try:
+                    deduct_order_stock(order)
+
+                except ValidationError as exc:
+                    stock_error = "; ".join(exc.messages)
 
     except Order.DoesNotExist:
         return render(
@@ -1985,13 +2190,16 @@ def payment_success(request):
         )
 
     # --------------------------------------------------
-    # 4. Remove only purchased quantities from the cart
+    # 3. Remove purchased quantities from cart
     # --------------------------------------------------
-    # If stock deduction failed, preserve the cart for investigation.
-    if order.user_id and not stock_error:
+
+    # Never clear the cart for an order that was cancelled.
+    if order.user_id and not stock_error and not order_cancelled:
+
         purchased = {}
 
-        for item in order.orderitem_set.all():
+        for item in order.items.all():
+
             if item.product_id:
                 purchased[item.product_id] = (
                     purchased.get(item.product_id, 0)
@@ -1999,32 +2207,55 @@ def payment_success(request):
                 )
 
         for product_id, quantity in purchased.items():
+
             cart_item = CartItem.objects.filter(
                 user=order.user,
                 product_id=product_id,
             ).first()
 
             if cart_item:
+
                 if cart_item.quantity <= quantity:
                     cart_item.delete()
+
                 else:
                     cart_item.quantity -= quantity
-                    cart_item.save(update_fields=["quantity"])
+                    cart_item.save(
+                        update_fields=["quantity"]
+                    )
 
     # --------------------------------------------------
-    # 5. Clear checkout session details
+    # 4. Clear checkout session
     # --------------------------------------------------
+
     if request.user.is_authenticated:
-        request.session.pop("selected_address_id", None)
-        request.session.pop("buy_now_combo_id", None)
-        request.session.pop("buy_now_product_id", None)
-        request.session.pop("buy_now_quantity", None)
-        request.session.pop("checkout_from", None)
+
+        for key in [
+            "selected_address_id",
+            "buy_now_combo_id",
+            "buy_now_product_id",
+            "buy_now_quantity",
+            "checkout_from",
+        ]:
+            request.session.pop(key, None)
 
     # --------------------------------------------------
-    # 6. Show the correct result to the customer
+    # 5. Customer messages
     # --------------------------------------------------
-    if stock_error:
+
+    if order_cancelled:
+
+        messages.warning(
+            request,
+            (
+                "Payment was captured for your cancelled order. "
+                "Your refund is pending processing. "
+                "Please contact support if you need assistance."
+            ),
+        )
+
+    elif stock_error:
+
         messages.warning(
             request,
             (
@@ -2033,7 +2264,9 @@ def payment_success(request):
                 f"the order is fulfilled. Details: {stock_error}"
             ),
         )
+
     else:
+
         messages.success(
             request,
             "Payment successful. Your order is confirmed.",
@@ -2050,6 +2283,10 @@ def payment_success(request):
         "home/order_success.html",
         {"order": order},
     )
+
+
+
+
 
 # ============================================================
 # COD PAYMENT
@@ -2159,7 +2396,9 @@ def order_success(request, order_id):
 
     order_items = []
 
-    for item in OrderItem.objects.filter(order=order).select_related("product"):
+    for item in OrderItem.objects.filter(
+        order=order
+    ).select_related("product"):
 
         unit_price = Decimal(str(item.price))
         quantity = item.quantity
@@ -2168,11 +2407,19 @@ def order_success(request, order_id):
         order_items.append({
             "product_name": (
                 item.product_name
-                or (item.product.name if item.product_id else "Product")
+                or (
+                    item.product.name
+                    if item.product_id
+                    else "Product"
+                )
             ),
             "sku": (
                 item.product_sku
-                or (item.product.sku if item.product_id else "")
+                or (
+                    item.product.sku
+                    if item.product_id
+                    else ""
+                )
             ),
             "product_type": (
                 details.get("product_type", "")
@@ -2195,8 +2442,14 @@ def order_success(request, order_id):
         {
             "order": order,
             "order_items": order_items,
+            "status_history": order.status_history.all(),
+            "can_cancel": order.order_status in [
+                "Received",
+                "Processing",
+            ],
         },
     )
+
 
 # ============================================================
 # MY ORDERS
@@ -2204,15 +2457,273 @@ def order_success(request, order_id):
 
 @login_required
 def my_orders(request):
-    orders = Order.objects.filter(
-        user=request.user,
-    ).order_by("-created_at")
+    orders = (
+        Order.objects
+        .filter(user=request.user)
+        .prefetch_related("status_history")
+        .order_by("-created_at")
+    )
 
     return render(
         request,
         "home/my_orders.html",
         {"orders": orders},
     )
+
+
+
+# @login_required
+# def order_success(request, order_id):
+#     order = get_object_or_404(
+#         Order,
+#         pk=order_id,
+#         user=request.user,
+#     )
+
+#     order_items = []
+
+#     for item in OrderItem.objects.filter(order=order).select_related("product"):
+
+#         unit_price = Decimal(str(item.price))
+#         quantity = item.quantity
+#         details = item.product_details or {}
+
+#         order_items.append({
+#             "product_name": (
+#                 item.product_name
+#                 or (item.product.name if item.product_id else "Product")
+#             ),
+#             "sku": (
+#                 item.product_sku
+#                 or (item.product.sku if item.product_id else "")
+#             ),
+#             "product_type": (
+#                 details.get("product_type", "")
+#                 if isinstance(details, dict)
+#                 else ""
+#             ),
+#             "quantity": quantity,
+#             "unit_price": unit_price,
+#             "subtotal": unit_price * quantity,
+#             "image": (
+#                 item.product.main_image.url
+#                 if item.product_id and item.product.main_image
+#                 else ""
+#             ),
+#         })
+
+#     return render(
+#         request,
+#         "home/order_success.html",
+#         {
+#             "order": order,
+#             "order_items": order_items,
+#             "status_history": order.status_history.all(),
+#             "can_cancel": order.order_status in [
+#                 "Received",
+#                 "Processing",
+#             ],
+#         },
+#     )
+
+# # ============================================================
+# # MY ORDERS
+# # ============================================================
+
+# @login_required
+# def my_orders(request):
+#     orders = Order.objects.filter(
+#         user=request.user,
+#     ).order_by("-created_at")
+
+#     return render(
+#         request,
+#         "home/my_orders.html",
+#         {"orders": orders},
+#     )
+
+
+# ============================================================
+# CANCEL ORDERS
+# ============================================================
+
+# @login_required
+# @require_POST
+# def cancel_order(request, order_id):
+
+#     with transaction.atomic():
+
+#         order = get_object_or_404(
+#             Order.objects.select_for_update(),
+#             pk=order_id,
+#             user=request.user,
+#         )
+
+#         allowed_statuses = [
+#             "Received",
+#             "Processing",
+#             "Shipped",
+#         ]
+
+#         if order.order_status not in allowed_statuses:
+
+#             messages.error(
+#                 request,
+#                 "This order can no longer be cancelled."
+#             )
+
+#             return redirect(
+#                 "order_success",
+#                 order_id=order.pk,
+#             )
+
+#         old_status = order.order_status
+
+#         order.order_status = "Cancelled"
+
+#         order.save(
+#             update_fields=["order_status"]
+#         )
+
+#         OrderStatusHistory.objects.create(
+#             order=order,
+#             old_status=old_status,
+#             new_status="Cancelled",
+#             changed_by="customer",
+#             remarks="Order cancelled by customer.",
+#         )
+
+#     messages.success(
+#         request,
+#         f"Order #{order.pk} has been cancelled successfully."
+#     )
+
+#     return redirect(
+#         "order_success",
+#         order_id=order.pk,
+#     )
+
+
+
+
+
+@login_required
+@require_POST
+def cancel_order(request, order_id):
+
+    try:
+
+        with transaction.atomic():
+
+            order = get_object_or_404(
+                Order.objects.select_for_update(),
+                pk=order_id,
+                user=request.user,
+            )
+
+            # Customer cancellation is allowed only before shipping.
+            allowed_statuses = [
+                "Received",
+                "Processing",
+            ]
+
+            if order.order_status not in allowed_statuses:
+
+                messages.error(
+                    request,
+                    "This order can no longer be cancelled."
+                )
+
+                return redirect(
+                    "order_success",
+                    order_id=order.pk,
+                )
+
+            # Older orders may not have a stock allocation snapshot.
+            # Do not guess the quantities to restore.
+            if (
+                order.stock_deducted
+                and not order.stock_restored
+                and not order.stock_deduction_details
+            ):
+
+                messages.error(
+                    request,
+                    (
+                        "This order requires manual inventory "
+                        "verification before cancellation. "
+                        "Please contact support."
+                    ),
+                )
+
+                return redirect(
+                    "order_success",
+                    order_id=order.pk,
+                )
+
+            old_status = order.order_status
+
+            order.order_status = "Cancelled"
+
+            order.save(
+                update_fields=["order_status"]
+            )
+
+            # Restore exactly the quantities deducted.
+            if order.stock_deducted and not order.stock_restored:
+
+                restore_order_stock(order)
+
+            # Paid online orders require a refund.
+            if (
+                order.payment_method == "online"
+                and order.payment_status == "Paid"
+            ):
+
+                order.refund_status = "Pending"
+                order.refund_amount = order.total_amount
+
+                order.save(
+                    update_fields=[
+                        "refund_status",
+                        "refund_amount",
+                    ]
+                )
+
+            OrderStatusHistory.objects.create(
+                order=order,
+                old_status=old_status,
+                new_status="Cancelled",
+                changed_by="customer",
+                remarks="Order cancelled by customer.",
+            )
+
+    except ValidationError as exc:
+
+        messages.error(
+            request,
+            (
+                "Cancellation could not be completed because "
+                "inventory restoration failed: "
+                + "; ".join(exc.messages)
+            ),
+        )
+
+        return redirect(
+            "order_success",
+            order_id=order_id,
+        )
+
+    messages.success(
+        request,
+        f"Order #{order.pk} has been cancelled successfully."
+    )
+
+    return redirect(
+        "order_success",
+        order_id=order.pk,
+    )
+
 
 
 # ============================================================
@@ -3160,6 +3671,101 @@ def admin_orders(request):
     
 
 
+# @login_required
+# @require_POST
+# def update_order_status(request, order_id):
+
+#     if not request.user.is_superuser:
+#         return redirect("home")
+
+#     order = get_object_or_404(
+#         Order,
+#         id=order_id
+#     )
+
+#     new_status = request.POST.get("order_status")
+
+#     valid_statuses = dict(
+#         Order.ORDER_STATUS_CHOICES
+#     )
+
+#     if new_status not in valid_statuses:
+#         messages.error(
+#             request,
+#             "Invalid order status."
+#         )
+
+#         return redirect("admin_orders")
+
+#     order.order_status = new_status
+#     order.save(
+#         update_fields=["order_status"]
+#     )
+
+#     messages.success(
+#         request,
+#         f"Order #{order.id} status updated to {new_status}."
+#     )
+
+#     return redirect("admin_orders")
+
+
+
+# @login_required
+# @require_POST
+# def update_order_status(request, order_id):
+
+#     if not request.user.is_superuser:
+#         return redirect("home")
+
+#     with transaction.atomic():
+
+#         order = get_object_or_404(
+#             Order.objects.select_for_update(),
+#             id=order_id,
+#         )
+
+#         new_status = request.POST.get("order_status")
+
+#         valid_statuses = dict(
+#             Order.ORDER_STATUS_CHOICES
+#         )
+
+#         if new_status not in valid_statuses:
+#             messages.error(
+#                 request,
+#                 "Invalid order status."
+#             )
+#             return redirect("admin_orders")
+
+#         old_status = order.order_status
+
+#         if old_status != new_status:
+
+#             order.order_status = new_status
+
+#             order.save(
+#                 update_fields=["order_status"]
+#             )
+
+#             OrderStatusHistory.objects.create(
+#                 order=order,
+#                 old_status=old_status,
+#                 new_status=new_status,
+#                 changed_by="admin",
+#                 remarks="Status updated by administrator.",
+#             )
+
+#     messages.success(
+#         request,
+#         f"Order #{order.id} status updated to {new_status}."
+#     )
+
+#     return redirect("admin_orders")
+
+
+
+
 @login_required
 @require_POST
 def update_order_status(request, order_id):
@@ -3167,29 +3773,137 @@ def update_order_status(request, order_id):
     if not request.user.is_superuser:
         return redirect("home")
 
-    order = get_object_or_404(
-        Order,
-        id=order_id
-    )
+    try:
 
-    new_status = request.POST.get("order_status")
+        with transaction.atomic():
 
-    valid_statuses = dict(
-        Order.ORDER_STATUS_CHOICES
-    )
+            order = get_object_or_404(
+                Order.objects.select_for_update(),
+                id=order_id,
+            )
 
-    if new_status not in valid_statuses:
+            new_status = request.POST.get("order_status")
+
+            valid_statuses = dict(
+                Order.ORDER_STATUS_CHOICES
+            )
+
+            if new_status not in valid_statuses:
+                messages.error(
+                    request,
+                    "Invalid order status."
+                )
+                return redirect("admin_orders")
+
+            old_status = order.order_status
+
+            if old_status == new_status:
+                messages.info(
+                    request,
+                    "Order already has this status."
+                )
+                return redirect("admin_orders")
+
+            # ------------------------------------------------
+            # ADMIN CANCELLATION
+            # ------------------------------------------------
+
+            if new_status == "Cancelled":
+
+                allowed_statuses = [
+                    "Received",
+                    "Processing",
+                    "Shipped",
+                ]
+
+                if old_status not in allowed_statuses:
+                    messages.error(
+                        request,
+                        "This order cannot be cancelled in its current status."
+                    )
+                    return redirect("admin_orders")
+
+                if (
+                    order.stock_deducted
+                    and not order.stock_restored
+                    and not order.stock_deduction_details
+                ):
+                    messages.error(
+                        request,
+                        (
+                            "Cancellation blocked: stock deduction "
+                            "details are missing. Verify inventory manually."
+                        ),
+                    )
+                    return redirect("admin_orders")
+
+                order.order_status = "Cancelled"
+
+                order.save(
+                    update_fields=["order_status"]
+                )
+
+                if (
+                    order.stock_deducted
+                    and not order.stock_restored
+                ):
+                    restore_order_stock(order)
+
+                if (
+                    order.payment_method == "online"
+                    and order.payment_status == "Paid"
+                ):
+                    order.refund_status = "Pending"
+                    order.refund_amount = order.total_amount
+
+                    order.save(
+                        update_fields=[
+                            "refund_status",
+                            "refund_amount",
+                        ]
+                    )
+
+                remarks = "Order cancelled by administrator."
+
+            else:
+
+                # Do not allow an already cancelled order
+                # to be reopened through this status form.
+                if old_status == "Cancelled":
+                    messages.error(
+                        request,
+                        "A cancelled order cannot be reopened here."
+                    )
+                    return redirect("admin_orders")
+
+                order.order_status = new_status
+
+                order.save(
+                    update_fields=["order_status"]
+                )
+
+                remarks = "Status updated by administrator."
+
+            OrderStatusHistory.objects.create(
+                order=order,
+                old_status=old_status,
+                new_status=new_status,
+                changed_by="admin",
+                remarks=remarks,
+            )
+
+    except ValidationError as exc:
+
         messages.error(
             request,
-            "Invalid order status."
+            (
+                "Order status was not changed because stock "
+                "restoration failed: "
+                + "; ".join(exc.messages)
+            ),
         )
 
         return redirect("admin_orders")
-
-    order.order_status = new_status
-    order.save(
-        update_fields=["order_status"]
-    )
 
     messages.success(
         request,
@@ -3197,11 +3911,6 @@ def update_order_status(request, order_id):
     )
 
     return redirect("admin_orders")
-
-
-
-
-
 
 
 
