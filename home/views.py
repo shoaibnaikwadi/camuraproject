@@ -3627,6 +3627,45 @@ def booking_list(request):
 
     
     
+# @login_required
+# def admin_orders(request):
+#     if not request.user.is_superuser:
+#         return redirect("home")
+
+#     status = request.GET.get("status", "all")
+
+#     orders = (
+#         Order.objects
+#         .select_related("user", "profile")
+#         .prefetch_related("items")
+#         .order_by("-created_at")
+#     )
+
+#     if status != "all":
+#         orders = orders.filter(order_status=status)
+
+#     status_counts = {
+#         "all": Order.objects.count(),
+#         "Received": Order.objects.filter(order_status="Received").count(),
+#         "Processing": Order.objects.filter(order_status="Processing").count(),
+#         "Shipped": Order.objects.filter(order_status="Shipped").count(),
+#         "Delivered": Order.objects.filter(order_status="Delivered").count(),
+#         "Cancelled": Order.objects.filter(order_status="Cancelled").count(),
+#     }
+
+#     return render(
+#         request,
+#         "home/admin_orders.html",
+#         {
+#             "orders": orders,
+#             "order_status_choices": Order.ORDER_STATUS_CHOICES,
+#             "status": status,
+#             "status_counts": status_counts,
+#         }
+#     )    
+    
+    
+
 @login_required
 def admin_orders(request):
     if not request.user.is_superuser:
@@ -3634,24 +3673,66 @@ def admin_orders(request):
 
     status = request.GET.get("status", "all")
 
+    # ----------------------------------------------------
+    # ORDERS QUERYSET
+    # ----------------------------------------------------
+
     orders = (
         Order.objects
-        .select_related("user", "profile")
-        .prefetch_related("items")
+        .select_related(
+            "user",
+            "profile",
+        )
+        .prefetch_related(
+            "items",
+            "status_history",
+        )
         .order_by("-created_at")
     )
 
+    # ----------------------------------------------------
+    # STATUS FILTER
+    # ----------------------------------------------------
+
+    valid_statuses = dict(Order.ORDER_STATUS_CHOICES)
+
     if status != "all":
-        orders = orders.filter(order_status=status)
+        if status in valid_statuses:
+            orders = orders.filter(order_status=status)
+        else:
+            status = "all"
+
+    # ----------------------------------------------------
+    # STATUS COUNTS
+    # ----------------------------------------------------
 
     status_counts = {
         "all": Order.objects.count(),
-        "Received": Order.objects.filter(order_status="Received").count(),
-        "Processing": Order.objects.filter(order_status="Processing").count(),
-        "Shipped": Order.objects.filter(order_status="Shipped").count(),
-        "Delivered": Order.objects.filter(order_status="Delivered").count(),
-        "Cancelled": Order.objects.filter(order_status="Cancelled").count(),
+
+        "Received": Order.objects.filter(
+            order_status="Received"
+        ).count(),
+
+        "Processing": Order.objects.filter(
+            order_status="Processing"
+        ).count(),
+
+        "Shipped": Order.objects.filter(
+            order_status="Shipped"
+        ).count(),
+
+        "Delivered": Order.objects.filter(
+            order_status="Delivered"
+        ).count(),
+
+        "Cancelled": Order.objects.filter(
+            order_status="Cancelled"
+        ).count(),
     }
+
+    # ----------------------------------------------------
+    # RENDER
+    # ----------------------------------------------------
 
     return render(
         request,
@@ -3662,10 +3743,8 @@ def admin_orders(request):
             "status": status,
             "status_counts": status_counts,
         }
-    )    
-    
-    
-    
+    )
+  
     
     
     
