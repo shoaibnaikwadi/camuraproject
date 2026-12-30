@@ -2801,7 +2801,18 @@ from .models import Profile
 #         {"profile": profile_obj},
 #     )
 
-
+@login_required
+def account_dashboard(request):
+    return render(
+        request,
+        "home/account_dashboard.html",
+        {
+            "account_name": (
+                request.user.first_name
+                or request.user.username
+            ),
+        },
+    )
 
 
 

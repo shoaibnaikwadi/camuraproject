@@ -1,0 +1,254 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.account-dashboard {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 12px 0 35px;
+}
+
+.account-welcome {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: #fff;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 22px;
+}
+
+.account-welcome h2 {
+    font-size: 23px;
+    font-weight: 750;
+    margin-bottom: 6px;
+}
+
+.account-welcome p {
+    margin: 0;
+    opacity: .85;
+    font-size: 14px;
+}
+
+.account-section-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 23px 0 12px;
+    color: #172033;
+}
+
+.account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.account-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 88px;
+    padding: 15px;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    background: #fff;
+    color: #172033;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.account-card:hover {
+    border-color: #2563eb;
+    transform: translateY(-2px);
+    color: #172033;
+    box-shadow: 0 7px 20px rgba(15,23,42,.06);
+}
+
+.account-card-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #eff4ff;
+    color: #2457bd;
+    font-size: 20px;
+}
+
+.account-card h6 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 4px;
+}
+
+.account-card small {
+    display: block;
+    font-size: 11px;
+    color: #778196;
+    line-height: 1.4;
+}
+
+.account-card-arrow {
+    margin-left: auto;
+    color: #a0a8b7;
+    font-size: 14px;
+}
+
+.account-logout {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px;
+    margin-top: 22px;
+    border: 1px solid #fee2e2;
+    border-radius: 14px;
+    background: #fff;
+    color: #dc2626;
+    font-weight: 700;
+    text-align: left;
+}
+
+@media (max-width: 420px) {
+    .account-dashboard {
+        padding-top: 5px;
+    }
+
+    .account-welcome {
+        padding: 21px;
+    }
+
+    .account-card {
+        padding: 12px 10px;
+        gap: 9px;
+    }
+
+    .account-card-icon {
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+        font-size: 17px;
+    }
+
+    .account-card h6 {
+        font-size: 12px;
+    }
+
+    .account-card small {
+        font-size: 10px;
+    }
+}
+</style>
+
+<div class="container">
+    <div class="account-dashboard">
+
+        <div class="account-welcome">
+            <h2>Hello, {{ account_name }}!</h2>
+            <p>Welcome to your Camura account. Manage your orders, services and personal details here.</p>
+        </div>
+
+        <h5 class="account-section-title">My Account</h5>
+
+        <div class="account-grid">
+
+            <a href="{% url 'profile' %}" class="account-card">
+                <div class="account-card-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+                <div>
+                    <h6>My Profile</h6>
+                    <small>Personal details</small>
+                </div>
+                <i class="bi bi-chevron-right account-card-arrow"></i>
+            </a>
+
+            <a href="{% url 'address_list' %}" class="account-card">
+                <div class="account-card-icon">
+                    <i class="bi bi-geo-alt"></i>
+                </div>
+                <div>
+                    <h6>Saved Addresses</h6>
+                    <small>Manage addresses</small>
+                </div>
+                <i class="bi bi-chevron-right account-card-arrow"></i>
+            </a>
+
+            <a href="{% url 'my_orders' %}" class="account-card">
+                <div class="account-card-icon">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+                <div>
+                    <h6>My Orders</h6>
+                    <small>Track and manage orders</small>
+                </div>
+                <i class="bi bi-chevron-right account-card-arrow"></i>
+            </a>
+
+            <a href="{% url 'my_bookings' %}" class="account-card">
+                <div class="account-card-icon">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+                <div>
+                    <h6>My Bookings</h6>
+                    <small>CCTV service history</small>
+                </div>
+                <i class="bi bi-chevron-right account-card-arrow"></i>
+            </a>
+
+        </div>
+
+        <h5 class="account-section-title">More Services</h5>
+
+        <div class="account-grid">
+
+            <a href="{% url 'affiliate:dashboard' %}" class="account-card">
+                <div class="account-card-icon">
+                    <i class="bi bi-wallet2"></i>
+                </div>
+                <div>
+                    <h6>Affiliate Dashboard</h6>
+                    <small>Referrals and commissions</small>
+                </div>
+                <i class="bi bi-chevron-right account-card-arrow"></i>
+            </a>
+
+            <a href="{% url 'contact' %}" class="account-card">
+                <div class="account-card-icon">
+                    <i class="bi bi-headset"></i>
+                </div>
+                <div>
+                    <h6>Help & Support</h6>
+                    <small>Contact Camura</small>
+                </div>
+                <i class="bi bi-chevron-right account-card-arrow"></i>
+            </a>
+
+            <a href="{% url 'profile' %}?edit=1" class="account-card">
+                <div class="account-card-icon">
+                    <i class="bi bi-gear"></i>
+                </div>
+                <div>
+                    <h6>Account Settings</h6>
+                    <small>Edit personal information</small>
+                </div>
+                <i class="bi bi-chevron-right account-card-arrow"></i>
+            </a>
+
+        </div>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="account-logout">
+                <i class="bi bi-box-arrow-right fs-5"></i>
+                Logout
+                <i class="bi bi-chevron-right ms-auto"></i>
+            </button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

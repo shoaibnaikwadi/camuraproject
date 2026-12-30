@@ -1265,8 +1265,8 @@
     </a>
 
     {% if user.is_authenticated %}
-    <a href="{% url 'profile' %}"
-       class="mobile-bottom-item {% if request.resolver_match.url_name == 'profile' %}active{% endif %}">
+    <a href="{% url 'account_dashboard' %}"
+       class="mobile-bottom-item {% if request.resolver_match.url_name == 'account_dashboard' %}active{% endif %}">
         <i class="bi bi-person-circle"></i>
         <span>Account</span>
     </a>

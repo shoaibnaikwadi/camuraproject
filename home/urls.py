@@ -181,7 +181,13 @@ urlpatterns = [
     # =========================================================
     # USER PROFILE & ADDRESSES
     # =========================================================
-
+    path(
+        "account/",
+        views.account_dashboard,
+        name="account_dashboard",
+    ),
+    
+    
     path(
         "profile/",
         views.profile,
