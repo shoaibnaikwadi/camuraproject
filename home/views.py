@@ -1874,6 +1874,12 @@ def process_buy_now(request, combo_id):
             "amount": total,
             "amount_paise": amount_paise,
             "payment_id": payment["id"],
+            
+            # COD is available only for active PIN codes.
+            "cod_available": CODAllowedPincode.objects.filter(
+                pincode=profile.pincode.strip(),
+                is_active=True,
+            ).exists(),
         },
     )
 # ============================================================
