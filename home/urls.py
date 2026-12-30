@@ -7,7 +7,7 @@ from django.views.generic import TemplateView
 
 from . import views
 from django.contrib.sitemaps.views import sitemap
-
+from django.shortcuts import render
 from home.sitemaps import (
     StaticViewSitemap,
     ProductSitemap,
@@ -383,7 +383,19 @@ if settings.DEBUG:
         document_root=settings.MEDIA_ROOT,
     )
 
+# ============================================================
+# CUSTOM ERROR PAGES
+# ============================================================
 
+def custom_404(request, exception):
+    return render(
+        request,
+        "404.html",
+        status=404,
+    )
+
+
+handler404 = "camuraproject.urls.custom_404"
 
 
     
