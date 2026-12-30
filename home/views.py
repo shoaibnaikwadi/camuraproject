@@ -23,6 +23,7 @@ from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from .stock import deduct_order_stock, restore_order_stock
+from affiliates.services import attach_referral_to_order
 from .models import (
     Order,
     OrderItem,
@@ -41,6 +42,10 @@ from .forms import (
     ServiceBookingForm,
     CCTVEngineerForm,
 )
+
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 # ============================================================
@@ -1564,6 +1569,8 @@ def cart_checkout(request):
         return redirect("cart")
 
     except Exception:
+        
+        logger.exception("CART CHECKOUT FAILED | User ID: %s", request.user.pk,)
         # Log the actual exception in your server logs when debugging.
         messages.error(
             request,
