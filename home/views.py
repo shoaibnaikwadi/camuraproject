@@ -35,6 +35,8 @@ from .models import (
     ServiceBooking,
     CCTVEngineer,
     JobOpening,
+    CODAllowedPincode,
+
 )
 
 from .forms import (
@@ -1589,6 +1591,12 @@ def cart_checkout(request):
             "amount": total,
             "amount_paise": amount_paise,
             "payment_id": payment["id"],
+            
+            # COD is available only for active PIN codes.
+            "cod_available": CODAllowedPincode.objects.filter(
+                pincode=profile.pincode.strip(),
+                is_active=True,
+            ).exists(),
         },
     )
 
@@ -2308,6 +2316,79 @@ from django.db import transaction
 # Keep your existing imports for Order and get_cart_items.
 
 
+# @login_required
+# @require_POST
+# def cod_payment(request):
+#     order_id = request.POST.get("order_id")
+
+#     if not order_id:
+#         messages.error(
+#             request,
+#             "Order ID is missing. Please try checkout again."
+#         )
+#         return redirect("cart")
+
+#     # Find the existing order belonging to the logged-in customer.
+#     order = get_object_or_404(
+#         Order,
+#         pk=order_id,
+#         user=request.user,
+#     )
+
+#     # Find the actual Cash on Delivery value defined in your model.
+#     payment_field = Order._meta.get_field("payment_method")
+#     cod_value = None
+
+#     for value, label in payment_field.choices:
+#         value_text = str(value).strip().lower().replace("_", " ").replace("-", " ")
+#         label_text = str(label).strip().lower()
+
+#         if (
+#             value_text in {"cod", "cash", "cash on delivery"}
+#             or label_text in {"cod", "cash on delivery"}
+#             or "cash on delivery" in label_text
+#         ):
+#             cod_value = value
+#             break
+
+#     if cod_value is None:
+#         messages.error(
+#             request,
+#             "Cash on Delivery is not configured in your Order model. "
+#             "Please check the payment_method choices."
+#         )
+#         return redirect("cart")
+
+#     # An order already exists because cart_checkout created it.
+#     # Update its payment method instead of creating a duplicate.
+#     with transaction.atomic():
+#         order = Order.objects.select_for_update().get(
+#             pk=order.pk,
+#             user=request.user,
+#         )
+
+#         order.payment_method = cod_value
+
+#         # Keep payment_status as Pending for COD.
+#         # The customer pays when the order is delivered.
+#         order.save(update_fields=["payment_method"])
+        
+#         attach_referral_to_order(request, order)
+
+
+#         # Clear the cart only after the COD order is saved.
+#         for cart_item in get_cart_items(request.user):
+#             cart_item.delete()
+
+#     messages.success(
+#         request,
+#         f"Your Cash on Delivery order {order.pk} has been placed successfully."
+#     )
+#     deduct_order_stock(order)
+    
+
+#     return redirect("order_success", order_id=order.pk)
+
 @login_required
 @require_POST
 def cod_payment(request):
@@ -2320,19 +2401,53 @@ def cod_payment(request):
         )
         return redirect("cart")
 
-    # Find the existing order belonging to the logged-in customer.
     order = get_object_or_404(
-        Order,
+        Order.objects.select_related("profile"),
         pk=order_id,
         user=request.user,
     )
 
-    # Find the actual Cash on Delivery value defined in your model.
+    # --------------------------------------------------
+    # VERIFY COD PIN CODE
+    # --------------------------------------------------
+
+    if not order.profile or not order.profile.pincode:
+        messages.error(
+            request,
+            "Delivery PIN code is missing. Please select your address again."
+        )
+        return redirect("cart")
+
+    delivery_pincode = order.profile.pincode.strip()
+
+    cod_allowed = CODAllowedPincode.objects.filter(
+        pincode=delivery_pincode,
+        is_active=True,
+    ).exists()
+
+    if not cod_allowed:
+        messages.error(
+            request,
+            "Cash on Delivery is not available for your delivery PIN code. "
+            "Please choose online payment."
+        )
+        return redirect("cart")
+
+    # --------------------------------------------------
+    # FIND COD PAYMENT METHOD
+    # --------------------------------------------------
+
     payment_field = Order._meta.get_field("payment_method")
     cod_value = None
 
     for value, label in payment_field.choices:
-        value_text = str(value).strip().lower().replace("_", " ").replace("-", " ")
+        value_text = (
+            str(value)
+            .strip()
+            .lower()
+            .replace("_", " ")
+            .replace("-", " ")
+        )
         label_text = str(label).strip().lower()
 
         if (
@@ -2346,29 +2461,45 @@ def cod_payment(request):
     if cod_value is None:
         messages.error(
             request,
-            "Cash on Delivery is not configured in your Order model. "
-            "Please check the payment_method choices."
+            "Cash on Delivery is not configured in your Order model."
         )
         return redirect("cart")
 
-    # An order already exists because cart_checkout created it.
-    # Update its payment method instead of creating a duplicate.
+    # --------------------------------------------------
+    # UPDATE EXISTING ORDER
+    # --------------------------------------------------
+
     with transaction.atomic():
-        order = Order.objects.select_for_update().get(
+
+        order = Order.objects.select_for_update().select_related(
+            "profile"
+        ).get(
             pk=order.pk,
             user=request.user,
         )
 
+        # Check again immediately before changing the order.
+        if (
+            not order.profile
+            or not CODAllowedPincode.objects.filter(
+                pincode=order.profile.pincode.strip(),
+                is_active=True,
+            ).exists()
+        ):
+            messages.error(
+                request,
+                "Cash on Delivery is not available for this PIN code."
+            )
+            return redirect("cart")
+
         order.payment_method = cod_value
 
-        # Keep payment_status as Pending for COD.
-        # The customer pays when the order is delivered.
+        # Customer pays on delivery.
         order.save(update_fields=["payment_method"])
-        
+
         attach_referral_to_order(request, order)
 
-
-        # Clear the cart only after the COD order is saved.
+        # Clear cart only after successful COD validation and saving.
         for cart_item in get_cart_items(request.user):
             cart_item.delete()
 
@@ -2376,12 +2507,10 @@ def cod_payment(request):
         request,
         f"Your Cash on Delivery order {order.pk} has been placed successfully."
     )
+
     deduct_order_stock(order)
-    
 
     return redirect("order_success", order_id=order.pk)
-
-
 # ============================================================
 # ORDER SUCCESS
 # ============================================================

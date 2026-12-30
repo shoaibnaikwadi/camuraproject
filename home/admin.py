@@ -15,6 +15,8 @@ from .models import (
     JobOpening,
     ProductReview,
     Banner,
+    CODAllowedPincode,
+
 
 )
 
@@ -800,3 +802,24 @@ class BannerAdmin(admin.ModelAdmin):
             },
         ),
     )
+
+
+
+
+
+@admin.register(CODAllowedPincode)
+class CODAllowedPincodeAdmin(admin.ModelAdmin):
+    list_display = (
+        "pincode",
+        "is_active",
+        "notes",
+        "created_at",
+    )
+
+    list_filter = ("is_active",)
+
+    search_fields = ("pincode", "notes")
+
+    list_editable = ("is_active",)
+
+    ordering = ("pincode",)

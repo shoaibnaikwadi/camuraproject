@@ -79,11 +79,16 @@ Payment | Camura.in
 
                     </div>
 
+                    {% if cod_available %}
                     <div class="text-center my-4">
                         <span class="text-muted fw-bold">OR</span>
                     </div>
+                    {% endif %}
 
                     <!-- Cash on Delivery -->
+
+                    {% if cod_available %}
+
                     <div class="payment-option cod-option">
 
                         <h5 class="fw-bold">
@@ -95,24 +100,37 @@ Payment | Camura.in
                             Pay when your order is delivered.
                         </p>
 
-                        <form action="{% url 'cod_payment' %}"
-                              method="POST">
+                        <form action="{% url 'cod_payment' %}" method="POST">
 
                             {% csrf_token %}
 
                             <input type="hidden"
-                                   name="order_id"
-                                   value="{{ order.id }}">
+                                name="order_id"
+                                value="{{ order.id }}">
 
                             <button type="submit"
-                                    class="btn btn-warning btn-lg w-100 fw-bold">
-                                <i class="bi bi-cash-stack me-2"></i>
-                                Place Order with COD
+                                class="btn btn-warning btn-lg w-100 fw-bold">
+
+                            <i class="bi bi-cash-stack me-2"></i>
+                            Place Order with COD
+
                             </button>
 
                         </form>
 
                     </div>
+
+                    {% else %}
+
+                    <div class="alert alert-info mt-4">
+                        <i class="bi bi-info-circle me-2"></i>
+
+                        Cash on Delivery is not available for your delivery PIN code.
+
+                        Please use online payment.
+                    </div>
+
+                    {% endif %}
 
                     <!-- Security Notice -->
                     <div class="alert alert-light border mt-4 mb-3">

@@ -4,7 +4,7 @@ from io import BytesIO
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
-from django.core.validators import MinValueValidator
+from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models
 from django.db.models import Q
 from PIL import Image
@@ -508,6 +508,36 @@ class CustomerProfile(models.Model):
 
     def __str__(self):
         return self.full_name
+    
+class CODAllowedPincode(models.Model):
+    pincode = models.CharField(
+        max_length=6,
+        unique=True,
+        validators=[
+            RegexValidator(
+                regex=r"^\d{6}$",
+                message="Enter a valid 6-digit PIN code.",
+            )
+        ],
+    )
+
+    is_active = models.BooleanField(default=True)
+
+    notes = models.CharField(
+        max_length=200,
+        blank=True,
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["pincode"]
+        verbose_name = "COD Allowed PIN Code"
+        verbose_name_plural = "COD Allowed PIN Codes"
+
+    def __str__(self):
+        status = "Active" if self.is_active else "Inactive"
+        return f"{self.pincode} ({status})"
 
 
 class Profile(models.Model):
